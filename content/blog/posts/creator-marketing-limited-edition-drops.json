@@ -1,0 +1,102 @@
+{
+  "blocks": [
+    {
+      "text": "Say you run a small skincare brand and you are launching a limited batch of a new serum, 500 units, gone in days once word gets out. You start reaching out to creators the week the product photos are finished. By the time anyone has product in hand, reviewed the brief and filmed something, half the batch is already sold through email and your own feed. The creators post into an empty shelf.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How early should you brief creators for a limited edition product drop?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "For creator marketing for limited edition product drops to actually produce content before stock runs out, the brief needs to go out while the product is still in production or just landing in your warehouse, not once it is live on your site. That means creators are shipped product, given the posting window and the key details (what makes this drop limited, when it ends, where to buy) before launch day, so their content is ready to go the moment the product is.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Most brands think of the creator brief as something that happens after the drop is confirmed. With a limited run, that order has to flip. The brief is part of the launch prep, alongside photography and the product page.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why does a limited drop compress your usual timeline?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A normal product has weeks or months of selling time, so a creator post that goes up a little late still drives sales. A limited drop does not have that slack. Once stock sells out, every post after that point sends traffic to a sold-out page, which helps nobody and can make the brand look unprepared.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That changes what you are optimising for. With an evergreen product you can let creators post on their own schedule. With a limited drop, the posting window is the whole campaign, and it needs to land before and during the sale, not after it. Our [creator content planning for a product launch](/blog/creator-content-planning-product-launch) post covers the broader timing question; a limited drop is the tightest version of it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What goes wrong when the brief goes out too late?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "The most common failure is not a bad creator, it is a brand that sent product and the brief at the same time stock went live. Creators then need time to receive the package, shoot, edit and get it approved, and by the time content is ready the drop is gone. The creator still posts, because they agreed to, but the post now reads as an apology for something that sold out, not an invitation to buy it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "A second failure is briefing creators clearly on the product but not on the clock. If a creator does not know the drop is limited, or does not know the exact window, they will post whenever suits their schedule, which might be the day after the last unit sells. Spell out the countdown in the brief itself, the same way you would spell out claims or tone, something we cover in the [creator brief template for ecommerce](/blog/creator-brief-template-for-ecommerce).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you build the timeline backwards from launch day?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Start from the day you want units moving and work backwards. Shipping to creators needs to happen with enough buffer for a delay at the courier. Filming and editing needs its own few days. Your approval round needs a slot before launch, not during it, so content is sitting ready rather than still waiting on a revision. On Linkable, gifted product orders can be created automatically on approval once your Shopify catalogue is connected, which removes one of the slower steps in that chain, the manual order creation that otherwise waits on someone's inbox.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Creators on Linkable start applying to a new campaign within 24 hours of it going live, so the recruiting side of a limited drop does not have to be the bottleneck. The bottleneck is almost always shipping and approval, so that is where your extra lead time should go.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Should you brief more creators than you need for a drop?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Some creators will be slow, some will miss the window entirely, and a courier delay can take out a shipment you were counting on. Briefing a wider group than your final target gives you a buffer against that, and it means the drop still gets covered if a handful of creators do not deliver on time. AI-powered matching on Linkable helps you find that wider group quickly, since you are not manually searching for every name, and the content library keeps everything creators deliver in one place with usage rights tracked, so you can pull the best pieces into ads once the drop itself has sold out. Our [batch creator content for a product drop](/blog/batch-creator-content-product-drop) post goes into how to plan that volume of content without overwhelming your approval queue.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you have a limited drop coming up in the next month, write the brief this week, not the week stock arrives. Build the shipping and approval timeline backwards from launch day, then send product to more creators than you think you need.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "There is no fixed number, since it depends on your audience and the size of the drop, but brief a wider group than your final target because some creators will be slow or miss the window. A handful of reliable creators posting on time will outperform a larger group posting after the drop has sold out.",
+      "q": "How many creators should post for a limited edition drop to feel widely seen?"
+    },
+    {
+      "a": "Teaser content before launch, even a short clip showing the product without the buy link live, builds anticipation and gives creators a reason to post again once the drop opens. Save the clearest call to action for the moment stock actually goes live.",
+      "q": "Should creators post before the drop goes live or only once it is on sale?"
+    },
+    {
+      "a": "Tell creators upfront what happens if stock sells out before their post goes live, including whether they should still post or hold the content for the next drop. Content shot for a sold-out item can usually still go into ads or a waitlist page, so it is not wasted even if the original window closes.",
+      "q": "What if the drop sells out before some creators have posted?"
+    },
+    {
+      "a": "Gifted product suits a drop where the goal is reach and content before launch, since there is nothing to track yet. Affiliate commission makes more sense once the product page is live and sales can be attributed to a creator's link or code.",
+      "q": "Does a limited drop work better as gifted, paid or affiliate with creators?"
+    }
+  ]
+}

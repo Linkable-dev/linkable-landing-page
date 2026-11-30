@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 4271698,
+      "alt": "A minimalist display of black gift boxes of varying sizes against a white background.",
+      "src": "https://images.pexels.com/photos/4271698/pexels-photo-4271698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/black-boxes-in-different-sizes-4271698/",
+      "query": "creator unboxing limited product box",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@alleksana",
+        "name": "alleksana"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/4271698/pexels-photo-4271698.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/4271698/pexels-photo-4271698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/creator-marketing-limited-edition-drops-4271698-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/creator-marketing-limited-edition-drops-4271698-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "creator-marketing-limited-edition-drops",
+    "title": "Creator Marketing For Limited Edition Product Drops",
+    "description": "Creator marketing for limited edition product drops needs creators briefed weeks before launch so content is ready when stock goes live.",
+    "excerpt": "Limited drops sell out before most brands even get their creators posting. Here is when the brief actually needs to go out, and what happens if it doesn't.",
+    "date": "2026-11-30",
+    "updated": "2026-11-30",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "A minimalist display of black gift boxes of varying sizes against a white background.",
+    "words": 841,
+    "source": "generated",
+    "keyword": "creator marketing for limited edition product drops",
+    "category": "By category",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 13991797,
       "alt": "Smartphone mounted on tripod capturing nature. Ideal for vlogging and travel videos.",
       "src": "https://images.pexels.com/photos/13991797/pexels-photo-13991797.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -3719,56 +3769,6 @@
   },
   {
     "heroImage": {
-      "id": 6958455,
-      "alt": "A person unboxes a small item from a cardboard package filled with crinkle paper, indoors.",
-      "src": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/man-unpacking-a-package-6958455/",
-      "query": "creator unboxing product package",
-      "width": 6720,
-      "credit": {
-        "url": "https://www.pexels.com/@karola-g",
-        "name": "https://kaboompics.com/"
-      },
-      "height": 4480,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/gifted-vs-paid-creator-collaborations-6958455-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/gifted-vs-paid-creator-collaborations-6958455-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "gifted-vs-paid-creator-collaborations",
-    "title": "Gifted vs paid creator collaborations: which do you need",
-    "description": "Gifted vs paid creator collaborations explained: when free product works, when to pay, and how to move a creator up without overpaying.",
-    "excerpt": "A guide to deciding between gifted product and paid fees for creator collaborations, plus how to graduate a creator from one to the other without wasting budget.",
-    "date": "2026-09-08",
-    "updated": "2026-09-08",
-    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
-    "imageAlt": "A person unboxes a small item from a cardboard package filled with crinkle paper, indoors.",
-    "words": 949,
-    "source": "generated",
-    "keyword": "gifted vs paid creator collaborations",
-    "category": "Strategy",
-    "readMinutes": 5,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
       "id": 6593779,
       "alt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
       "src": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -3815,6 +3815,56 @@
     "keyword": "how to find creators for your shopify brand",
     "category": "Sourcing",
     "readMinutes": 7,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 6958455,
+      "alt": "A person unboxes a small item from a cardboard package filled with crinkle paper, indoors.",
+      "src": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/man-unpacking-a-package-6958455/",
+      "query": "creator unboxing product package",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@karola-g",
+        "name": "https://kaboompics.com/"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/gifted-vs-paid-creator-collaborations-6958455-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/gifted-vs-paid-creator-collaborations-6958455-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "gifted-vs-paid-creator-collaborations",
+    "title": "Gifted vs paid creator collaborations: which do you need",
+    "description": "Gifted vs paid creator collaborations explained: when free product works, when to pay, and how to move a creator up without overpaying.",
+    "excerpt": "A guide to deciding between gifted product and paid fees for creator collaborations, plus how to graduate a creator from one to the other without wasting budget.",
+    "date": "2026-09-08",
+    "updated": "2026-09-08",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "A person unboxes a small item from a cardboard package filled with crinkle paper, indoors.",
+    "words": 949,
+    "source": "generated",
+    "keyword": "gifted vs paid creator collaborations",
+    "category": "Strategy",
+    "readMinutes": 5,
     "author": "Linkable Team"
   }
 ]
