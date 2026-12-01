@@ -487,3 +487,92 @@ COOKIES = {
 }
 
 PAGES = [PRIVACY, TERMS, COOKIES]
+
+
+# ------------------------------------------------------------------- LinkableBot
+# Not a legal document, but public documentation in the same layout: the page
+# Cloudflare's Verified Bots program reviews, at /bot. The addresses must match
+# public/bot/ips.txt and the crawler's fixed egress IPs (europe-west2 and
+# europe-west1); the user agent must match what the crawler sends.
+
+BOT_UPDATED = '1 December 2026'
+BOT_UA = 'Mozilla/5.0 (compatible; LinkableBot/1.0; +https://www.linkable.link/bot)'
+BOT_IPS = ['34.39.54.255', '34.79.128.123']
+BOT_CONTACT = 'team@linkable.link'
+
+BOT = {
+    'slug': 'bot',
+    'path': '/bot',
+    'eyebrow': 'OUR WEB CRAWLER',
+    'og': 'bot',
+    'updated': BOT_UPDATED,
+    'nav': 'LinkableBot',
+    'title': 'LinkableBot',
+    'lede': 'The web crawler Linkable uses to read the public pages of brands’ online stores.',
+    'meta': 'LinkableBot is the crawler Linkable uses to read public online store pages. '
+            'What it reads, how to recognise it and how to block or limit it.',
+    'blocks': [
+        ('p', f'LinkableBot is the web crawler run by {COMPANY} ({SITE}). It reads the public '
+              'pages of brands’ online stores. This page explains what it reads and why, how to '
+              'recognise it, and how to stop it.'),
+
+        ('h2', 'What it reads and why'),
+        ('p', 'Linkable helps creators pitch collaborations to brands. To do that, LinkableBot '
+              'reads a brand’s public store pages:'),
+        ('ul', [
+            'The homepage.',
+            'Product listings, such as the <code>/products.json</code> feed that Shopify '
+            'stores publish.',
+            'Product images and the brand’s logo.',
+        ]),
+        ('p', 'We use what it reads for two things. Pitches describe the brand’s real products. '
+              'And we check that a brand is a real business before we show it to creators.'),
+        ('p', 'The Linkable web app also reads a single product page when a brand pastes that '
+              'link into its own campaign form. This is a one-off read of a page the brand gave '
+              'us, and it uses the same user agent.'),
+
+        ('h2', 'What it does not do'),
+        ('ul', [
+            'It does not log in.',
+            'It does not submit forms.',
+            'It does not buy anything.',
+            'It does not collect personal data.',
+            'It does not get around paywalls, logins or any other access control.',
+        ]),
+
+        ('h2', 'How to recognise it'),
+        ('p', 'Every request carries this user agent:'),
+        ('pre', BOT_UA),
+        ('p', 'Requests come only from the IP addresses listed at '
+              '<a href="/bot/ips.txt">https://www.linkable.link/bot/ips.txt</a>. Today these are:'),
+        ('ul', [f'<code>{ip}</code>' for ip in BOT_IPS]),
+        ('p', 'A request with this user agent from any other address is not from us.'),
+
+        ('h2', 'How it behaves'),
+        ('ul', [
+            'It follows robots.txt. It reads the rules for the user agent token '
+            '<code>LinkableBot</code>, and the rules for <code>*</code> when there are none.',
+            'It honours <code>Crawl-delay</code>.',
+            'It waits at least 2 seconds between requests to the same site.',
+            'It reads a site only when a creator or the Linkable team is working on that brand. '
+            'It does not crawl the web at large.',
+            'It reads the same site again at most about once a day.',
+        ]),
+
+        ('h2', 'How to block or limit it'),
+        ('p', 'To stop LinkableBot reading your site, add this to your robots.txt:'),
+        ('pre', 'User-agent: LinkableBot\nDisallow: /'),
+        ('p', 'To slow it down instead, set the number of seconds it should wait between '
+              'requests. This example asks for one request every 10 seconds:'),
+        ('pre', 'User-agent: LinkableBot\nCrawl-delay: 10'),
+
+        ('h2', 'Contact'),
+        ('p', f'For questions about LinkableBot, or to ask us to stop reading your site, email '
+              f'<a href="mailto:{BOT_CONTACT}">{BOT_CONTACT}</a>.'),
+        ('address', None),
+    ],
+}
+
+# Pages in the legal layout that are not legal documents. They link to the legal
+# documents from their side column, but the legal documents do not list them.
+OTHER_PAGES = [BOT]

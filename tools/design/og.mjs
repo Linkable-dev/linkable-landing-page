@@ -34,6 +34,7 @@ export const CARDS = [
   { name: 'privacy-policy', path: '/legal/privacy-policy/index.html', mode: 'title' },
   { name: 'terms-of-service', path: '/legal/terms-of-service/index.html', mode: 'title' },
   { name: 'cookie-policy', path: '/legal/cookie-policy/index.html', mode: 'title' },
+  { name: 'bot', path: '/bot/index.html', mode: 'title' },
 ];
 
 // 1440 wide is the layout the design was drawn at; 756 keeps the 1.91:1 ratio.

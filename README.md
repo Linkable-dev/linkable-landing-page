@@ -13,6 +13,7 @@ small vanilla JavaScript runtime for the interactions. There is no framework and
 | `/blog` | `blog/index.html` | `blog` |
 | `/blog/<slug>` | `blog/<slug>/index.html` | `post` |
 | `/legal/privacy-policy`, `/legal/terms-of-service`, `/legal/cookie-policy` | `legal/<slug>/index.html` | `legal` |
+| `/bot` (the LinkableBot crawler page) | `bot/index.html` | `legal` |
 | not-found page | `404.html` (served by Vercel for unknown routes) | `notfound` |
 
 These HTML files are generated; do not edit them by hand. Design media is in `public/assets/site`, blog photos in
@@ -126,3 +127,8 @@ The privacy policy, terms and cookie policy are written in `tools/legal/content.
 company details. `python3 tools/build-legal.py` turns them into `content/legal/documents.json` and renders them in
 the design's legal layout. The design export's own legal copy is not used: it was a draft with the company number
 and address left as placeholders.
+
+The LinkableBot page at `/bot` is written in the same file (`BOT`, listed in `OTHER_PAGES`) and rendered in the same
+layout by the same command. It is the public documentation for Linkable's crawler that Cloudflare's Verified Bots
+program reviews: its user agent and IP addresses must match what the crawler sends and `public/bot/ips.txt`, the
+plain-text list of the crawler's IP addresses served at `/bot/ips.txt`.
