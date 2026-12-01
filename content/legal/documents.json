@@ -1,6 +1,9 @@
 [
   {
     "slug": "privacy-policy",
+    "path": "/legal/privacy-policy",
+    "eyebrow": "LEGAL",
+    "og": "privacy-policy",
     "title": "Privacy Policy",
     "lede": "How we collect, use and protect personal data when you use Linkable.",
     "meta": "How Linkable collects, uses and shares personal information, both on this website and in the Linkable app for Shopify.",
@@ -57,6 +60,9 @@
   },
   {
     "slug": "terms-of-service",
+    "path": "/legal/terms-of-service",
+    "eyebrow": "LEGAL",
+    "og": "terms-of-service",
     "title": "Terms of Service",
     "lede": "The terms that apply when brands and creators use Linkable.",
     "meta": "The terms on which you may use the Linkable website and the Linkable app for Shopify.",
@@ -125,6 +131,9 @@
   },
   {
     "slug": "cookie-policy",
+    "path": "/legal/cookie-policy",
+    "eyebrow": "LEGAL",
+    "og": "cookie-policy",
     "title": "Cookie Policy",
     "lede": "The cookies this website uses, what each one does and how to change your choice.",
     "meta": "The cookies and browser storage used on linkable.link, what each one does, and how to change what you allow.",
@@ -160,6 +169,57 @@
       {
         "href": "/legal/terms-of-service",
         "label": "Terms of Service"
+      }
+    ]
+  },
+  {
+    "slug": "bot",
+    "path": "/bot",
+    "eyebrow": "OUR WEB CRAWLER",
+    "og": "bot",
+    "title": "LinkableBot",
+    "lede": "The web crawler Linkable uses to read the public pages of brands’ online stores.",
+    "meta": "LinkableBot is the crawler Linkable uses to read public online store pages. What it reads, how to recognise it and how to block or limit it.",
+    "updated": "1 December 2026",
+    "toc": [
+      {
+        "id": "what-it-reads-and-why",
+        "label": "What it reads and why"
+      },
+      {
+        "id": "what-it-does-not-do",
+        "label": "What it does not do"
+      },
+      {
+        "id": "how-to-recognise-it",
+        "label": "How to recognise it"
+      },
+      {
+        "id": "how-it-behaves",
+        "label": "How it behaves"
+      },
+      {
+        "id": "how-to-block-or-limit-it",
+        "label": "How to block or limit it"
+      },
+      {
+        "id": "contact",
+        "label": "Contact"
+      }
+    ],
+    "body": "<p>LinkableBot is the web crawler run by Linkable Ltd (linkable.link). It reads the public pages of brands’ online stores. This page explains what it reads and why, how to recognise it, and how to stop it.</p><h2 id=\"what-it-reads-and-why\">What it reads and why</h2><p>Linkable helps creators pitch collaborations to brands. To do that, LinkableBot reads a brand’s public store pages:</p><ul><li>The homepage.</li><li>Product listings, such as the <code>/products.json</code> feed that Shopify stores publish.</li><li>Product images and the brand’s logo.</li></ul><p>We use what it reads for two things. Pitches describe the brand’s real products. And we check that a brand is a real business before we show it to creators.</p><p>The Linkable web app also reads a single product page when a brand pastes that link into its own campaign form. This is a one-off read of a page the brand gave us, and it uses the same user agent.</p><h2 id=\"what-it-does-not-do\">What it does not do</h2><ul><li>It does not log in.</li><li>It does not submit forms.</li><li>It does not buy anything.</li><li>It does not collect personal data.</li><li>It does not get around paywalls, logins or any other access control.</li></ul><h2 id=\"how-to-recognise-it\">How to recognise it</h2><p>Every request carries this user agent:</p><pre>Mozilla/5.0 (compatible; LinkableBot/1.0; +https://www.linkable.link/bot)</pre><p>Requests come only from the IP addresses listed at <a href=\"/bot/ips.txt\">https://www.linkable.link/bot/ips.txt</a>. Today these are:</p><ul><li><code>34.39.54.255</code></li><li><code>34.79.128.123</code></li></ul><p>A request with this user agent from any other address is not from us.</p><h2 id=\"how-it-behaves\">How it behaves</h2><ul><li>It follows robots.txt. It reads the rules for the user agent token <code>LinkableBot</code>, and the rules for <code>*</code> when there are none.</li><li>It honours <code>Crawl-delay</code>.</li><li>It waits at least 2 seconds between requests to the same site.</li><li>It reads a site only when a creator or the Linkable team is working on that brand. It does not crawl the web at large.</li><li>It reads the same site again at most about once a day.</li></ul><h2 id=\"how-to-block-or-limit-it\">How to block or limit it</h2><p>To stop LinkableBot reading your site, add this to your robots.txt:</p><pre>User-agent: LinkableBot\nDisallow: /</pre><p>To slow it down instead, set the number of seconds it should wait between requests. This example asks for one request every 10 seconds:</p><pre>User-agent: LinkableBot\nCrawl-delay: 10</pre><h2 id=\"contact\">Contact</h2><p>For questions about LinkableBot, or to ask us to stop reading your site, email <a href=\"mailto:team@linkable.link\">team@linkable.link</a>.</p><p>Linkable Ltd<br>10 Esprit Court<br>21 Brune Street<br>London, England<br>E1 7ND</p>",
+    "others": [
+      {
+        "href": "/legal/privacy-policy",
+        "label": "Privacy Policy"
+      },
+      {
+        "href": "/legal/terms-of-service",
+        "label": "Terms of Service"
+      },
+      {
+        "href": "/legal/cookie-policy",
+        "label": "Cookie Policy"
       }
     ]
   }

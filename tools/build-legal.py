@@ -8,6 +8,9 @@ lede, date, table of contents and body HTML), writes it to
 content/legal/documents.json, and then renders the pages with
 tools/design/build.mjs into legal/<slug>/index.html.
 
+The same layout also renders the pages in content.OTHER_PAGES, which are not
+legal documents (the LinkableBot page at /bot); a page's 'path' sets its URL.
+
 The design export has its own Privacy and Terms copy; only its layout is used.
 Its text was a draft with the company number and address left as placeholders,
 and it described cookie controls the site does not have.
@@ -61,10 +64,14 @@ def render(blocks):
     return ''.join(out), toc
 
 
+def path(page):
+    return page.get('path', f'/legal/{page["slug"]}')
+
+
 def update_sitemap():
     xml = open(SITEMAP, encoding='utf-8').read()
-    for page in content.PAGES:
-        loc = f'{BASE}/legal/{page["slug"]}'
+    for page in content.PAGES + content.OTHER_PAGES:
+        loc = BASE + path(page)
         if f'<loc>{loc}</loc>' not in xml:
             xml = xml.replace('</urlset>', f'  <url><loc>{loc}</loc></url>\n</urlset>')
     open(SITEMAP, 'w', encoding='utf-8').write(xml)
@@ -72,17 +79,20 @@ def update_sitemap():
 
 def main():
     docs = []
-    for page in content.PAGES:
+    for page in content.PAGES + content.OTHER_PAGES:
         body, toc = render(page['blocks'])
         docs.append({
             'slug': page['slug'],
+            'path': path(page),
+            'eyebrow': page.get('eyebrow', 'LEGAL'),
+            'og': page.get('og', page['slug']),
             'title': page['title'],
             'lede': page['lede'],
             'meta': page['meta'],
             'updated': page.get('updated', content.UPDATED),
             'toc': toc,
             'body': body,
-            'others': [{'href': f'/legal/{p["slug"]}', 'label': p['nav']}
+            'others': [{'href': path(p), 'label': p['nav']}
                        for p in content.PAGES if p is not page],
         })
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -3,7 +3,7 @@
 //   node tools/design/build.mjs            every page
 //   node tools/design/build.mjs static     home, creators, pricing, autopilot, pitch, contact, 404
 //   node tools/design/build.mjs blog       blog index + every post (content/blog)
-//   node tools/design/build.mjs legal      the legal documents (content/legal/documents.json)
+//   node tools/design/build.mjs legal      the legal documents and /bot (content/legal/documents.json)
 //
 // Each page is its template rendered by src/design/render.js with the values its
 // logic class (src/design/pages/<key>/state.js) produces before any interaction,
@@ -353,7 +353,8 @@ export async function buildBlog() {
 export async function buildLegal() {
   const docs = readJson(path.join(ROOT, 'content/legal/documents.json'), []);
   for (const doc of docs) {
-    await writePage({ key: 'legal', file: `legal/${doc.slug}/index.html`, url: `/legal/${doc.slug}`, title: `${doc.title} - Linkable`, description: doc.meta, ...OG(doc.slug) }, { doc });
+    const url = doc.path || `/legal/${doc.slug}`; // /bot shares this layout (tools/build-legal.py)
+    await writePage({ key: 'legal', file: `${url.slice(1)}/index.html`, url, title: `${doc.title} - Linkable`, description: doc.meta, ...OG(doc.og || doc.slug) }, { doc });
   }
   return docs.length;
 }

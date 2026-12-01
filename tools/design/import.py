@@ -274,6 +274,8 @@ def post(body, logic):
 
 
 def legal(body, logic):
+    # The eyebrow is LEGAL on the legal documents; /bot reuses this layout with its own.
+    body = patch(body, '>LEGAL</div>', '>{{doc.eyebrow}}</div>')
     body = patch(body, '>Privacy Policy</h1>', '>{{doc.title}}</h1>')
     body = patch(body, '>How we collect, use and protect personal data when you use Linkable.</p>', '>{{doc.lede}}</p>')
     body = patch(body, '>Last updated 8 October 2026</div>', '>Last updated {{doc.updated}}</div>')
@@ -340,6 +342,9 @@ PAGE_CSS = {
 .lg-body h3{margin:32px 0 0;font-size:19px;line-height:1.35;letter-spacing:-0.01em;font-weight:600;color:#232323}
 .lg-body ol{margin:12px 0 0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:8px}
 .lg-body strong{font-weight:600;color:#232323}
+/* --- added for /bot (a user agent, an IP list and robots.txt examples) --- */
+.lg-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 6px;border-radius:6px;background:#F6F4EF;border:1px solid #ECEAE5;color:#232323;overflow-wrap:anywhere}
+.lg-body pre{margin:12px 0 0;padding:14px 18px;border-radius:12px;background:#F6F4EF;border:1px solid #ECEAE5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;color:#232323;white-space:pre-wrap;overflow-wrap:anywhere}
 """,
 }
 
