@@ -495,7 +495,7 @@ PAGES = [PRIVACY, TERMS, COOKIES]
 # public/bot/ips.txt and the crawler's fixed egress IPs (europe-west2 and
 # europe-west1); the user agent must match what the crawler sends.
 
-BOT_UPDATED = '1 December 2026'
+BOT_UPDATED = '2 December 2026'
 BOT_UA = 'Mozilla/5.0 (compatible; LinkableBot/1.0; +https://www.linkable.link/bot)'
 BOT_IPS = ['34.39.54.255', '34.79.128.123']
 BOT_CONTACT = 'team@linkable.link'
@@ -530,6 +530,22 @@ BOT = {
         ('p', 'The Linkable web app also reads a single product page when a brand pastes that '
               'link into its own campaign form. This is a one-off read of a page the brand gave '
               'us, and it uses the same user agent.'),
+
+        ('h2', 'Access and content use'),
+        ('ul', [
+            '<strong>Access: direct.</strong> Only Linkable Ltd runs LinkableBot, from its own '
+            'servers and the IP addresses below. It is not a tool our users run themselves, and '
+            'nobody else can send requests as LinkableBot.',
+            '<strong>Content use: limited.</strong> From what it reads we keep the brand’s name, '
+            'product names, descriptions and prices, product photos and logo.',
+            'Product details are used to write a creator’s pitch to that brand, including as '
+            'input to the AI model that drafts the pitch, and to check that the brand is a real '
+            'business.',
+            'Product photos and the logo appear on the brand’s card inside Linkable, which links '
+            'to the brand’s own store.',
+            'We do not use what it reads to train or fine-tune AI models, we do not build a '
+            'search index from it, and we do not republish the brand’s pages.',
+        ]),
 
         ('h2', 'What it does not do'),
         ('ul', [
