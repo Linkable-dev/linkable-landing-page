@@ -1,0 +1,122 @@
+{
+  "blocks": [
+    {
+      "text": "You've seen both kinds of content land in the same inbox. One clip is a creator talking straight to camera, reading product claims off a brief, and it sits there with barely any watch time. The other is a creator doing their actual morning routine, and the product just happens to be in it, and that one gets saved and shared.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The gap between those two isn't talent. It's how much the brand controlled the shoot.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you avoid creator content that feels like ads",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You avoid it by briefing the context the creator already lives in, not the lines they say. A video sells when it's embedded in something that looks true, a real shelf, a real bag, a real five minutes of someone's day. The moment you hand a creator a script to read, you've told the viewer this is paid placement, even before the disclosure tag loads.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The fix isn't to give creators no direction. It's to direct the setup and the outcome, and leave the words alone.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why over-scripting is the thing that kills it",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Most brands don't set out to make an ad. They set out to protect a product claim, or make sure the brand name gets said twice, or stop a creator from going off message. Reasonable goals, badly executed. The usual fix is a line-by-line script, and that's where the routine disappears.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Say you run a coffee brand and you send a creator a bag of beans with a brief that includes the phrase \"smooth, rich, never bitter\" and asks them to say it near the start. The creator says it. It sounds like every other ad read on the platform, because it is one. The viewer's brain filters it the same way it filters a pre-roll.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Compare that to a brief that says: film your actual morning coffee, whatever that looks like for you, and mention one thing you noticed about the taste in your own words. The second version keeps the creator's voice, their kitchen, their mug, their pace. That's the thing that reads as real, and it's also the thing a script erases first.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What should you actually put in the brief",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Put in the facts the creator can't make up and leave out the sentences they shouldn't read aloud. Tell them what the product does, what claims are safe to make, what the offer is, and where to point people. Don't tell them how to say any of it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you need exact phrasing for a regulated claim, say so plainly and explain why, rather than hiding it inside a tone you want copied everywhere. We've written about this balance in more detail in [how to brief creators on product claims without scripts](/blog/brief-creators-product-claims), which is worth reading alongside this if your category has compliance limits, like supplements or skincare.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The other half of the brief is the routine itself. Ask what the creator already does with products like yours, not what you want them to pretend to do. A skincare creator who already films a nightly routine doesn't need a new format invented for your serum. They need your serum added to the routine they already shoot.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you give feedback without turning it back into an ad",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Feedback is where over-scripting sneaks back in after the first draft. A brand watches a cut, feels nervous about a missed talking point, and sends a note asking the creator to re-shoot with the line added word for word. That note undoes everything the loose brief bought you.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Give feedback on outcomes instead: did the viewer learn what the product does, is the offer clear, does the pacing hold attention. Leave delivery to the creator. If a specific claim really is missing and it matters, ask for it as a requirement, not a script line, and let them say it their way. Our piece on [how to give creators feedback without scripting them](/blog/give-creators-feedback-without-scripting) goes through this in more depth if your approval process keeps producing stiffer cuts with each round.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you tell before you send product",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Look at a creator's existing posts before you brief them, not just their follower count. If their feed already has them cooking, unboxing, or doing a get-ready-with-me without being paid to, that's the format to slot your product into. If every post on their page already reads like a script read for a different brand, a looser brief from you won't change the outcome.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "On Linkable, creator profiles carry their audience insights alongside their content, so you can check this before you approve an application rather than finding out after the product has shipped. If you're still building out your shortlist process, [how to build a creator shortlist before outreach](/blog/creator-shortlist-before-outreach) covers what to check before you reach out at all.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This week, pull the last three briefs you sent and read them as if you were the creator. Any sentence that tells them exactly what to say, cut it and replace it with the outcome you actually need. Then send the next batch and watch which cuts come back looking like something the creator would have posted anyway.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Only for claims with real legal or regulatory risk, like supplement or skincare efficacy claims, and even then, state the requirement plainly rather than folding it into a tone you want copied throughout the video.",
+      "q": "Should I ever require exact wording from a creator"
+    },
+    {
+      "a": "A brief still needs the product facts, the offer, and where to send people. What makes content feel like an ad isn't a loose brief, it's a brief that dictates delivery, phrasing and pacing instead of those basics.",
+      "q": "How loose can a brief be before it stops being useful"
+    },
+    {
+      "a": "That's usually a sign the creator was the wrong match before the brief was written. Check their existing content against your product category before you approve them, rather than trying to script your way around a mismatch.",
+      "q": "What if the creator's natural style doesn't match my brand at all"
+    },
+    {
+      "a": "Yes. The format and fee structure (gifted, paid or affiliate) don't change how scripted the content feels. That comes down to the brief and the feedback process, not what the creator was paid.",
+      "q": "Does this approach work for paid collaborations as well as gifted product"
+    }
+  ]
+}

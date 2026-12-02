@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 9219010,
+      "alt": "A Muslim woman applies makeup at a desk with natural light, creating content.",
+      "src": "https://images.pexels.com/photos/9219010/pexels-photo-9219010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/woman-in-brown-long-sleeve-shirt-sitting-on-chair-9219010/",
+      "query": "creator filming skincare routine home",
+      "width": 6016,
+      "credit": {
+        "url": "https://www.pexels.com/@pnw-prod",
+        "name": "PNW Production"
+      },
+      "height": 4016,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/9219010/pexels-photo-9219010.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/9219010/pexels-photo-9219010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/avoiding-creator-content-feels-like-ads-9219010-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/avoiding-creator-content-feels-like-ads-9219010-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "avoiding-creator-content-feels-like-ads",
+    "title": "Avoiding creator content that feels like ads",
+    "description": "Avoiding creator content that feels like ads means briefing a real routine, not a script. Here's how to keep what makes it sell.",
+    "excerpt": "The creator content that drives sales hides the pitch inside something a creator already does. Most brands kill that by scripting the one part that made it work.",
+    "date": "2026-12-02",
+    "updated": "2026-12-02",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "A Muslim woman applies makeup at a desk with natural light, creating content.",
+    "words": 858,
+    "source": "generated",
+    "keyword": "avoiding creator content that feels like ads",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 37022834,
       "alt": "Overhead view of a workspace featuring a camera, headphones, audio gear, and a cup of coffee.",
       "src": "https://images.pexels.com/photos/37022834/pexels-photo-37022834.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
