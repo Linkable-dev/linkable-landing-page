@@ -536,8 +536,9 @@ BOT = {
             '<strong>Access: direct.</strong> Only Linkable Ltd runs LinkableBot, from its own '
             'servers and the IP addresses below. It is not a tool our users run themselves, and '
             'nobody else can send requests as LinkableBot.',
-            '<strong>Content use: limited.</strong> From what it reads we keep the brand’s name, '
-            'product names, descriptions and prices, product photos and logo.',
+            '<strong>Content use: full, for these purposes only.</strong> LinkableBot reads the '
+            'content of the pages, and we keep the brand’s name, product names, descriptions and '
+            'prices, product photos and logo.',
             'Product details are used to write a creator’s pitch to that brand, including as '
             'input to the AI model that drafts the pitch, and to check that the brand is a real '
             'business.',
