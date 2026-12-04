@@ -1,0 +1,112 @@
+{
+  "blocks": [
+    {
+      "text": "You have outgrown spreadsheets and DMs, and every list of influencer platforms names the same three: Aspire, GRIN and Upfluence. They are serious products, built for brands with a dedicated creator team and a budget to match. For a small or mid-sized ecommerce brand, the first question is usually how much you have to commit before you work with a single creator.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This is our comparison of Linkable vs Aspire, GRIN and Upfluence, based on what each company says on its own website in December 2026. We are not neutral, so we stick to things you can check yourself.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Which is the best Aspire, GRIN or Upfluence alternative for a small brand?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "If you want to start this month without a sales call or a yearly contract, Linkable is the lighter option. There is a free plan, paid plans start at $99 a month with a free trial of 30 days, you can cancel any time, and creators apply to your campaigns instead of you searching a database for them. Aspire and Upfluence are sold through a demo, and Upfluence states a minimum contract of 12 months. GRIN now sells self-serve monthly plans, so it is the closest of the three if you want a well-known tool without talking to sales.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do prices and contracts compare for Linkable vs Aspire, GRIN and Upfluence?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Linkable publishes its prices. Free costs nothing and is for brands working with their own creators. Starter is $99 a month, Growth is $199 and Scale is $499, and paying yearly saves 17%. Every plan, Free included, adds 2.5% of creator driven sales, and nothing else is charged on top. The full list is on [our pricing page](/pricing).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "GRIN also publishes its plans. On its pricing page in December 2026 they ran from a free plan up to Scale at $1,500 a month, billed monthly, with Enterprise on an annual agreement. Each GRIN plan also carries a management fee on the money you add to its wallet to pay creators, from 20% on the free plan down to 5% on Scale.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Upfluence does not publish prices. Its pricing page says pricing is custom-quoted, that the fastest way to a quote is to book a demo, and that the minimum contract is 12 months. It also says it takes no percentage of sales. Aspire's website leads with \"Book a Demo\" and shows no plan prices, so expect a sales conversation before you know the cost.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you find creators on each platform?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "This is the bigger difference in day-to-day work. Aspire, GRIN and Upfluence are built around searching for creators and reaching out to them, which suits a team with someone whose job is outreach.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "On Linkable you publish a campaign with the reward on the page (free product, a fixed fee, commission on sales, or a mix), and creators in the network apply, usually within the first day. AI matching ranks the applicants and says why each one fits your brand. You can still invite creators directly, and you choose everyone you work with. If you would rather hand the whole thing over, the Linkable team can also [run campaigns for you](/contact).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Which platforms work with WooCommerce, Stripe and digital products?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "All four connect to Shopify. Outside Shopify the picture changes. Upfluence lists WooCommerce among the integrations on its Scale and Autopilot tiers. GRIN's pricing page names Shopify and pays creators through Stripe, and Aspire's site names its Shopify app.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Linkable works without Shopify. A WooCommerce store connects by approving Linkable on the store's own authorisation screen, with no plugin to install, and each creator then gets their own coupon in the store, so their sales are tracked and their commission is paid out. A brand selling courses, apps or subscriptions can connect its own Stripe account instead. Each creator gets a code in the brand's Stripe, and the brand can choose to pay commission on renewals as well as on the first payment.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Which one should you choose?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Choose Aspire, GRIN or Upfluence if you have a full-time creator manager, a large roster of creators to run and a need for a deep outreach and relationship tool. Their features at that scale are real, and an annual commitment is easier to justify when you will use all of it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Choose Linkable if you want creators coming to you, a price you can see before you sign up, and no lock-in. Say you sell a skincare line on WooCommerce and want to work with creators every month this quarter. You could start a Starter trial with a gifted campaign plus commission, see who applies in the first week, and cancel within the trial if it is not working.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This week, write down how many new creators you want each month and whether you will send product, pay a fee or pay commission. Compare that with [our plans](/pricing) and with a quote from the others, and check the contract length before you compare features.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Yes. The Free plan costs $0 and is for brands working with their own creators, with unlimited private campaigns and no card needed. Every plan, Free included, adds 2.5% of creator driven sales.",
+      "q": "Does Linkable have a free plan?"
+    },
+    {
+      "a": "No. Linkable's paid plans are billed monthly or yearly, start with a free trial of 30 days and can be cancelled any time. Upfluence's pricing page states a minimum contract of 12 months.",
+      "q": "Do I have to sign an annual contract with Linkable?"
+    },
+    {
+      "a": "Yes. Linkable connects to WooCommerce stores and to brands that take payments through their own Stripe account, and it also works with no store connected at all.",
+      "q": "Does Linkable work without Shopify?"
+    },
+    {
+      "a": "Yes, through public campaigns, which creators on Linkable can find and apply to. Private campaigns are for creators you already know and invite yourself.",
+      "q": "Can creators find my brand on Linkable?"
+    }
+  ]
+}

@@ -269,6 +269,156 @@
   },
   {
     "heroImage": {
+      "id": 8370422,
+      "alt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
+      "src": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/laughing-woman-sitting-in-office-and-recording-video-8370422/",
+      "query": "creator recording video laptop",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/creator-affiliate-marketing-digital-products-8370422-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/creator-affiliate-marketing-digital-products-8370422-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "creator-affiliate-marketing-digital-products",
+    "title": "Affiliate marketing for digital products with creators",
+    "description": "Affiliate marketing for digital products with creators: track sales with Stripe codes, pay commission on renewals and work with creators anywhere.",
+    "excerpt": "How to run creator affiliate campaigns for courses, apps and subscriptions: codes in your own Stripe, commission on renewals and creators in any country.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
+    "words": 704,
+    "source": "generated",
+    "keyword": "affiliate marketing for digital products",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7309497,
+      "alt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
+      "src": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-woman-packing-a-unique-designed-candles-in-a-pink-box-7309497/",
+      "query": "woman packing handmade candles",
+      "width": 6699,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4466,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "influencer-marketing-for-woocommerce-stores",
+    "title": "Influencer marketing for WooCommerce stores, step by step",
+    "description": "Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.",
+    "excerpt": "How to run creator campaigns on a WooCommerce store: connect it without a plugin, give every creator their own coupon and let paid orders track their sales.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
+    "words": 740,
+    "source": "generated",
+    "keyword": "influencer marketing for WooCommerce",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7310202,
+      "alt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
+      "src": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-person-starting-an-online-business-7310202/",
+      "query": "small business owner laptop desk",
+      "width": 6298,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4199,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "linkable-vs-aspire-grin-upfluence",
+    "title": "Linkable vs Aspire, GRIN and Upfluence for growing brands",
+    "description": "Linkable vs Aspire, GRIN and Upfluence compared on price, contracts, fees and finding creators, so a growing ecommerce brand can pick the right fit.",
+    "excerpt": "How Linkable compares with Aspire, GRIN and Upfluence on price, contracts, fees and the way you find creators, using what each company publishes.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
+    "words": 828,
+    "source": "generated",
+    "keyword": "Linkable vs Aspire, GRIN and Upfluence",
+    "category": "Strategy",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 9219010,
       "alt": "A Muslim woman applies makeup at a desk with natural light, creating content.",
       "src": "https://images.pexels.com/photos/9219010/pexels-photo-9219010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",

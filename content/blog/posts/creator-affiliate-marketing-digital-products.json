@@ -1,0 +1,107 @@
+{
+  "blocks": [
+    {
+      "text": "Selling a course, an app or a membership changes how creator marketing pays off. There is nothing to ship, so you can work with creators anywhere. Most of a customer's value also arrives after the first payment, so a creator who only earns on that first payment is paid for a fraction of what they brought you.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Affiliate marketing for digital products works when the tracking sits where the money is taken. For most digital businesses, that place is Stripe.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How does affiliate marketing for digital products work?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Each creator gets their own discount code, customers use it at checkout, and every paid checkout with that code counts as that creator's sale. On Linkable you connect your own Stripe account. When you accept a creator onto a commission campaign, we create their promotion code in your Stripe with the campaign's audience discount. Paid checkouts and invoices that use it are recorded as their sales, commission is paid out through Linkable, and a refund cancels the commission that was waiting.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The discount is not optional here. Stripe only records a code on a payment when the code gives a discount, so a campaign tracked this way needs one, even a small one. Our comparison of [discount codes vs affiliate links](/blog/discount-codes-vs-affiliate-links-creators) explains why codes hold up better than links anyway.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Check that your checkout has somewhere to type the code. Stripe Checkout and Payment Links both have a setting to allow promotion codes, and if it is off, a follower who wants to use the creator's code has nowhere to enter it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Should creators earn commission on subscription renewals?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "If you sell subscriptions, this is the decision that shapes the whole programme. Linkable lets you choose it per campaign: commission on the first payment only, on every renewal in the customer's first 12 months, or on every renewal for as long as the customer stays subscribed. The customer's discount still applies only once.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Each customer keeps the terms that applied when they signed up, so you can change the setting later and it only affects new customers. Creators see the renewal terms on the campaign page before they apply, and for a subscription that is often what makes a creator take it on.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Paying on renewals costs more per customer, but you only pay it on customers who stay. For a product that keeps its customers, it is the fairer deal, and a creator who shares in retention has a reason to talk about your product more than once.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why can digital products work with creators anywhere?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A physical product limits you to creators in the countries you ship to. A course or an app does not. On Linkable, a campaign with nothing to ship is open to creators everywhere, so creators in any country can apply and you can invite whoever fits your audience.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "A wider pool means you need to be clearer about who you want. Say which language the content should be in and which markets you sell to, and judge creators on whether their audience matches your buyers rather than on where they live.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Digital products need a different brief as well. There is no unboxing, so ask creators to show the product in use: a lesson on screen, the app solving a real problem for them, or something they made with it. A short screen recording with the creator talking over it often does more than a polished edit.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What does a first campaign look like?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Say you run a language-learning app with a monthly subscription. You set a commission rate, a discount on the first month and renewals for 12 months. A creator who teaches Spanish on TikTok applies, you accept them, and their code appears in your Stripe. A follower subscribes with the code, and the creator earns on that first payment and on each renewal the follower pays in their first year, with no spreadsheet on your side.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This week, decide which renewal option your margins can carry and what discount you will give on the first payment. Then connect Stripe and publish one campaign. Plans and the free trial are on [our pricing page](/pricing), and if you would like help setting it up, [talk to our team](/contact).",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Yes. A brand that takes payments through its own Stripe account can connect it to Linkable, and each creator's promotion code tracks their sales.",
+      "q": "Can I track creator sales without Shopify?"
+    },
+    {
+      "a": "Only if you choose it. Each campaign pays on the first payment only, on renewals in the customer's first 12 months, or on every renewal while the customer stays subscribed.",
+      "q": "Do creators get paid on subscription renewals?"
+    },
+    {
+      "a": "Stripe records a promotion code on a payment only when the code gives a discount, so the discount is what lets the sale be traced to the creator.",
+      "q": "Why does a Stripe-tracked campaign need a discount?"
+    },
+    {
+      "a": "Yes. On Linkable, campaigns with nothing to ship are open to creators in every country.",
+      "q": "Can creators in other countries promote my digital product?"
+    }
+  ]
+}

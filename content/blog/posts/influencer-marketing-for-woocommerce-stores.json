@@ -1,0 +1,117 @@
+{
+  "blocks": [
+    {
+      "text": "Most influencer tools are built for Shopify first, and if your shop runs on WordPress you notice quickly. Tracking turns into a spreadsheet of coupon codes, commission gets worked out by hand at the end of the month, and nobody is quite sure which creator drove which order.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Influencer marketing for WooCommerce works best when the store itself does the tracking. Here is how we set it up on Linkable, and what to decide before you invite anyone.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you run influencer marketing for WooCommerce?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You connect the store, give every creator their own coupon, and count each paid order that uses a creator's coupon as that creator's sale. On Linkable the connection takes a few minutes. You type your store's address, approve Linkable on WooCommerce's own authorisation screen in your WordPress admin, and that is it. There is no plugin to install and no API key to copy.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "From then on the coupons are made for you. When you accept a creator onto a commission campaign, Linkable creates their coupon in your store with the campaign's audience discount. A paid order that uses it is recorded as their sale, and their commission is paid out through Linkable. If the order is refunded or cancelled, the commission waiting to be paid is reduced to match.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What happens when you connect your store?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Your products come across as your catalogue, so a campaign can start from something you already sell. If you have not set shipping countries yet, your WooCommerce shipping zones fill them in, and the store's currency becomes your account's currency.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "New to Linkable? You can sign up with WooCommerce from the start. We read your store's name, website, country, currency and shipping zones and set up your brand from them, so the first thing you see is your campaigns page rather than a long form.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Orders reach us as they happen, and the store is checked again every few minutes for anything that was missed, so a busy weekend does not lose a sale. When a collaboration ends, the creator's coupon is switched off in your store.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Linkable only adds two things to your store: each creator's coupon and the order webhooks it listens on. Your products, prices and stock stay as you set them in WooCommerce.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why does each creator need their own coupon?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A coupon is the one thing WooCommerce records on every order, whatever device the customer used. A link loses the trail when someone watches a video on their phone and buys a day later on a laptop. A code typed at checkout does not. We compare the two in more detail in [discount codes vs affiliate links](/blog/discount-codes-vs-affiliate-links-creators).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That is why Linkable asks for an audience discount on a WooCommerce commission campaign. The discount is what gets the code used, and the code is what names the creator on the order. Set it at a level your margins can carry on every order, because every order with the code will get it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Think about your other offers too. If you run a sitewide sale, decide whether a creator's coupon should combine with it, and check the coupon settings in your store before the sale starts rather than after the first orders come in.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How should you set up your first WooCommerce campaign?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": null,
+      "type": "ol",
+      "items": [
+        "Pick one product with healthy margins and stock you can spare for samples.",
+        "Choose the reward: free product, a fixed fee, commission on sales, or a mix.",
+        "Set an audience discount so each creator's coupon gives their followers a reason to use it.",
+        "Write a short brief covering what to show, which platform to post on and when the content is due."
+      ]
+    },
+    {
+      "text": "Say you sell handmade candles on WooCommerce. You send each creator one candle as a gift, offer commission on sales and give their followers a discount through their code. By the end of the first month every creator has a coupon in your store, and you can see who sold and who mostly produced great content for your product pages, which has value of its own. If you are unsure whether to pay a fee as well, [gifted vs paid collaborations](/blog/gifted-vs-paid-creator-collaborations) covers that choice.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This week, check that coupons are switched on in WooCommerce (Settings, then General, then \"Enable the use of coupon codes\") and decide the discount you can afford. Then connect the store and publish one campaign. Plans and the free trial are on [our pricing page](/pricing).",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "No. You approve Linkable on your store's own WooCommerce authorisation screen and the connection is made, with nothing to install or copy by hand.",
+      "q": "Do I need a WooCommerce plugin to use Linkable?"
+    },
+    {
+      "a": "Each paid order that uses a creator's coupon is recorded as their sale, and Linkable pays their commission out. A refund or cancellation reduces the commission that is waiting to be paid.",
+      "q": "How are creators paid on a WooCommerce campaign?"
+    },
+    {
+      "a": "Yes. Choose WooCommerce when you sign up and Linkable sets up your brand from your store's name, website, country, currency and shipping zones.",
+      "q": "Can I sign up for Linkable with my WooCommerce store?"
+    },
+    {
+      "a": "By code. Every creator gets their own coupon in your store, and the coupon on the order is what names the creator, whichever device the customer bought on.",
+      "q": "Does Linkable track WooCommerce sales by link or by code?"
+    }
+  ]
+}
