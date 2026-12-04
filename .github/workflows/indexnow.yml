@@ -1,0 +1,36 @@
+name: IndexNow
+
+# Tells Bing which pages changed after every deploy (tools/indexnow/submit.mjs).
+# Pushes to main cover page edits; the blog sync pushes with the workflow
+# token, which starts no push run, so its finished runs are picked up here too.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Blog sync"]
+    types: [completed]
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Submit changed pages
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            base="${{ github.event.before }}"; head="${{ github.sha }}"
+          else
+            base="${{ github.event.workflow_run.head_sha }}"; head="$(git rev-parse HEAD)"
+          fi
+          node tools/indexnow/submit.mjs "$base" "$head"
