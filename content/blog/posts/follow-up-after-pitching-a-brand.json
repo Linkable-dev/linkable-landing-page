@@ -1,0 +1,112 @@
+{
+  "blocks": [
+    {
+      "text": "You sent a pitch to a skincare brand on Monday. By Thursday there's nothing in your inbox, not even an automated reply. You start wondering if the email landed in spam, if the person even opened it, or if you should just move on to the next brand on your list.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This is normal. Most pitches get no reply at all, and the ones that do often take longer than you'd expect. A follow-up is not pushy if you do it right. It's the thing that turns a pitch nobody noticed into a reply.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How long should you wait before following up after pitching a brand?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Give it about a week before your first follow-up. Brand inboxes get a lot of pitches, and the person reading them is usually doing it alongside their actual job, so a few days of silence tells you nothing about whether they're interested. Following up too soon reads as impatient. Waiting a week gives your email a fair chance to surface without making you look like you've forgotten you sent it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If the brand mentioned a timeline in their original listing or in a previous reply, follow that instead. A brand that says they review applications at the end of the month is telling you exactly when to check back.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How many times should you follow up?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Two follow-ups is usually enough. Send the first about a week after your pitch, and a second one to three weeks after that if you still haven't heard anything. Beyond that, more messages rarely change the outcome, they just use up goodwill you might want for a future pitch to the same brand.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Space the two follow-ups out rather than sending them close together. A brand that was busy during your first message might genuinely be ready to reply by your second, especially if your timing lines up with when they plan content or restock product.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What should you add each time you follow up?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Never send a follow-up that just says \"checking in\". Each one should give the person a reason to look again, not just a reminder that you're waiting. Say you post skincare routines to a few thousand followers and pitched a brand about their new serum. Your first follow-up might mention a recent post that did well with that kind of product, or a relevant stat from your own audience insights. Your second might attach a piece of content you've made since, even something unrelated to that brand, so they can see your work has moved on since the first email.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you have a [media kit](/blog/how-to-make-a-creator-media-kit) and didn't attach it the first time, this is the moment. The same goes for a rate card if the brand asked about cost but you hadn't worked one out yet, which is covered in [how much to charge for UGC content as a new creator](/blog/how-much-to-charge-for-ugc-content). Each follow-up should feel like a small update, not a repeat of the same ask.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "When is silence the answer?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "After two follow-ups with nothing back, treat it as a no and move on. That's not the same as being rejected. Plenty of brands simply don't have the headcount to reply to everyone, or the person you reached isn't the one who handles creator partnerships at all. A pitch guide can help you find the right contact before you send, which is covered in [how to pitch a brand for a collaboration that gets a reply](/blog/how-to-pitch-a-brand-for-a-collaboration).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "It's fine to pitch the same brand again later, especially if something's changed on your end, a bigger audience, new content, a product launch on their side. A closed door in December doesn't mean a closed door for good.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Does Linkable handle follow-ups for you?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "On [Pitch](/pitch), Linkable writes the pitch from your profile, you can edit it before it goes out, and follow-ups are sent for you automatically, so you don't have to track dates or write a second email yourself. Linkable also looks for the person who actually runs creator partnerships at the brand, rather than a general inbox, which is often why a pitch gets no reply in the first place.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you'd rather handle it all yourself, the same timing rules apply. Pitch any brand, not just ones already on Linkable. The platform is free to use for a set number of pitches a month, so there's no cost to trying it on a brand you were going to pitch anyway.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you've got a pitch sitting unanswered right now, check the date you sent it. A week or more means it's time for your first follow-up, with something new attached, not just a reminder.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Use whichever channel you originally pitched on, since that's where the person is expecting to see your name again. Switching channels can come across as chasing rather than following up.",
+      "q": "Should I follow up by email or DM if I pitched on social media?"
+    },
+    {
+      "a": "No, a general promise to reply doesn't mean you'll be remembered individually. A polite follow-up after a week or so is still reasonable even if they said they'd be in touch.",
+      "q": "Is it bad to follow up if the brand said they'd get back to everyone?"
+    },
+    {
+      "a": "Read receipts and open trackers aren't reliable enough to change your approach. Stick to the same timing, a week for the first follow-up and two to three weeks for the second, regardless of what you think you can see.",
+      "q": "What if the brand opens my email but doesn't reply?"
+    },
+    {
+      "a": "Yes, if your first pitch asked for a paid collaboration and you'd now accept gifted product or affiliate commission instead, say so in the follow-up. It gives the brand an easier way to say yes.",
+      "q": "Can I follow up with a different offer than my original pitch?"
+    }
+  ]
+}

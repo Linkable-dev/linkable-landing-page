@@ -219,52 +219,52 @@
   },
   {
     "heroImage": {
-      "id": 7283496,
-      "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
-      "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/woman-in-turtleneck-shirt-using-a-cellphone-7283496/",
-      "query": "creator reading phone message smiling",
-      "width": 6720,
+      "id": 7563461,
+      "alt": "Overhead view of person holding smartphone with blank screen at a wooden table.",
+      "src": "https://images.pexels.com/photos/7563461/pexels-photo-7563461.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-person-holding-a-mobile-phone-7563461/",
+      "query": "creator checking phone messages desk",
+      "width": 6240,
       "credit": {
-        "url": "https://www.pexels.com/@karola-g",
-        "name": "kaboompics"
+        "url": "https://www.pexels.com/@vazhnik",
+        "name": "VAZHNIK"
       },
-      "height": 4480,
+      "height": 4160,
       "srcset": [
         {
           "w": 940,
-          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+          "url": "https://images.pexels.com/photos/7563461/pexels-photo-7563461.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         },
         {
           "w": 1880,
-          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          "url": "https://images.pexels.com/photos/7563461/pexels-photo-7563461.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
         }
       ],
       "provider": "pexels",
       "files": [
         {
-          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-940.jpg",
+          "path": "/assets/blog/follow-up-after-pitching-a-brand-7563461-940.jpg",
           "w": 940
         },
         {
-          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-1880.jpg",
+          "path": "/assets/blog/follow-up-after-pitching-a-brand-7563461-1880.jpg",
           "w": 1880
         }
       ]
     },
-    "slug": "how-to-find-brands-looking-for-creators",
-    "title": "How to Find Brands Looking for Creators Right Now",
-    "description": "Learn how to find brands looking for creators, spot a real call from a follower grab, and write a reply that stands out.",
-    "excerpt": "Brand call-outs are everywhere, but not all of them are real. Here's where to look, how to spot the ones worth your time, and how to answer one so it gets noticed.",
-    "date": "2026-12-04",
-    "updated": "2026-12-04",
+    "slug": "follow-up-after-pitching-a-brand",
+    "title": "How to follow up after pitching a brand for a collab",
+    "description": "Learn how to follow up after pitching a brand: when to send the first nudge, what to add, how many times to try, and when to stop.",
+    "excerpt": "You sent the pitch, and now there's silence. Here's when to follow up after pitching a brand, what to say, and how to tell when the answer is simply no.",
+    "date": "2026-12-05",
+    "updated": "2026-12-05",
     "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
-    "imageAlt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
-    "words": 680,
+    "imageAlt": "Overhead view of person holding smartphone with blank screen at a wooden table.",
+    "words": 774,
     "source": "generated",
-    "keyword": "how to find brands looking for creators",
+    "keyword": "how to follow up after pitching a brand",
     "category": "For creators",
-    "readMinutes": 3,
+    "readMinutes": 4,
     "author": "Linkable Team"
   },
   {
@@ -415,6 +415,56 @@
     "keyword": "Linkable vs Aspire, GRIN and Upfluence",
     "category": "Strategy",
     "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7283496,
+      "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
+      "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/woman-in-turtleneck-shirt-using-a-cellphone-7283496/",
+      "query": "creator reading phone message smiling",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@karola-g",
+        "name": "kaboompics"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "how-to-find-brands-looking-for-creators",
+    "title": "How to Find Brands Looking for Creators Right Now",
+    "description": "Learn how to find brands looking for creators, spot a real call from a follower grab, and write a reply that stands out.",
+    "excerpt": "Brand call-outs are everywhere, but not all of them are real. Here's where to look, how to spot the ones worth your time, and how to answer one so it gets noticed.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
+    "words": 680,
+    "source": "generated",
+    "keyword": "how to find brands looking for creators",
+    "category": "For creators",
+    "readMinutes": 3,
     "author": "Linkable Team"
   },
   {
