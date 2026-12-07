@@ -29,7 +29,7 @@ CONTACT = 'support@linkable.link'
 SITE = 'linkable.link'
 UPDATED = '12 September 2026'
 PRIVACY_UPDATED = '19 October 2026'  # Instagram data section added
-TERMS_UPDATED = '20 October 2026'  # 6. Content usage rights added
+TERMS_UPDATED = '7 December 2026'  # 6. Content usage rights: ads for 3, 6 or 12 months
 
 # Nothing outstanding. support@linkable.link is confirmed as the address for data
 # requests, so it is what both documents give.
@@ -281,13 +281,14 @@ TERMS = {
               'the content the creator makes is set out in section 6, which forms part of '
               'their agreement.'),
 
-        # Content usage rights: the same words as version 2026-10-20 in the app
+        # Content usage rights: the same words as version 2026-12-07 in the app
         # (linkable repo, client/src/lib/constants/usage_rights_terms.ts), which
         # records the version each collaboration agreed. Drafted by Claude on
-        # 20 October 2026; to be reviewed by a UK lawyer. Change both together,
+        # 20 October 2026 (6.2 and 6.5 changed 7 December 2026 for ads of 3, 6 or
+        # 12 months); to be reviewed by a UK lawyer. Change both together,
         # and a change is a new version there.
         ('h2', '6. Content usage rights'),
-        ('p', '<strong>Version 2026-10-20, effective 20 October 2026.</strong> Here “brand” means the merchant in section 5. In short:'),
+        ('p', '<strong>Version 2026-12-07, effective 7 December 2026.</strong> Here “brand” means the merchant in section 5. In short:'),
         ('ul', [
             'The creator keeps ownership of the content. From approval, the brand gets a non-exclusive licence to use it.',
             'Own channels means the brand’s social accounts, website, online store, marketplace listings and emails. Not print, packaging, outdoor or TV.',
@@ -297,9 +298,9 @@ TERMS = {
         ]),
         ('p', 'This section sets out what a brand may do with the photos and videos (the “content”) a creator makes for a collaboration arranged through Linkable. It forms part of the agreement between that brand and that creator. Linkable Ltd is not a party to it: we record which terms were agreed and when, and show them to both sides.'),
         ('p', '<strong>6.1 Who owns the content.</strong> The creator owns the copyright in the content they make. Nothing in these terms transfers that ownership to the brand or to Linkable. The brand receives a licence, which is permission to use the content in the ways described below.'),
-        ('p', '<strong>6.2 The three usage options.</strong> Every collaboration carries one of these options. It is shown on the campaign before a creator applies or accepts an invitation, and Linkable records the option and the version of these terms when the collaboration is accepted (“Accept”).'),
+        ('p', '<strong>6.2 The usage options.</strong> Every collaboration carries one of these options. It is shown on the campaign before a creator applies or accepts an invitation, and Linkable records the option and the version of these terms when the collaboration is accepted (“Accept”).'),
         ('ul', [
-            'Own channels and ads for 12 months: use on the brand’s own channels with no end date, and in ads for 12 months from the date the content is approved.',
+            'Own channels and ads for 3, 6 or 12 months: use on the brand’s own channels with no end date, and in ads for the number of months shown on the campaign (3, 6 or 12) from the date the content is approved.',
             'Own channels only, no ads: use on the brand’s own channels with no end date, and never in ads.',
             'Own channels and ads with no end date: use on the brand’s own channels and in ads, both with no end date.',
         ]),
@@ -311,7 +312,7 @@ TERMS = {
         ('p', 'Own channels do not include printed materials, packaging, in-store or outdoor displays, TV, cinema or radio. Those need the creator’s separate written agreement.'),
         ('p', '<strong>6.5 Ads.</strong> Ads means paid media: the content placed or promoted in exchange for payment to a platform or publisher, for example boosted posts and ads on social networks, search engines and other online ad networks.'),
         ('p', 'Where the option includes ads, the brand may run them from its own accounts. Running ads through the creator’s own account or handle (for example Meta partnership ads, TikTok Spark Ads or “whitelisting”) needs the creator’s separate permission, given in the platform. The creator may refuse, and any permission given ends no later than the brand’s ad rights.'),
-        ('p', 'With ads for 12 months, the ad rights end 12 months after the approval date (shown in Linkable as “Ads until” that date). By the end of that day the brand must stop every ad using the content, including ads it scheduled earlier.'),
+        ('p', 'With ads for 3, 6 or 12 months, the ad rights end that many months after the approval date (shown in Linkable as “Ads until” that date). By the end of that day the brand must stop every ad using the content, including ads it scheduled earlier.'),
         ('p', 'With no ads, the brand may not use the content in any paid placement, including boosting its own post.'),
         ('p', '<strong>6.6 Edits.</strong> The brand may make the edits needed to use the content where it is allowed to: crop, resize or reframe it; shorten it or cut it into clips; add subtitles, captions, translations, its logo, product details, prices, discount codes, links, calls to action and any label the law or a platform requires; and replace the music with music it has licensed for that use.'),
         ('p', 'The brand may not:'),
