@@ -62,9 +62,10 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 
 ## Articles for brands
 
-- [Affiliate marketing for digital products with creators](https://www.linkable.link/blog/creator-affiliate-marketing-digital-products): Affiliate marketing for digital products with creators: track sales with Stripe codes, pay commission on renewals and work with creators anywhere.
+- [Stripe subscription commission terms for creators, explained](https://www.linkable.link/blog/stripe-subscription-commission-terms-creators): Pick first payment, first year or lifetime Stripe subscription commission terms for creators before launch, since changes only apply to new customers.
 - [Influencer marketing for WooCommerce stores, step by step](https://www.linkable.link/blog/influencer-marketing-for-woocommerce-stores): Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.
 - [Linkable vs Aspire, GRIN and Upfluence for growing brands](https://www.linkable.link/blog/linkable-vs-aspire-grin-upfluence): Linkable vs Aspire, GRIN and Upfluence compared on price, contracts, fees and finding creators, so a growing ecommerce brand can pick the right fit.
+- [Affiliate marketing for digital products with creators](https://www.linkable.link/blog/creator-affiliate-marketing-digital-products): Affiliate marketing for digital products with creators: track sales with Stripe codes, pay commission on renewals and work with creators anywhere.
 - [Avoiding creator content that feels like ads](https://www.linkable.link/blog/avoiding-creator-content-feels-like-ads): Avoiding creator content that feels like ads means briefing a real routine, not a script. Here's how to keep what makes it sell.
 - [Creator Marketing For Limited Edition Product Drops](https://www.linkable.link/blog/creator-marketing-limited-edition-drops): Creator marketing for limited edition product drops needs creators briefed weeks before launch so content is ready when stock goes live.
 - [How to build a creator persona that actually works](https://www.linkable.link/blog/how-to-build-creator-persona): Learn how to build a creator persona based on filming style and tone, not age or location, so your briefs and outreach actually work.

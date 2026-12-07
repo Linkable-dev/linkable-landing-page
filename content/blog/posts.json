@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 11952304,
+      "alt": "Woman in floral dress shopping online with a laptop and credit card indoors.",
+      "src": "https://images.pexels.com/photos/11952304/pexels-photo-11952304.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-woman-shopping-online-11952304/",
+      "query": "laptop subscription payment dashboard",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@marcial-comeron-177639337",
+        "name": "Marcial Comeron"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/11952304/pexels-photo-11952304.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/11952304/pexels-photo-11952304.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/stripe-subscription-commission-terms-creators-11952304-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/stripe-subscription-commission-terms-creators-11952304-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "stripe-subscription-commission-terms-creators",
+    "title": "Stripe subscription commission terms for creators, explained",
+    "description": "Pick first payment, first year or lifetime Stripe subscription commission terms for creators before launch, since changes only apply to new customers.",
+    "excerpt": "Linkable lets you set Stripe subscription commission on first payment only, the first year, or for life. Pick carefully, because a later change only applies to new customers.",
+    "date": "2026-12-07",
+    "updated": "2026-12-07",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "Woman in floral dress shopping online with a laptop and credit card indoors.",
+    "words": 843,
+    "source": "generated",
+    "keyword": "stripe subscription commission terms for creators",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 7563461,
       "alt": "Overhead view of person holding smartphone with blank screen at a wooden table.",
       "src": "https://images.pexels.com/photos/7563461/pexels-photo-7563461.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -264,56 +314,6 @@
     "source": "generated",
     "keyword": "how to follow up after pitching a brand",
     "category": "For creators",
-    "readMinutes": 4,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
-      "id": 8370422,
-      "alt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
-      "src": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/laughing-woman-sitting-in-office-and-recording-video-8370422/",
-      "query": "creator recording video laptop",
-      "width": 6720,
-      "credit": {
-        "url": "https://www.pexels.com/@rdne",
-        "name": "RDNE Stock project"
-      },
-      "height": 4480,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/creator-affiliate-marketing-digital-products-8370422-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/creator-affiliate-marketing-digital-products-8370422-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "creator-affiliate-marketing-digital-products",
-    "title": "Affiliate marketing for digital products with creators",
-    "description": "Affiliate marketing for digital products with creators: track sales with Stripe codes, pay commission on renewals and work with creators anywhere.",
-    "excerpt": "How to run creator affiliate campaigns for courses, apps and subscriptions: codes in your own Stripe, commission on renewals and creators in any country.",
-    "date": "2026-12-04",
-    "updated": "2026-12-04",
-    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
-    "imageAlt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
-    "words": 704,
-    "source": "generated",
-    "keyword": "affiliate marketing for digital products",
-    "category": "Playbook",
     "readMinutes": 4,
     "author": "Linkable Team"
   },
@@ -465,6 +465,56 @@
     "keyword": "how to find brands looking for creators",
     "category": "For creators",
     "readMinutes": 3,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 8370422,
+      "alt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
+      "src": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/laughing-woman-sitting-in-office-and-recording-video-8370422/",
+      "query": "creator recording video laptop",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/creator-affiliate-marketing-digital-products-8370422-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/creator-affiliate-marketing-digital-products-8370422-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "creator-affiliate-marketing-digital-products",
+    "title": "Affiliate marketing for digital products with creators",
+    "description": "Affiliate marketing for digital products with creators: track sales with Stripe codes, pay commission on renewals and work with creators anywhere.",
+    "excerpt": "How to run creator affiliate campaigns for courses, apps and subscriptions: codes in your own Stripe, commission on renewals and creators in any country.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
+    "words": 704,
+    "source": "generated",
+    "keyword": "affiliate marketing for digital products",
+    "category": "Playbook",
+    "readMinutes": 4,
     "author": "Linkable Team"
   },
   {

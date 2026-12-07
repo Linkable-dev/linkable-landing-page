@@ -1,0 +1,112 @@
+{
+  "blocks": [
+    {
+      "text": "You are about to launch a creator campaign for a subscription product sold through Stripe. A creator applies, gets their own promotion code, and starts sending customers your way. Before any of that happens, you have to decide how long you will keep paying commission on each customer the creator brings in, and that decision is harder to undo than it looks.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What are the Stripe subscription commission terms for creators on Linkable?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "On a Stripe subscription campaign, you choose one of three terms for the whole campaign: commission on the first payment only (the default), commission on every renewal for the customer's first 12 months, or commission on every renewal for as long as that customer stays subscribed. Whichever you pick applies to the paid Stripe checkouts and invoices that use the creator's promotion code, and payouts run through Linkable.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The customer's discount from that code applies once, on their first payment. The commission term is separate from the discount and decides how many of their future payments the creator gets paid on.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why does this choice matter before you launch?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Because the terms are set per campaign, not per creator, and because a change you make later only applies to new customers. Each customer keeps the terms that were in place the day they first paid. If you launch with lifetime commission and switch to first payment only two months in, the customers who already signed up under the old terms keep paying out on every renewal. Only the customers who sign up after the change follow the new rule.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That split is exactly the kind of thing a creator will notice in their payouts, even if you never mention it. A creator who brought in customers under lifetime terms sees recurring commission keep arriving. A creator who joined after you tightened the terms sees a single payout and nothing more, for what might look like the same work. Decide the structure once, with your margin in mind, rather than adjusting it mid campaign.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do the three options play out for your margin?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "First payment only is the simplest to budget for. You know the commission cost the moment the sale happens, and it never grows with how long the customer stays. It suits brands with tight margins on the first month, or ones running the campaign as a one-off push rather than an ongoing programme.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Commission on renewals for the first 12 months costs more over time, but it pays creators for bringing in customers who actually stick around, not just ones who sign up and churn. For a subscription brand, that is usually the behaviour you want to reward. A refund or cancellation reduces the commission waiting to be paid, so churn in that first year lowers your cost automatically.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Lifetime renewal commission is the most expensive and the hardest to reverse, since every customer who signs up under it keeps that term for as long as they subscribe, regardless of what you set for later campaigns. It can make sense for a small, trusted group of creators you want posting about the brand indefinitely, which is closer to [a long-term partnership](/blog/long-term-creator-partnerships-vs-one-off-posts) than a single campaign.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What does a creator see before they take the deal?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Creators see the renewal terms on the campaign page before they apply, alongside the audience discount their code will carry. There is no hidden clause to find later. If you are weighing commission levels as well as the term, [affiliate commission rates for creators](/blog/affiliate-commission-rates-for-creators) covers how to set a rate that still protects margin.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Say you run a subscription coffee brand on Stripe and launch a campaign offering commission on every renewal for the first 12 months. A creator's followers sign up through their code over a few weeks. Some cancel after a month or two, some stay. The commission waiting on the ones who cancel drops off, and the creator keeps earning only on customers who are still paying, which is the outcome you actually wanted when you picked that term.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you connect Stripe and set this up on Linkable?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You connect your own Stripe account to Linkable, and each creator accepted onto the campaign gets their own promotion code carrying the campaign's audience discount. Stripe only records a code on a payment when the code gives a discount, which is why these campaigns need that audience discount in place. If you are also selling through a store, [affiliate marketing for digital products with creators](/blog/creator-affiliate-marketing-digital-products) walks through combining both.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Once the campaign is live, treat the commission term as fixed for everyone who signs up while it runs, and only revisit it for the next campaign. If you are still deciding how creators get paid more broadly, [how to pay creators for your ecommerce campaigns](/blog/how-to-pay-creators-ecommerce-campaigns) is a useful next read before you open applications.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Set your commission term this week, before you invite a single creator to the campaign, and write down which customers it applies to so you are not guessing later which cohort is under which terms.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "No. The commission term, first payment only, first 12 months, or lifetime, is set at the campaign level and applies to every creator in that campaign, not per creator.",
+      "q": "Can I set different Stripe commission terms for different creators in the same campaign?"
+    },
+    {
+      "a": "The discount applies once at a customer's first payment regardless of later changes, but the commission term a customer's payments follow is locked in from the day they first paid, the same rule that applies to term changes.",
+      "q": "Does changing the discount affect existing customers the same way as changing commission terms?"
+    },
+    {
+      "a": "A cancellation or refund reduces the commission that was waiting to be paid, so you are not paying commission on payments that never happened.",
+      "q": "What happens to commission if a subscriber cancels partway through the year?"
+    },
+    {
+      "a": "No. Stripe campaigns are for digital products, apps, courses, memberships and services, and you connect your own Stripe account directly, with no store required.",
+      "q": "Do I need a Shopify store to run a Stripe subscription commission campaign?"
+    }
+  ]
+}
