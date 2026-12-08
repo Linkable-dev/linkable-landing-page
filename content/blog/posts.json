@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 6958421,
+      "alt": "Man unboxing new clothes from a cardboard box on a table indoors.",
+      "src": "https://images.pexels.com/photos/6958421/pexels-photo-6958421.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/person-holding-clothing-from-cardboard-box-6958421/",
+      "query": "creator unboxing package desk",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@karola-g",
+        "name": "kaboompics"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/6958421/pexels-photo-6958421.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/6958421/pexels-photo-6958421.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/should-creators-accept-gifted-collaborations-6958421-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/should-creators-accept-gifted-collaborations-6958421-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "should-creators-accept-gifted-collaborations",
+    "title": "Should creators accept gifted collaborations from brands",
+    "description": "A guide for creators on when free product is a fair trade for a post, when it is not, and what to agree before saying yes.",
+    "excerpt": "Free product can be a fine place to start or a bad deal in disguise. Here is how to tell the difference before you reply to that email.",
+    "date": "2026-12-08",
+    "updated": "2026-12-08",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Man unboxing new clothes from a cardboard box on a table indoors.",
+    "words": 871,
+    "source": "generated",
+    "keyword": "should creators accept gifted collaborations",
+    "category": "For creators",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 11952304,
       "alt": "Woman in floral dress shopping online with a laptop and credit card indoors.",
       "src": "https://images.pexels.com/photos/11952304/pexels-photo-11952304.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -319,106 +369,6 @@
   },
   {
     "heroImage": {
-      "id": 7309497,
-      "alt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
-      "src": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/a-woman-packing-a-unique-designed-candles-in-a-pink-box-7309497/",
-      "query": "woman packing handmade candles",
-      "width": 6699,
-      "credit": {
-        "url": "https://www.pexels.com/@rdne",
-        "name": "RDNE Stock project"
-      },
-      "height": 4466,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "influencer-marketing-for-woocommerce-stores",
-    "title": "Influencer marketing for WooCommerce stores, step by step",
-    "description": "Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.",
-    "excerpt": "How to run creator campaigns on a WooCommerce store: connect it without a plugin, give every creator their own coupon and let paid orders track their sales.",
-    "date": "2026-12-04",
-    "updated": "2026-12-04",
-    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
-    "imageAlt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
-    "words": 740,
-    "source": "generated",
-    "keyword": "influencer marketing for WooCommerce",
-    "category": "Playbook",
-    "readMinutes": 4,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
-      "id": 7310202,
-      "alt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
-      "src": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/a-person-starting-an-online-business-7310202/",
-      "query": "small business owner laptop desk",
-      "width": 6298,
-      "credit": {
-        "url": "https://www.pexels.com/@rdne",
-        "name": "RDNE Stock project"
-      },
-      "height": 4199,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "linkable-vs-aspire-grin-upfluence",
-    "title": "Linkable vs Aspire, GRIN and Upfluence for growing brands",
-    "description": "Linkable vs Aspire, GRIN and Upfluence compared on price, contracts, fees and finding creators, so a growing ecommerce brand can pick the right fit.",
-    "excerpt": "How Linkable compares with Aspire, GRIN and Upfluence on price, contracts, fees and the way you find creators, using what each company publishes.",
-    "date": "2026-12-04",
-    "updated": "2026-12-04",
-    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
-    "imageAlt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
-    "words": 828,
-    "source": "generated",
-    "keyword": "Linkable vs Aspire, GRIN and Upfluence",
-    "category": "Strategy",
-    "readMinutes": 4,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
       "id": 7283496,
       "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
       "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -514,6 +464,106 @@
     "source": "generated",
     "keyword": "affiliate marketing for digital products",
     "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7309497,
+      "alt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
+      "src": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-woman-packing-a-unique-designed-candles-in-a-pink-box-7309497/",
+      "query": "woman packing handmade candles",
+      "width": 6699,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4466,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "influencer-marketing-for-woocommerce-stores",
+    "title": "Influencer marketing for WooCommerce stores, step by step",
+    "description": "Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.",
+    "excerpt": "How to run creator campaigns on a WooCommerce store: connect it without a plugin, give every creator their own coupon and let paid orders track their sales.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
+    "words": 740,
+    "source": "generated",
+    "keyword": "influencer marketing for WooCommerce",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7310202,
+      "alt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
+      "src": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-person-starting-an-online-business-7310202/",
+      "query": "small business owner laptop desk",
+      "width": 6298,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4199,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "linkable-vs-aspire-grin-upfluence",
+    "title": "Linkable vs Aspire, GRIN and Upfluence for growing brands",
+    "description": "Linkable vs Aspire, GRIN and Upfluence compared on price, contracts, fees and finding creators, so a growing ecommerce brand can pick the right fit.",
+    "excerpt": "How Linkable compares with Aspire, GRIN and Upfluence on price, contracts, fees and the way you find creators, using what each company publishes.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
+    "words": 828,
+    "source": "generated",
+    "keyword": "Linkable vs Aspire, GRIN and Upfluence",
+    "category": "Strategy",
     "readMinutes": 4,
     "author": "Linkable Team"
   },
