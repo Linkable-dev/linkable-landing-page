@@ -62,6 +62,7 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 
 ## Articles for brands
 
+- [Creator marketing for electronics and gadget brands that works](https://www.linkable.link/blog/creator-marketing-electronics-gadget-brands): How electronics and gadget brands brief creators for real demo footage and honest limitations instead of polished product shots.
 - [Stripe subscription commission terms for creators, explained](https://www.linkable.link/blog/stripe-subscription-commission-terms-creators): Pick first payment, first year or lifetime Stripe subscription commission terms for creators before launch, since changes only apply to new customers.
 - [Affiliate marketing for digital products with creators](https://www.linkable.link/blog/creator-affiliate-marketing-digital-products): Affiliate marketing for digital products with creators: track sales with Stripe codes, pay commission on renewals and work with creators anywhere.
 - [Influencer marketing for WooCommerce stores, step by step](https://www.linkable.link/blog/influencer-marketing-for-woocommerce-stores): Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.

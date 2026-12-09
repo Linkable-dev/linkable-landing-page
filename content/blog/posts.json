@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 7880268,
+      "alt": "A person in a jacket holding a case of wireless earbuds outdoors.",
+      "src": "https://images.pexels.com/photos/7880268/pexels-photo-7880268.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/close-up-photo-of-person-holding-earpods-7880268/",
+      "query": "person testing gadget outdoors",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@mart-production",
+        "name": "MART  PRODUCTION"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7880268/pexels-photo-7880268.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7880268/pexels-photo-7880268.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/creator-marketing-electronics-gadget-brands-7880268-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/creator-marketing-electronics-gadget-brands-7880268-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "creator-marketing-electronics-gadget-brands",
+    "title": "Creator marketing for electronics and gadget brands that works",
+    "description": "How electronics and gadget brands brief creators for real demo footage and honest limitations instead of polished product shots.",
+    "excerpt": "Gadget buyers scroll past glossy product shots looking for proof the thing works. Here is how to brief creators for demo footage that actually sells.",
+    "date": "2026-12-09",
+    "updated": "2026-12-09",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "A person in a jacket holding a case of wireless earbuds outdoors.",
+    "words": 962,
+    "source": "generated",
+    "keyword": "creator marketing for electronics and gadget brands",
+    "category": "By category",
+    "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 6958421,
       "alt": "Man unboxing new clothes from a cardboard box on a table indoors.",
       "src": "https://images.pexels.com/photos/6958421/pexels-photo-6958421.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
