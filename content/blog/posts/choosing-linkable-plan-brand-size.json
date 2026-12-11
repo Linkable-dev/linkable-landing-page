@@ -1,0 +1,97 @@
+{
+  "blocks": [
+    {
+      "text": "You open the pricing page, see four tiers, and start doing maths on how many creators you might sign this quarter. That is the wrong number to plan around. The plan that fits your brand depends on how many public campaigns need to be live at the same time, because that is what each tier actually limits.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you choose a Linkable plan for your brand size",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Choosing a Linkable plan for your brand size means matching the tier to the number of public campaigns you want running at once, not the number of creators you hope to work with over a year. Free supports unlimited private campaigns with your own creators. Starter adds up to 2 public campaigns at once and up to 10 new creators a month. Growth raises that to 10 public campaigns and up to 50 new creators a month. Scale goes to 20 public campaigns, up to 100 new creators a month, plus advanced insights and priority support. Every plan, including Free, adds 2.5% of creator driven sales on top of the monthly fee.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why private campaigns don't need a paid plan",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "If you already have a list of creators you want to work with, a founder's personal contacts, past customers who post, people you found through outreach, you can run all of that on the Free plan. Private campaigns are unlimited there, and you get the full collaboration flow: briefs, shipping, content review, affiliate tracking and payouts.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Where brands trip up is assuming private campaigns are a lesser version of public ones. They're not. The only thing Free doesn't give you is visibility to the pool of creators actively applying to campaigns on Linkable, and the ability to run more than a couple of public campaigns at once. If your plan for this quarter is to onboard ten creators you already know, see [how to onboard your first 10 creators on Linkable](/blog/onboard-first-creators), and stay on Free until that changes.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "When do you need a paid plan with public campaigns",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You need a paid plan once you want creators to find you, rather than the other way round. A public campaign goes out to the creators actively applying on Linkable, and applications start coming in within a day of posting it. That's useful when outbound searching has stopped being enough, something covered in [how to find creators for your Shopify brand every month](/blog/how-to-find-creators-shopify-brand).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Starter fits a brand running one seasonal push and maybe a standing affiliate campaign alongside it, two public campaigns at once, with room for up to 10 new creators a month. Growth fits a brand that keeps several campaign types open together, say a gifted campaign for a new product, a paid campaign for a launch, and an affiliate programme for repeat sellers, which is already three running concurrently and well within Growth's 10. Scale is for brands running campaigns across multiple product lines or regions at once, where 20 public campaigns and up to 100 new creators a month stop being a stretch and start being the normal month.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What happens if you guess wrong",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Say you run a skincare brand doing a steady few hundred orders a month, and you sign up for Growth because it's the most popular plan, before you've run a single campaign. For the first month you might have one public campaign live and a handful of creators applying. You're paying for capacity you're not using.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The fix costs you nothing, because you can change plan or cancel any time, and paid plans start with a 30 day free trial. Run your first campaign on Starter, or even on Free with a private group, and watch where the ceiling actually bites. If you find yourself turning away public campaign ideas because you're at the cap, that's the signal to move up a tier, not a guess about how big you want to be someday. The [launch guide for your first creator campaign](/blog/launch-campaign-linkable) walks through getting that first one live.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What the 2.5% fee means for your plan choice",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Every plan, Free included, adds 2.5% of creator driven sales on top of the monthly fee. That's worth factoring in before you pick a tier on campaign count alone. A brand with a handful of affiliate creators doing modest volume pays very little on top of the base fee. A brand running several public campaigns with real sales coming through tracked links and codes will see that 2.5% add up alongside the plan cost, which is one more reason to size the plan to campaigns you're actually running rather than ones you're hoping for. If you're still deciding between campaign types in the first place, [gifted vs paid creator collaborations](/blog/gifted-vs-paid-creator-collaborations) is a useful place to start before you commit to a tier.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Pick a plan this week based on what you're running right now, not what you expect to be running in six months. Start the campaign, watch whether you hit the public campaign cap or the new creator cap first, and change tier only once you've actually felt the ceiling.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Yes. Private campaigns are unlimited on every plan, including Free, while the public campaign limit (2 on Starter, 10 on Growth, 20 on Scale) applies only to campaigns open to creators applying from the wider pool.",
+      "q": "Can I run both private and public campaigns on the same Linkable plan"
+    },
+    {
+      "a": "No. Connecting a store syncs your product catalogue and orders and enables tracked sales and payouts, but it doesn't affect the plan tiers, which are based on public campaign count and new creators per month.",
+      "q": "Does connecting Shopify or WooCommerce change which plan I need"
+    },
+    {
+      "a": "Yes. Every paid plan includes a 30 day free trial, and you can also start entirely on the Free plan running private campaigns with your own creators before deciding whether you need public campaign capacity.",
+      "q": "Is there a cheaper way to test Linkable before committing to a paid plan"
+    },
+    {
+      "a": "For brands running campaigns at a volume beyond Scale's 20 public campaigns, Linkable also offers a managed service where its team plans campaigns, sources creators and manages collaborations on your behalf; you can ask about this through [contact](/contact).",
+      "q": "What if I need more public campaigns than Scale allows"
+    }
+  ]
+}

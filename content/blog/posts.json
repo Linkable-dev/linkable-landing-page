@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 7888684,
+      "alt": "Three professionals engaging in a business discussion in a modern office setting with plants.",
+      "src": "https://images.pexels.com/photos/7888684/pexels-photo-7888684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/people-working-together-in-office-7888684/",
+      "query": "small team reviewing laptop dashboard",
+      "width": 6208,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4139,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7888684/pexels-photo-7888684.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7888684/pexels-photo-7888684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/choosing-linkable-plan-brand-size-7888684-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/choosing-linkable-plan-brand-size-7888684-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "choosing-linkable-plan-brand-size",
+    "title": "Choosing a Linkable plan for your brand size",
+    "description": "Pick the right Linkable plan by counting the public campaigns you need running at once, not the creators you hope to sign this year.",
+    "excerpt": "The right Linkable plan comes down to how many public campaigns you run at once, not how many creators you imagine working with. Here is how to size it properly.",
+    "date": "2026-12-11",
+    "updated": "2026-12-11",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Three professionals engaging in a business discussion in a modern office setting with plants.",
+    "words": 844,
+    "source": "generated",
+    "keyword": "choosing a linkable plan for your brand size",
+    "category": "Strategy",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 6333679,
       "alt": "A young man wearing glasses and a beanie records a video indoors using a tablet and ring light.",
       "src": "https://images.pexels.com/photos/6333679/pexels-photo-6333679.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
