@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 4549411,
+      "alt": "Person using vintage camera with smartphone and laptop in creative setup.",
+      "src": "https://images.pexels.com/photos/4549411/pexels-photo-4549411.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/person-taking-picture-of-devices-4549411/",
+      "query": "creator editing video laptop phone",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@plann-2999237",
+        "name": "Plann"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/4549411/pexels-photo-4549411.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/4549411/pexels-photo-4549411.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/what-to-put-in-a-ugc-portfolio-4549411-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/what-to-put-in-a-ugc-portfolio-4549411-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "what-to-put-in-a-ugc-portfolio",
+    "title": "What to Put in a UGC Portfolio (and How Much)",
+    "description": "Learn exactly what to put in a UGC portfolio, how many examples to include, which formats to mix, and where to host it so brands can find it fast.",
+    "excerpt": "A brand asks for your portfolio and you have three videos scattered across your phone. Here's what actually belongs in it, how many pieces you need, and where to put it.",
+    "date": "2026-12-12",
+    "updated": "2026-12-12",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "Person using vintage camera with smartphone and laptop in creative setup.",
+    "words": 767,
+    "source": "generated",
+    "keyword": "what to put in a ugc portfolio",
+    "category": "For creators",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 7888684,
       "alt": "Three professionals engaging in a business discussion in a modern office setting with plants.",
       "src": "https://images.pexels.com/photos/7888684/pexels-photo-7888684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -519,52 +569,52 @@
   },
   {
     "heroImage": {
-      "id": 7283496,
-      "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
-      "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/woman-in-turtleneck-shirt-using-a-cellphone-7283496/",
-      "query": "creator reading phone message smiling",
-      "width": 6720,
+      "id": 7310202,
+      "alt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
+      "src": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-person-starting-an-online-business-7310202/",
+      "query": "small business owner laptop desk",
+      "width": 6298,
       "credit": {
-        "url": "https://www.pexels.com/@karola-g",
-        "name": "kaboompics"
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
       },
-      "height": 4480,
+      "height": 4199,
       "srcset": [
         {
           "w": 940,
-          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         },
         {
           "w": 1880,
-          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
         }
       ],
       "provider": "pexels",
       "files": [
         {
-          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-940.jpg",
+          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-940.jpg",
           "w": 940
         },
         {
-          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-1880.jpg",
+          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-1880.jpg",
           "w": 1880
         }
       ]
     },
-    "slug": "how-to-find-brands-looking-for-creators",
-    "title": "How to Find Brands Looking for Creators Right Now",
-    "description": "Learn how to find brands looking for creators, spot a real call from a follower grab, and write a reply that stands out.",
-    "excerpt": "Brand call-outs are everywhere, but not all of them are real. Here's where to look, how to spot the ones worth your time, and how to answer one so it gets noticed.",
+    "slug": "linkable-vs-aspire-grin-upfluence",
+    "title": "Linkable vs Aspire, GRIN and Upfluence for growing brands",
+    "description": "Linkable vs Aspire, GRIN and Upfluence compared on price, contracts, fees and finding creators, so a growing ecommerce brand can pick the right fit.",
+    "excerpt": "How Linkable compares with Aspire, GRIN and Upfluence on price, contracts, fees and the way you find creators, using what each company publishes.",
     "date": "2026-12-04",
     "updated": "2026-12-04",
-    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
-    "imageAlt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
-    "words": 680,
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
+    "words": 828,
     "source": "generated",
-    "keyword": "how to find brands looking for creators",
-    "category": "For creators",
-    "readMinutes": 3,
+    "keyword": "Linkable vs Aspire, GRIN and Upfluence",
+    "category": "Strategy",
+    "readMinutes": 4,
     "author": "Linkable Team"
   },
   {
@@ -669,52 +719,52 @@
   },
   {
     "heroImage": {
-      "id": 7310202,
-      "alt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
-      "src": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/a-person-starting-an-online-business-7310202/",
-      "query": "small business owner laptop desk",
-      "width": 6298,
+      "id": 7283496,
+      "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
+      "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/woman-in-turtleneck-shirt-using-a-cellphone-7283496/",
+      "query": "creator reading phone message smiling",
+      "width": 6720,
       "credit": {
-        "url": "https://www.pexels.com/@rdne",
-        "name": "RDNE Stock project"
+        "url": "https://www.pexels.com/@karola-g",
+        "name": "kaboompics"
       },
-      "height": 4199,
+      "height": 4480,
       "srcset": [
         {
           "w": 940,
-          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         },
         {
           "w": 1880,
-          "url": "https://images.pexels.com/photos/7310202/pexels-photo-7310202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
         }
       ],
       "provider": "pexels",
       "files": [
         {
-          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-940.jpg",
+          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-940.jpg",
           "w": 940
         },
         {
-          "path": "/assets/blog/linkable-vs-aspire-grin-upfluence-7310202-1880.jpg",
+          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-1880.jpg",
           "w": 1880
         }
       ]
     },
-    "slug": "linkable-vs-aspire-grin-upfluence",
-    "title": "Linkable vs Aspire, GRIN and Upfluence for growing brands",
-    "description": "Linkable vs Aspire, GRIN and Upfluence compared on price, contracts, fees and finding creators, so a growing ecommerce brand can pick the right fit.",
-    "excerpt": "How Linkable compares with Aspire, GRIN and Upfluence on price, contracts, fees and the way you find creators, using what each company publishes.",
+    "slug": "how-to-find-brands-looking-for-creators",
+    "title": "How to Find Brands Looking for Creators Right Now",
+    "description": "Learn how to find brands looking for creators, spot a real call from a follower grab, and write a reply that stands out.",
+    "excerpt": "Brand call-outs are everywhere, but not all of them are real. Here's where to look, how to spot the ones worth your time, and how to answer one so it gets noticed.",
     "date": "2026-12-04",
     "updated": "2026-12-04",
-    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
-    "imageAlt": "Workspace with laptop, packaging, and handwritten LLC notes, ideal for a small business startup scene.",
-    "words": 828,
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
+    "words": 680,
     "source": "generated",
-    "keyword": "Linkable vs Aspire, GRIN and Upfluence",
-    "category": "Strategy",
-    "readMinutes": 4,
+    "keyword": "how to find brands looking for creators",
+    "category": "For creators",
+    "readMinutes": 3,
     "author": "Linkable Team"
   },
   {
