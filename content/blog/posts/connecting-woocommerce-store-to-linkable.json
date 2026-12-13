@@ -1,0 +1,122 @@
+{
+  "blocks": [
+    {
+      "text": "You run a WooCommerce store, not Shopify, and most creator platforms you have looked at assume Shopify is the only option. You find a plugin to install, go looking for API keys buried in your WordPress settings, and the whole thing stalls before a single creator ever sees your products.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Connecting WooCommerce to Linkable skips all of that. You will not install a plugin or copy an API key into anything.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you connect a WooCommerce store to Linkable",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You type your store's address into Linkable, then approve Linkable on WooCommerce's own authorisation screen inside your WordPress admin. That is the whole connection. There is no plugin to install first and no API key to find and paste in.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "WooCommerce already has a built-in way for outside apps to ask for permission, and Linkable uses that screen directly. You stay inside your own WordPress admin the entire time, so you can see exactly what access you are granting before you confirm it. Once you approve, the connection is live.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What happens to your catalogue and shipping zones once you connect",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Your store's products become your catalogue on Linkable automatically, no re-entering titles, prices or images. Creators browsing your campaign, or a Linkable team member setting one up for you, see the same products that are live in your WooCommerce store.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Your shipping zones fill in your shipping countries if you have not set any on Linkable yet, and your store's currency becomes your account's currency. If your store already ships to a dozen countries and prices in euros, that carries straight across. You are not rebuilding settings you already configured once in WooCommerce.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "You can also sign up for Linkable directly with WooCommerce instead of connecting an existing account afterwards. Linkable sets up your brand from your store's name, website, country, currency and shipping zones in one pass, so there is less manual entry even before you launch your first campaign. If you would rather start from scratch, [Choosing a Linkable plan for your brand size](/blog/choosing-linkable-plan-brand-size) is a reasonable next stop.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How does commission tracking work on a WooCommerce campaign",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Each creator accepted onto a WooCommerce commission campaign gets their own coupon in your store, carrying the campaign's audience discount. When a shopper places a paid order using that coupon, it counts as that creator's sale, and their commission gets paid out through Linkable.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This matters because WooCommerce sales are tracked by the creator's code, not by a link someone clicks. That means a commission campaign on WooCommerce needs an audience discount attached to it, since the code is how the sale gets attributed to the right creator in the first place.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If a customer returns the order or the payment is cancelled, the commission waiting to be paid is reduced to match. And when a collaboration ends, the coupon is switched off, so there is no loose code still working in the wild after the relationship has finished. If leaked or misused codes are a worry for your store generally, [The Hidden Cost of Uncontrolled Discount Codes](/blog/leaked-discount-codes) covers the risk in more depth.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What if you sell digital products through Stripe instead",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "WooCommerce is for physical stores, but if you sell a digital product, an app, a course, a membership or a subscription, you connect your own Stripe account instead and the same pattern applies. Each accepted creator gets their own promotion code in your Stripe account, carrying the campaign's discount, and paid checkouts or invoices using that code count as their sale.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "One thing to know if you run subscriptions through Stripe: you choose per campaign whether commission applies on the first payment only, on renewals through the customer's first twelve months, or for as long as that customer stays subscribed. Each customer keeps the terms that were in place when they first paid, and a later change only applies to new customers going forward. [Stripe subscription commission terms for creators, explained](/blog/stripe-subscription-commission-terms-creators) walks through the options in detail.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Should you connect a store at all",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You do not have to. Linkable works with no store connected too, which is a reasonable starting point if you are only running gifted campaigns and have nowhere for tracked sales to land yet. But if commission or affiliate campaigns are part of your plan, connecting WooCommerce or Stripe is what turns a creator's code into an actual, paid-out sale rather than something you are reconciling by hand in a spreadsheet.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "For a broader look at how WooCommerce brands approach creator marketing once the store is connected, see [Influencer marketing for WooCommerce stores, step by step](/blog/influencer-marketing-for-woocommerce-stores).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you have not connected your store yet, do it this week, before you set up your next campaign. The connection takes minutes, and every campaign you launch afterwards starts with a catalogue, shipping zones and currency already in place, instead of entering them by hand.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "No. You approve Linkable on WooCommerce's own authorisation screen inside your WordPress admin. There is nothing to install and no API key to copy.",
+      "q": "Do I need to install a plugin to connect WooCommerce to Linkable"
+    },
+    {
+      "a": "No. Your store stays the source of truth. Linkable reads your existing products, shipping zones and currency to build your catalogue; it does not edit your store.",
+      "q": "Will connecting WooCommerce change prices or products in my store"
+    },
+    {
+      "a": "No. WooCommerce sales are tracked by the creator's coupon code rather than a link, so a commission campaign on WooCommerce needs an audience discount attached for sales to attribute correctly.",
+      "q": "Can I run a WooCommerce campaign without a discount code"
+    },
+    {
+      "a": "The coupon is switched off automatically once the collaboration ends, so it stops working for new orders while any commission already earned is unaffected.",
+      "q": "What happens to a creator's coupon when the collaboration ends"
+    }
+  ]
+}

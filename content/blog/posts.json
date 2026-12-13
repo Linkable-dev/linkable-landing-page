@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 7857589,
+      "alt": "Woman running an online store, managing orders with a laptop and tablet, surrounded by cardboard boxes.",
+      "src": "https://images.pexels.com/photos/7857589/pexels-photo-7857589.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-woman-in-gray-tank-top-writing-on-white-paper-7857589/",
+      "query": "woman reviewing online store dashboard",
+      "width": 6016,
+      "credit": {
+        "url": "https://www.pexels.com/@kampus",
+        "name": "Kampus Production"
+      },
+      "height": 4016,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7857589/pexels-photo-7857589.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7857589/pexels-photo-7857589.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/connecting-woocommerce-store-to-linkable-7857589-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/connecting-woocommerce-store-to-linkable-7857589-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "connecting-woocommerce-store-to-linkable",
+    "title": "Connecting Your WooCommerce Store to Linkable, No Plugin",
+    "description": "Learn how connecting a WooCommerce store to Linkable works: one authorisation screen in WordPress, no plugin, no API keys to copy.",
+    "excerpt": "Connecting WooCommerce to Linkable takes a store address and one click in your WordPress admin. No plugin, no API keys, and your catalogue and shipping zones are ready to go.",
+    "date": "2026-12-13",
+    "updated": "2026-12-13",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "Woman running an online store, managing orders with a laptop and tablet, surrounded by cardboard boxes.",
+    "words": 810,
+    "source": "generated",
+    "keyword": "connecting woocommerce store to linkable",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 4549411,
       "alt": "Person using vintage camera with smartphone and laptop in creative setup.",
       "src": "https://images.pexels.com/photos/4549411/pexels-photo-4549411.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
