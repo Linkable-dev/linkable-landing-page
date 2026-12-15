@@ -1,0 +1,112 @@
+{
+  "blocks": [
+    {
+      "text": "Say you run a small supplements brand and a creator's affiliate code drove a strong week of sales through your store. You approve the commission, pay it out, and move on. Three weeks later, a chunk of those same orders come back as refunds, maybe sizing issues, maybe customers who changed their mind after a return window closed. The commission you already paid was calculated on orders that no longer exist.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This is the exact gap that trips up brands running creator commission campaigns, and it is worth sorting out before you scale the programme, not after.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What happens to commission when a sale is refunded?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "On Linkable, a refund or cancellation reduces the commission waiting to be paid. The amount owed to the creator drops to match what the customer actually kept, not what they originally ordered. If a creator's code is attached to several orders and one gets refunded, the commission tied to that order comes out of the total before it is paid.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That sounds obvious once you say it out loud. Most brands do not build a process around it, because the refund and the commission payout happen on different timelines, often weeks apart, and nobody is checking the two against each other.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why overpaying on refunded sales adds up fast",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Refunds are not evenly spread across every brand. A skincare line with a patch-test issue, an apparel brand dealing with sizing, a supplement brand with a generous returns policy, all of these carry higher refund rates than, say, a coffee subscription. If your commission structure pays out before refunds have had time to land, you are effectively paying creators a bonus for orders that cost you nothing in revenue.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Multiply that across several creators running the same campaign and the gap stops being a rounding error. It starts showing up as margin you cannot account for when you sit down to work out whether the campaign actually paid for itself, something we cover in more detail in [how to measure creator marketing ROI without guessing](/blog/how-to-measure-creator-marketing-roi).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do WooCommerce and Stripe campaigns track this automatically?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "On a WooCommerce commission campaign, each accepted creator gets their own coupon in your store, carrying the campaign's audience discount. A paid order that uses the coupon counts as that creator's sale. When that order is refunded or cancelled, the commission waiting to be paid for that creator drops accordingly, and the coupon is switched off once the collaboration ends so it cannot keep generating sales after the fact.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Stripe campaigns work the same way for digital products, apps, courses, memberships and subscriptions. Each creator gets their own promotion code in your Stripe account, paid checkouts and invoices that use it count as their sales, and a refund cancels the commission that was waiting. Stripe only records the code on a payment when it carries a discount, which is why these campaigns need an audience discount attached, since sales are tracked by the creator's code rather than by a link. For the full mechanics of connecting a store, see [connecting your WooCommerce store to Linkable](/blog/connecting-woocommerce-store-to-linkable).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What if the creator has already been paid before the refund comes in?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "This is where timing matters. The system reduces commission that is still waiting to be paid, so the earlier you pay out relative to your store's refund window, the more exposure you carry. A brand with a generous thirty day return policy that pays commission weekly is paying before most refunds have had a chance to happen.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The fix is not to stop paying creators promptly, since slow payouts are their own problem and we have written about [how to pay creators for your ecommerce campaigns](/blog/how-to-pay-creators-ecommerce-campaigns). The fix is to know your own refund window and treat anything inside it as provisional until it clears.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How should you set up a campaign so refunds don't slip through?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Start with the audience discount. Without it, WooCommerce and Stripe cannot attribute a sale to a creator at all, let alone adjust it later, so this is not optional for a commission campaign. Check your reporting on a cadence that matches your refund window rather than your pay cycle, so you catch adjustments before they become a dispute with a creator. And if you are running subscription commission through Stripe, decide up front whether you are paying on the first payment only, on renewals through the first year, or for as long as the customer stays subscribed, since each of those carries a different refund exposure over time. The details are in [Stripe subscription commission terms for creators, explained](/blog/stripe-subscription-commission-terms-creators).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Linkable's reporting shows tracked sales per campaign and per creator, so the adjustment is visible rather than something you have to reconcile by hand against your store.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you are running an affiliate or commission campaign right now, pull up this week's commission report before your next payout and check which of those sales fall inside your store's refund window. That single check is the difference between paying for sales that stuck and paying for sales that already came back.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "No. Commission adjustments for refunds apply to affiliate commission campaigns tracked through WooCommerce or Stripe. Gifted product and fixed paid fees are not tied to ongoing sales, so there is no commission to reduce.",
+      "q": "Does refund handling apply to gifted and paid collaborations too?"
+    },
+    {
+      "a": "Yes, for WooCommerce and Stripe campaigns. Sales are tracked by the creator's coupon or promotion code rather than by link, and Stripe only records the code on a payment when it carries a discount, so the campaign needs an audience discount attached.",
+      "q": "Do I need a discount code for commission tracking to work at all?"
+    },
+    {
+      "a": "The coupon or code is switched off once the collaboration ends, so it stops generating attributable sales. Any commission already waiting to be paid is settled based on sales and refunds up to that point.",
+      "q": "What happens to a creator's coupon or promotion code when the campaign ends?"
+    },
+    {
+      "a": "It depends on the renewal terms chosen for the campaign. If commission is paid on the first payment only, a later refund on a renewal has no commission to reverse, but if renewals are included, a refunded renewal reduces the commission waiting to be paid for that period.",
+      "q": "Does a refund on a subscription affect ongoing commission?"
+    }
+  ]
+}

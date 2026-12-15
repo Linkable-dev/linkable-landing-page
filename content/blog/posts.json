@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 6862458,
+      "alt": "Overhead view of woman organizing finances on bed with laptop and checks.",
+      "src": "https://images.pexels.com/photos/6862458/pexels-photo-6862458.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/overhead-shot-of-a-woman-holding-a-cheque-6862458/",
+      "query": "person checking store refund laptop",
+      "width": 6240,
+      "credit": {
+        "url": "https://www.pexels.com/@cottonbro",
+        "name": "cottonbro studio"
+      },
+      "height": 4160,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/6862458/pexels-photo-6862458.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/6862458/pexels-photo-6862458.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/handling-refunds-creator-commission-payouts-6862458-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/handling-refunds-creator-commission-payouts-6862458-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "handling-refunds-creator-commission-payouts",
+    "title": "How to handle refunds in creator commission payouts",
+    "description": "Learn how refunds should reduce commission still owed to creators, and how to set up WooCommerce or Stripe campaigns so you never overpay on a reversed sale.",
+    "excerpt": "A sale that gets refunded is not a sale. If your payout process does not account for that, you end up paying creators commission on orders that never stuck.",
+    "date": "2026-12-15",
+    "updated": "2026-12-15",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Overhead view of woman organizing finances on bed with laptop and checks.",
+    "words": 843,
+    "source": "generated",
+    "keyword": "handling refunds in creator commission payouts",
+    "category": "Measurement",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 6214968,
       "alt": "Close-up of a person using a smartphone while holding a coffee cup, showcasing digital communication.",
       "src": "https://images.pexels.com/photos/6214968/pexels-photo-6214968.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
