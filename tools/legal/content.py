@@ -567,12 +567,12 @@ BOT = {
               '<a href="/bot/ips.txt">https://www.linkable.link/bot/ips.txt</a>. Today these are:'),
         ('ul', [f'<code>{ip}</code>' for ip in BOT_IPS]),
         ('p', 'A request with this user agent from any other address is not from us.'),
-        ('p', 'LinkableBot can also sign its requests, using HTTP Message Signatures (Web Bot Auth). '
-              'A signed request carries the headers <code>Signature-Agent</code>, '
+        ('p', 'LinkableBot signs its requests, using HTTP Message Signatures (Web Bot Auth). '
+              'Each request carries the headers <code>Signature-Agent</code>, '
               '<code>Signature-Input</code> and <code>Signature</code>, and can be checked against '
               'our public key:'),
         ('p', f'<a href="{BOT_KEYS}">{BOT_KEYS}</a>'),
-        ('p', 'The one-off read of a product page a brand pastes in is not signed.'),
+        ('p', 'This includes the one-off read of a product page a brand pastes in.'),
 
         ('h2', 'How it behaves'),
         ('ul', [
