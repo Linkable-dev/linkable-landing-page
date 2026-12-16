@@ -496,10 +496,12 @@ PAGES = [PRIVACY, TERMS, COOKIES]
 # public/bot/ips.txt and the crawler's fixed egress IPs (europe-west2 and
 # europe-west1); the user agent must match what the crawler sends.
 
-BOT_UPDATED = '2 December 2026'
+BOT_UPDATED = '16 December 2026'
 BOT_UA = 'Mozilla/5.0 (compatible; LinkableBot/1.0; +https://www.linkable.link/bot)'
 BOT_IPS = ['34.39.54.255', '34.79.128.123']
 BOT_CONTACT = 'team@linkable.link'
+# The crawler's public key (linkable repo: client/src/lib/server/bot_directory.ts).
+BOT_KEYS = 'https://app.linkable.link/.well-known/http-message-signatures-directory'
 
 BOT = {
     'slug': 'bot',
@@ -565,6 +567,12 @@ BOT = {
               '<a href="/bot/ips.txt">https://www.linkable.link/bot/ips.txt</a>. Today these are:'),
         ('ul', [f'<code>{ip}</code>' for ip in BOT_IPS]),
         ('p', 'A request with this user agent from any other address is not from us.'),
+        ('p', 'LinkableBot can also sign its requests, using HTTP Message Signatures (Web Bot Auth). '
+              'A signed request carries the headers <code>Signature-Agent</code>, '
+              '<code>Signature-Input</code> and <code>Signature</code>, and can be checked against '
+              'our public key:'),
+        ('p', f'<a href="{BOT_KEYS}">{BOT_KEYS}</a>'),
+        ('p', 'The one-off read of a product page a brand pastes in is not signed.'),
 
         ('h2', 'How it behaves'),
         ('ul', [
@@ -574,7 +582,9 @@ BOT = {
             'It waits at least 2 seconds between requests to the same site.',
             'It reads a site only when a creator or the Linkable team is working on that brand. '
             'It does not crawl the web at large.',
-            'It reads the same site again at most about once a day.',
+            'Once it has read a site, it reads it again at most about once a day. If a site '
+            'turns it away, it may ask again a few hours later, and after that about once a '
+            'day.',
         ]),
 
         ('h2', 'How to block or limit it'),
