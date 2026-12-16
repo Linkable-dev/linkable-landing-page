@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 8132424,
+      "alt": "A man wearing an orange beanie using a smartphone in a soundproof room.",
+      "src": "https://images.pexels.com/photos/8132424/pexels-photo-8132424.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/man-in-white-crew-neck-t-shirt-and-orange-knit-cap-holding-smartphone-8132424/",
+      "query": "creator checking phone sales",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@anna-pou",
+        "name": "Anna Pou"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/8132424/pexels-photo-8132424.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/8132424/pexels-photo-8132424.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/are-affiliate-commission-deals-worth-it-creators-8132424-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/are-affiliate-commission-deals-worth-it-creators-8132424-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "are-affiliate-commission-deals-worth-it-creators",
+    "title": "Are affiliate commission deals worth it for creators",
+    "description": "A brand offers commission instead of a fee. Here's how to tell if it pays off, and what to ask about tracking before you agree.",
+    "excerpt": "A brand offers you a percentage on sales instead of a fee. Here's how to work out if that's a fair deal or unpaid work with extra steps.",
+    "date": "2026-12-16",
+    "updated": "2026-12-16",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "A man wearing an orange beanie using a smartphone in a soundproof room.",
+    "words": 848,
+    "source": "generated",
+    "keyword": "are affiliate commission deals worth it for creators",
+    "category": "For creators",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 6862458,
       "alt": "Overhead view of woman organizing finances on bed with laptop and checks.",
       "src": "https://images.pexels.com/photos/6862458/pexels-photo-6862458.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -4569,56 +4619,6 @@
   },
   {
     "heroImage": {
-      "id": 6593779,
-      "alt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
-      "src": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
-      "query": "content creator filming smartphone ring light",
-      "width": 6027,
-      "credit": {
-        "url": "https://www.pexels.com/@shvetsa",
-        "name": "Anna Shvets"
-      },
-      "height": 4018,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "how-to-find-creators-shopify-brand",
-    "title": "How to find creators for your Shopify brand every month",
-    "description": "How to find creators for your Shopify brand with a repeatable process: applications first, then targeted discovery, then hand-picked invitations.",
-    "excerpt": "A repeatable sourcing process for Shopify brands: let creators apply, use discovery to fill the gaps, then invite by hand. Plus the signals that matter more than follower count.",
-    "date": "2026-09-08",
-    "updated": "2026-09-08",
-    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
-    "imageAlt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
-    "words": 1348,
-    "source": "generated",
-    "keyword": "how to find creators for your shopify brand",
-    "category": "Sourcing",
-    "readMinutes": 7,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
       "id": 6958455,
       "alt": "A person unboxes a small item from a cardboard package filled with crinkle paper, indoors.",
       "src": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -4665,6 +4665,56 @@
     "keyword": "gifted vs paid creator collaborations",
     "category": "Strategy",
     "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 6593779,
+      "alt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
+      "src": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
+      "query": "content creator filming smartphone ring light",
+      "width": 6027,
+      "credit": {
+        "url": "https://www.pexels.com/@shvetsa",
+        "name": "Anna Shvets"
+      },
+      "height": 4018,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "how-to-find-creators-shopify-brand",
+    "title": "How to find creators for your Shopify brand every month",
+    "description": "How to find creators for your Shopify brand with a repeatable process: applications first, then targeted discovery, then hand-picked invitations.",
+    "excerpt": "A repeatable sourcing process for Shopify brands: let creators apply, use discovery to fill the gaps, then invite by hand. Plus the signals that matter more than follower count.",
+    "date": "2026-09-08",
+    "updated": "2026-09-08",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
+    "words": 1348,
+    "source": "generated",
+    "keyword": "how to find creators for your shopify brand",
+    "category": "Sourcing",
+    "readMinutes": 7,
     "author": "Linkable Team"
   }
 ]
