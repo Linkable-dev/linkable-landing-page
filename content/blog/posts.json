@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 11361108,
+      "alt": "Close-up of camera setup during an indoor filming session with a blurred speaker in the background.",
+      "src": "https://images.pexels.com/photos/11361108/pexels-photo-11361108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/video-camera-on-stabilizer-11361108/",
+      "query": "creator filming product review desk",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@federico-gonzalez-189555971",
+        "name": "Federico González"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/11361108/pexels-photo-11361108.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/11361108/pexels-photo-11361108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/how-to-write-a-content-proposal-for-brand-11361108-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/how-to-write-a-content-proposal-for-brand-11361108-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "how-to-write-a-content-proposal-for-brand",
+    "title": "How to write a content proposal for a brand",
+    "description": "Learn how to write a content proposal for a brand with one clear idea, deliverables, timing and what you need from them to get a yes.",
+    "excerpt": "A vague \"I'd love to work with you\" gets ignored. Here's how to turn that into a proposal a brand can actually say yes to.",
+    "date": "2026-12-18",
+    "updated": "2026-12-18",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Close-up of camera setup during an indoor filming session with a blurred speaker in the background.",
+    "words": 717,
+    "source": "generated",
+    "keyword": "how to write a content proposal for a brand",
+    "category": "For creators",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 7698913,
       "alt": "An office setting with a person analyzing charts and graphs at a desk with a laptop and smartphone.",
       "src": "https://images.pexels.com/photos/7698913/pexels-photo-7698913.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
