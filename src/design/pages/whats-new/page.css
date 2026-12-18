@@ -1,0 +1,20 @@
+@import '../../site.css';
+/* What's new: this page is not in the design export, so its styles are written
+   here by hand in the design's own values (colours, radii and type of the Blog
+   and Post pages). tools/design/import.py leaves this file alone. */
+.wn-month + .wn-month{margin-top:64px}
+.wn-month-h{margin:0;padding-bottom:20px;font-size:26px;line-height:1.2;letter-spacing:-0.02em;font-weight:500;color:#232323}
+.wn-item{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;padding:28px 0;border-top:1px solid #ECEAE5;scroll-margin-top:96px}
+.wn-month .wn-item:last-child{border-bottom:1px solid #ECEAE5}
+.wn-date{padding-top:5px;font-size:14.5px;line-height:1.4;color:#666563}
+.wn-title{margin:0;font-size:22px;line-height:1.25;letter-spacing:-0.02em;font-weight:500;color:#232323}
+.wn-text{margin:8px 0 0;max-width:620px;font-size:16px;line-height:1.6;color:#666563}
+.wn-empty{padding:56px 24px;border-radius:28px;background:#F6F4EF;border:1px solid #ECEAE5;text-align:center;font-size:18px;line-height:1.55;color:#666563}
+/* The newsletter box: the Blog page's own rules. */
+.bl-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 56px;border-radius:28px;background:#F6F4EF;border:1px solid #ECEAE5}
+.bl-form{display:flex;gap:8px;padding:6px;border-radius:999px;background:#FFFFFF;border:1px solid #E3E0DA}
+.bl-form input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:0 16px;font:400 15px 'Satoshi',system-ui,sans-serif;color:#232323}
+.bl-form input::placeholder{color:#9C9A95}
+@media (max-width: 1000px){.bl-news{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 22px}}
+@media (max-width: 620px){.bl-form{flex-direction:column;border-radius:20px}.bl-form input{height:44px}}
+@media (max-width: 620px){.wn-item{grid-template-columns:minmax(0,1fr);gap:6px;padding:24px 0}.wn-date{padding-top:0}.wn-month + .wn-month{margin-top:48px}}

@@ -1,12 +1,14 @@
 // Pulls every published article from the blog database (Supabase) into the
 // content cache, then renders the blog (tools/design/build.mjs): every post at
 // blog/<slug>/index.html, the blog index and the sitemap. Removes pages for
-// articles that are no longer published.
+// articles that are no longer published. Then refreshes /whats-new from the
+// ops app's published product updates (tools/whats-new/sync.mjs).
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  required
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, CONTENT, readJson, writeJson, updateSitemap } from './lib.mjs';
 import { buildBlog } from '../design/build.mjs';
+import { syncWhatsNew } from '../whats-new/sync.mjs';
 
 const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) { console.error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required'); process.exit(1); }
@@ -79,4 +81,11 @@ for (const slug of before) if (!now.has(slug)) xml = xml.replace(new RegExp(`  <
 fs.writeFileSync(sm, xml);
 // State fingerprint used by the workflow's change check (see blog-sync.yml).
 writeJson(path.join(CONTENT, 'sync-state.json'), { published: rows.length, latest: rows.map((r) => r.updated_at).sort().pop() || null, syncedAt: new Date().toISOString() });
+// The product updates page rides along: same run, same commit. It reads a
+// public list from the ops app and never fails this sync.
+try {
+  await syncWhatsNew();
+} catch (e) {
+  console.warn(`What's new was left as it is: ${e.message}`);
+}
 console.log(`synced ${generated.length} published article(s): ${generated.map((p) => p.slug).join(', ') || 'none'}`);

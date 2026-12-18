@@ -1,0 +1,40 @@
+<section id="top" style="padding: 72px 0 24px">
+<div class="wrap" style="text-align: center">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: .2em; color: #666563">WHAT’S NEW</div>
+<h1 class="h1" style="margin: 18px auto 0; max-width: 760px; font-size: clamp(40px, 4vw, 58px); line-height: 1.08; letter-spacing: -0.045em; font-weight: 500; color: #232323; text-wrap: balance">What’s new at Linkable</h1>
+<p style="margin: 16px auto 0; max-width: 600px; font-size: 19px; line-height: 1.55; color: #666563; text-wrap: balance">Product releases, features, integrations and improvements.</p>
+</div>
+</section>
+
+<section id="updates" aria-label="Product updates" style="padding: 32px 0 72px">
+<div class="wrap" style="max-width: 920px">
+<sc-for list="{{months}}" as="m">
+<div class="wn-month">
+<h2 class="wn-month-h">{{m.label}}</h2>
+<sc-for list="{{m.items}}" as="u">
+<article class="wn-item" id="{{u.anchor}}">
+<time class="wn-date" datetime="{{u.day}}">{{u.date}}</time>
+<div>
+<h3 class="wn-title">{{u.title}}</h3>
+<sc-if value="{{u.summary}}"><p class="wn-text">{{u.summary}}</p></sc-if>
+<sc-if value="{{u.more}}"><a class="btn btn-ghost btn-arrow" href="{{u.more}}" style="margin-top: 20px; min-height: 44px; font-size: 15px; padding: 0 6px 0 20px; gap: 14px">Learn more<span class="dot" style="width: 32px; height: 32px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{empty}}"><div class="wn-empty">New releases will be listed here.</div></sc-if>
+</div>
+</section>
+
+<!-- newsletter -->
+
+<section id="start" aria-label="Get started" style="padding: 24px 0 96px">
+<div class="wrap" style="text-align: center">
+<h2 class="h2" style="margin: 0 auto; max-width: 760px; font-size: 44px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; color: #232323">Build better creator partnerships</h2>
+<div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a class="btn btn-primary btn-arrow" href="https://app.linkable.link/auth/brand/sign-up" style="min-height: 48px; font-size: 15px; padding: 0 6px 0 22px; gap: 14px">Start your free trial<span class="dot" style="width: 32px; height: 32px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a>
+<a class="btn btn-ghost btn-arrow" href="https://calendly.com/federico-linkable/linkable-demo" target="_blank" rel="noopener" style="min-height: 48px; font-size: 15px; padding: 0 6px 0 22px; gap: 14px">Book a demo<span class="dot" style="width: 32px; height: 32px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+</section>

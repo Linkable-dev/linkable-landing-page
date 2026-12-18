@@ -21,6 +21,8 @@ export class PageLogic extends DCLogic {
       moreShow: inCat.length > limit,
       showMore: () => this.setState({ limit: limit + PAGE }),
       newsError: (this.state && this.state.newsError) || null,
+      newsMessage: (this.state && this.state.newsMessage) || '',
+      newsBusy: (this.state && this.state.newsBusy) ? true : null,
       subbed: subbed, notSubbed: !subbed,
       subscribe: (e) => subscribe(this, e),
       cookieShow: !(this.state && this.state.cookieDone),

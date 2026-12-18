@@ -31,6 +31,7 @@ export const CARDS = [
   { name: 'contact', path: '/contact/index.html', mode: 'hero' },
   { name: 'pricing', path: '/pricing/index.html', mode: 'title' },
   { name: 'blog', path: '/blog/index.html', mode: 'title' },
+  { name: 'whats-new', path: '/whats-new/index.html', mode: 'title' },
   { name: 'privacy-policy', path: '/legal/privacy-policy/index.html', mode: 'title' },
   { name: 'terms-of-service', path: '/legal/terms-of-service/index.html', mode: 'title' },
   { name: 'cookie-policy', path: '/legal/cookie-policy/index.html', mode: 'title' },
@@ -63,7 +64,9 @@ const ctx = await browser.newContext({ viewport: { width: W, height: H }, device
 await ctx.addInitScript(() => localStorage.setItem('lk-consent', JSON.stringify({ version: 1, at: Date.now(), analytics: false, marketing: false })));
 const page = await ctx.newPage();
 fs.mkdirSync(OUT, { recursive: true });
-for (const c of CARDS) {
+// OG_ONLY=whats-new renders that card alone and leaves the others as they are.
+const only = (process.env.OG_ONLY || '').split(',').filter(Boolean);
+for (const c of CARDS.filter((x) => !only.length || only.includes(x.name))) {
   await page.goto(BASE + c.path, { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: COMMON + (c.mode === 'hero' ? HERO : TITLE) });
   if (c.mode === 'title') await page.evaluate((rings) => document.getElementById('top').insertAdjacentHTML('afterbegin', rings), RINGS);

@@ -12,6 +12,7 @@ small vanilla JavaScript runtime for the interactions. There is no framework and
 | `/creators`, `/pricing`, `/autopilot`, `/contact` | `<route>/index.html` | `creators`, `pricing`, `autopilot`, `contact` |
 | `/blog` | `blog/index.html` | `blog` |
 | `/blog/<slug>` | `blog/<slug>/index.html` | `post` |
+| `/whats-new` | `whats-new/index.html` | `whats-new` |
 | `/legal/privacy-policy`, `/legal/terms-of-service`, `/legal/cookie-policy` | `legal/<slug>/index.html` | `legal` |
 | `/bot` (the LinkableBot crawler page) | `bot/index.html` | `legal` |
 | not-found page | `404.html` (served by Vercel for unknown routes) | `notfound` |
@@ -49,7 +50,7 @@ node tools/design/build.mjs                                    # templates + con
 - **Build.** `tools/design/build.mjs` renders each template with `src/design/render.js` at its initial state,
   adds the `<head>` (SEO tags carried over from the old pages, the consent-gated tracking tags in
   `tools/design/tracking.html`, font preloads) and writes the page. Pages fed by content also embed it as JSON.
-  `node tools/design/build.mjs static|blog|legal` rebuilds one group.
+  `node tools/design/build.mjs static|blog|legal|whats-new` rebuilds one group.
 - **Runtime.** `src/design/entry.js` loads the page's template and logic class, and `src/design/runtime.js`
   re-renders on every state change, patching the live DOM in place so the demo video keeps playing and entry
   animations do not replay. `src/design/actions.js` holds the contact form, the newsletter box and "copy link".
@@ -82,8 +83,8 @@ then rebuild.
 
 ## Forms
 
-The contact form and the newsletter box POST to `api/form.js`, a Vercel serverless function that emails each
-submission to `federico@linkable.link` through Resend. Environment variables on the Vercel project:
+The contact form POSTs to `api/form.js`, a Vercel serverless function that emails each submission to
+`federico@linkable.link` through Resend. Environment variables on the Vercel project:
 
 | Variable | Value |
 | --- | --- |
@@ -92,8 +93,32 @@ submission to `federico@linkable.link` through Resend. Environment variables on 
 | `FORM_FROM` | optional, sender (default `Linkable website <noreply@linkable.link>`) |
 
 If the function is unavailable the page falls back to opening the visitor's mail client, addressed to
-`federico@linkable.link`. To use another backend instead, set `VITE_FORM_ENDPOINT` at build time (the forms
-POST JSON `{ ...fields, form: "contact" | "newsletter", page }`).
+`federico@linkable.link`. To use another backend instead, set `VITE_FORM_ENDPOINT` at build time (the form
+POSTs JSON `{ ...fields, form: "contact", page }`).
+
+The newsletter box is the sign-up for the weekly Brand Newsletter. It POSTs JSON `{ email, page, company }` to the
+ops app (`NEWSLETTER_ENDPOINT` in `src/config.js`, `VITE_NEWSLETTER_ENDPOINT` to override), which keeps the list and
+answers the sentence the box shows. `company` is a hidden field only a robot fills. The ops app takes sign-ups from
+`www.linkable.link` and `linkable.link` only, so on a preview deployment or on localhost the box answers that it
+could not sign you up. The box is on the blog index, under every article for brands and on `/whats-new`; an
+article in the category `For creators` does not show it (`post.newsletter` in `tools/design/build.mjs`).
+
+## What's new
+
+`/whats-new` lists Linkable's product updates, newest first, under month headings. They are written and published
+in the ops app (Brand newsletter, Product updates), and the weekly newsletter links to the page and to single
+entries (`/whats-new#u-1a2b3c4d`; the anchor comes from the update's id and never changes).
+
+- `tools/whats-new/sync.mjs` reads the ops app's public list of published updates (`FEED_URL` in
+  `tools/whats-new/feed.mjs`, `WHATS_NEW_FEED_URL` to override, `file://` allowed), writes
+  `content/whats-new/updates.json`, renders the page and sets its day in the sitemap. The blog sync calls it, so
+  the same workflow run and the same commit carry both; `npm run whats-new:sync` runs it alone. A list that cannot
+  be read, or is not a list of updates, leaves the page as it is.
+- The workflow's ten-minute check also compares the list with the one last synced
+  (`content/whats-new/sync-state.json`), and the ops app asks for a run whenever a published update changes.
+- The page is not in the design export. `tools/design/import.py` builds its template from the Blog page's header,
+  newsletter box and footer around `tools/design/whats-new.html`; its `page.css` and `state.js` under
+  `src/design/pages/whats-new/` are written by hand.
 
 ## Blog articles
 

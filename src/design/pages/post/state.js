@@ -34,6 +34,11 @@ export class PageLogic extends DCLogic {
       toc: post.toc.map((x, i) => ({ ...x, cls: i === t ? 'on' : '' })),
       copyLabel: copied ? 'Link copied' : 'Copy link',
       copyLink: (e) => copyLink(this, e, post.url),
+      subbed: !!(this.state && this.state.subbed), notSubbed: !(this.state && this.state.subbed),
+      newsError: (this.state && this.state.newsError) || null,
+      newsMessage: (this.state && this.state.newsMessage) || '',
+      newsBusy: (this.state && this.state.newsBusy) ? true : null,
+      subscribe: (e) => subscribe(this, e),
       cookieShow: !(this.state && this.state.cookieDone),
       cookieAccept: () => { acceptAll(); this.setState({ cookieDone: true }); },
       cookieReject: () => { rejectAll(); this.setState({ cookieDone: true }); }
