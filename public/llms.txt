@@ -167,6 +167,7 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 ## More
 
 - [Blog](https://www.linkable.link/blog): every article, newest first
+- [What’s new at Linkable](https://www.linkable.link/whats-new): Product releases, features, integrations and improvements from Linkable, the creator marketing platform for ecommerce brands. Newest first.
 - [Contact Linkable – Speak With the Team](https://www.linkable.link/contact): Get in touch with the Linkable team for support, partnerships, or press inquiries. We usually reply within 24 hours.
 - [Sign up as a brand](https://app.linkable.link/auth/brand/sign-up)
 - [Sign up as a creator](https://app.linkable.link/auth/signup)

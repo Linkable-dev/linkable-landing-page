@@ -42,3 +42,10 @@
 .ps-body .ps-cta a{text-decoration:none}
 .ps-credit{margin-top:10px;text-align:right;font-size:13px;color:#666563}
 .ps-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* --- the newsletter box under articles for brands (the Blog page's own rules) --- */
+.bl-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 56px;border-radius:28px;background:#F6F4EF;border:1px solid #ECEAE5}
+.bl-form{display:flex;gap:8px;padding:6px;border-radius:999px;background:#FFFFFF;border:1px solid #E3E0DA}
+.bl-form input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:0 16px;font:400 15px 'Satoshi',system-ui,sans-serif;color:#232323}
+.bl-form input::placeholder{color:#9C9A95}
+@media (max-width: 1000px){.bl-news{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 22px}}
+@media (max-width: 620px){.bl-form{flex-direction:column;border-radius:20px}.bl-form input{height:44px}}

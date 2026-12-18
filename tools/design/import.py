@@ -11,6 +11,9 @@ logic class) and the media in site/assets, and writes
     src/design/pages/<page>/page.css    the page's own styles
     src/design/pages/<page>/state.js    the page's logic class as an ES module
     public/assets/site/*                every image and video the pages reference
+    src/design/pages/whats-new/template.html   the one page the design does not draw:
+                                        the Blog page's header, newsletter box and
+                                        footer around tools/design/whats-new.html
 
 `node tools/design/build.mjs` then renders the pages into the site's HTML files.
 
@@ -112,6 +115,69 @@ def between(text, start, end, new, label):
     j = text.find(end, i)
     assert j >= 0, f'{label}: end marker not found'
     return text[:i] + new + text[j + len(end):]
+
+
+# ------------------------------------------- the brand newsletter and What's new
+# The box the design drew promised one email a month to brands and creators and
+# saved nothing. It is the sign-up for the weekly Brand Newsletter now: the ops
+# app keeps the list (src/design/actions.js, subscribe). The hidden field is a
+# trap for robots; a person never sees or reaches it.
+NEWS_TRAP = ('<input type="text" name="company" id="lk-news-company" tabindex="-1" autocomplete="off" aria-hidden="true" '
+             'style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">')
+NEWS_CSS = """.bl-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 56px;border-radius:28px;background:#F6F4EF;border:1px solid #ECEAE5}
+.bl-form{display:flex;gap:8px;padding:6px;border-radius:999px;background:#FFFFFF;border:1px solid #E3E0DA}
+.bl-form input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:0 16px;font:400 15px 'Satoshi',system-ui,sans-serif;color:#232323}
+.bl-form input::placeholder{color:#9C9A95}
+@media (max-width: 1000px){.bl-news{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 22px}}
+@media (max-width: 620px){.bl-form{flex-direction:column;border-radius:20px}.bl-form input{height:44px}}
+"""
+
+
+def newsletter_box(body):
+    """The Blog page's newsletter box, reworded and wired (runs after blog())."""
+    body = patch(body, '>New guides in your inbox.</h2>', '>The weekly brand edition.</h2>', label='newsletter heading')
+    body = patch(body, '>One short email a month with our latest guides for brands and creators. Unsubscribe any time.</p>',
+                 '>Creator marketing insights and product updates, every Thursday. Unsubscribe any time.</p>', label='newsletter promise')
+    # Off and dimmed while the address is on its way.
+    body = patch(body, 'onClick="{{subscribe}}" style="', 'onClick="{{subscribe}}" disabled="{{newsBusy}}" aria-busy="{{newsBusy}}" style="', label='newsletter busy')
+    body = patch(body, '</div>\n<sc-if value="{{newsError}}">', '</div>\n' + NEWS_TRAP + '\n<sc-if value="{{newsError}}">', label='newsletter trap')
+    # The list's own answer in place of the design's fixed line.
+    body = patch(body, '</span>You’re subscribed. See you next month.</div>', '</span>{{newsMessage}}</div>', label='newsletter answer')
+    return body
+
+
+def news_section(blog_body):
+    """The finished box, for the pages that show it besides the blog index."""
+    i = blog_body.find('<section id="newsletter"')
+    assert i >= 0 and blog_body.count('<section id="newsletter"') == 1, 'newsletter section not found on the Blog page'
+    return blog_body[i:blog_body.index('</section>', i) + len('</section>')]
+
+
+def post_newsletter(body, box):
+    """Under an article written for brands; never under one for creators
+    (post.newsletter, set by build.mjs from the article's category)."""
+    return patch(body, '</section>\n\n<footer', '</section>\n\n<sc-if value="{{post.newsletter}}">\n' + box + '\n</sc-if>\n\n<footer', label='post newsletter')
+
+
+def footer_whats_new(body, key):
+    """Every page's footer lists What's new under the blog."""
+    blog_link = '<a class="foot-a" href="#top">Blog</a>' if key == 'blog' else '<a class="foot-a" href="/blog">Blog</a>'
+    return patch(body, blog_link, blog_link + '\n<a class="foot-a" href="/whats-new">What’s new</a>', label=f'{key} footer whats-new')
+
+
+def whats_new_page(blog_body, middle):
+    """/whats-new is not in the design. It is the Blog page's header, newsletter
+    box, footer and cookie bar around tools/design/whats-new.html, so a new
+    design export restyles it with the rest."""
+    head = blog_body[:blog_body.index('</header>') + len('</header>')]
+    foot = blog_body[blog_body.index('<footer'):]
+    # On the Blog page its own links point at the top of the page.
+    head = patch(head, '<a class="navlink" href="#top" style="font-size: 15px; color: #232323; font-weight: 600">Blog</a>',
+                 '<a class="navlink" href="/blog" style="font-size: 15px; color: #232323">Blog</a>', label='whats-new nav')
+    foot = patch(foot, '<a class="foot-a" href="#top">Blog</a>', '<a class="foot-a" href="/blog">Blog</a>', label='whats-new footer')
+    middle = patch(middle.strip('\n'), '<!-- newsletter -->', news_section(blog_body), label='whats-new newsletter')
+    assert 'id="top"' in middle, 'whats-new: the hero must keep id="top" (link previews are cut from it)'
+    return head + '\n\n' + middle + '\n\n' + foot
 
 
 def split(name):
@@ -222,9 +288,11 @@ def blog(body, logic):
                   "posts: inCat.slice(0, limit),\n"
                   "      moreShow: inCat.length > limit,\n"
                   "      showMore: () => this.setState({ limit: limit + PAGE }),\n"
-                  "      newsError: (this.state && this.state.newsError) || null,")
+                  "      newsError: (this.state && this.state.newsError) || null,\n"
+                  "      newsMessage: (this.state && this.state.newsMessage) || '',\n"
+                  "      newsBusy: (this.state && this.state.newsBusy) ? true : null,")
     logic = patch(logic, 'subscribe: () => this.setState({ subbed: true }),', 'subscribe: (e) => subscribe(this, e),')
-    return body, logic
+    return newsletter_box(body), logic
 
 
 def post(body, logic):
@@ -269,7 +337,13 @@ def post(body, logic):
                   "      post, related,\n"
                   "      toc: post.toc.map((x, i) => ({ ...x, cls: i === t ? 'on' : '' })),\n"
                   "      copyLabel: copied ? 'Link copied' : 'Copy link',\n"
-                  "      copyLink: (e) => copyLink(this, e, post.url),", label='post logic')
+                  "      copyLink: (e) => copyLink(this, e, post.url),\n"
+                  # The newsletter box under articles for brands (post_newsletter).
+                  "      subbed: !!(this.state && this.state.subbed), notSubbed: !(this.state && this.state.subbed),\n"
+                  "      newsError: (this.state && this.state.newsError) || null,\n"
+                  "      newsMessage: (this.state && this.state.newsMessage) || '',\n"
+                  "      newsBusy: (this.state && this.state.newsBusy) ? true : null,\n"
+                  "      subscribe: (e) => subscribe(this, e),", label='post logic')
     return body, logic
 
 
@@ -334,7 +408,8 @@ PAGE_CSS = {
 .ps-body .ps-cta a{text-decoration:none}
 .ps-credit{margin-top:10px;text-align:right;font-size:13px;color:#666563}
 .ps-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-""",
+/* --- the newsletter box under articles for brands (the Blog page's own rules) --- */
+""" + NEWS_CSS,
     'legal': """
 /* --- added for the real legal text (h3 subsections, numbered lists, an intro before the first h2) --- */
 .lg-body > :first-child{margin-top:0}
@@ -387,6 +462,7 @@ shared = None
 # styles (.nd-*); they follow the @font-face.
 SATOSHI = re.compile(r'^@font-face\{font-family:"Satoshi";src:url\("/_blob/[a-f0-9]{32}"\) format\("truetype"\);font-weight:300 900;font-style:normal;font-display:swap\}')
 used, missing = set(), set()
+bodies = {}  # finished templates by page key; later pages borrow from the Blog page
 os.makedirs(PAGES_OUT, exist_ok=True)
 
 for name, key in PAGES.items():
@@ -422,6 +498,9 @@ for name, key in PAGES.items():
         body = body.replace(f'href="{old}"', f'href="{new}"')
     if key in LINK_PATCHES:
         body = LINK_PATCHES[key](body)
+    body = footer_whats_new(body, key)
+    if key == 'post':
+        body = post_newsletter(body, news_section(bodies['blog']))
     # Anchors left must point at an id on the same page.
     for target in set(re.findall(r'href="#([\w-]+)"', body)):
         assert f'id="{target}"' in body, f'{name}: link to #{target} has no target on the page'
@@ -445,6 +524,7 @@ for name, key in PAGES.items():
     body = re.sub(r'/_blob/([a-f0-9]{32})', blob, body)
     logic = re.sub(r'/_blob/([a-f0-9]{32})', blob, logic)
 
+    bodies[key] = body
     out = os.path.join(PAGES_OUT, key)
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'template.html'), 'w', encoding='utf-8').write(body + '\n')
@@ -466,6 +546,11 @@ for name, key in PAGES.items():
             "@import '../../site.css';\n"
             f'/* {name}.dc.html: styles of this page only, after the shared ones as in the design. */' + css)
     print(f'wrote src/design/pages/{key}/ from {name}.dc.html')
+
+# What's new: its page.css and state.js are written by hand and stay as they are.
+open(os.path.join(PAGES_OUT, 'whats-new', 'template.html'), 'w', encoding='utf-8').write(
+    whats_new_page(bodies['blog'], open(os.path.join(ROOT, 'tools', 'design', 'whats-new.html'), encoding='utf-8').read()) + '\n')
+print('wrote src/design/pages/whats-new/template.html from Blog.dc.html and tools/design/whats-new.html')
 
 open(os.path.join(ROOT, 'src', 'design', 'site.css'), 'w', encoding='utf-8').write(
     FONTS + '\n/* --- nav dropdowns --- */' + shared[0]

@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "blog:render": "node tools/blog/render.mjs",
-    "blog:sync": "node tools/blog/sync.mjs"
+    "blog:sync": "node tools/blog/sync.mjs",
+    "whats-new:sync": "node tools/whats-new/sync.mjs"
   },
   "devDependencies": {
     "vite": "^7.1.0"

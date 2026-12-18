@@ -81,6 +81,29 @@
 </div>
 </section>
 
+<sc-if value="{{post.newsletter}}">
+<section id="newsletter" aria-label="Newsletter" style="padding: 24px 0 96px">
+<div class="wrap" style="max-width: 1240px">
+<div class="bl-news">
+<div>
+<h2 class="h2" style="margin: 0; font-size: 36px; line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; color: #232323">The weekly brand edition.</h2>
+<p style="margin: 12px 0 0; max-width: 460px; font-size: 18px; line-height: 1.55; color: #666563">Creator marketing insights and product updates, every Thursday. Unsubscribe any time.</p>
+</div>
+<div>
+<sc-if value="{{notSubbed}}" hint-placeholder-val="{{ true }}">
+<div class="bl-form"><input type="email" name="email" id="lk-news-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required><button type="button" class="btn btn-primary btn-arrow" onClick="{{subscribe}}" disabled="{{newsBusy}}" aria-busy="{{newsBusy}}" style="min-height: 48px; font-size: 15px; padding: 0 6px 0 20px; gap: 14px; border: 0; cursor: pointer; flex-shrink: 0">Subscribe<span class="dot" style="width: 36px; height: 36px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></button></div>
+<input type="text" name="company" id="lk-news-company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<sc-if value="{{newsError}}"><p role="alert" style="margin: 10px 0 0 16px; font-size: 14px; color: #B42318">{{newsError}}</p></sc-if>
+</sc-if>
+<sc-if value="{{subbed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; color: #232323"><span style="width: 32px; height: 32px; border-radius: 50%; background: #232323; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{newsMessage}}</div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
 <footer style="padding: 24px 0 40px; overflow: hidden">
 <div class="wrap" style="max-width: 1240px">
 <div aria-hidden="true" class="foot-mark">Linkable</div>
@@ -98,6 +121,7 @@
 <a class="foot-a" href="/pricing">Pricing</a>
 <a class="foot-a" href="/contact">Contact Us</a>
 <a class="foot-a" href="/blog">Blog</a>
+<a class="foot-a" href="/whats-new">What’s new</a>
 </div>
 <div>
 <div class="foot-h">Socials</div>

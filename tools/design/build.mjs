@@ -4,11 +4,12 @@
 //   node tools/design/build.mjs static     home, creators, pricing, autopilot, pitch, contact, 404
 //   node tools/design/build.mjs blog       blog index + every post (content/blog)
 //   node tools/design/build.mjs legal      the legal documents and /bot (content/legal/documents.json)
+//   node tools/design/build.mjs whats-new  the product updates page (content/whats-new/updates.json)
 //
 // Each page is its template rendered by src/design/render.js with the values its
 // logic class (src/design/pages/<key>/state.js) produces before any interaction,
 // so a crawler or a visitor without JavaScript gets exactly the first frame the
-// browser runtime draws. Pages fed by content (blog, posts, legal) also embed
+// browser runtime draws. Pages fed by content (blog, posts, legal, what's new) also embed
 // that content as JSON in #lk-data, which the runtime reads back.
 
 import fs from 'node:fs';
@@ -144,6 +145,18 @@ const faqLd = (vals) => (vals.faqs?.length
 // "$1,990" -> "1990". Static pages are rendered in US dollars (TZ above).
 const amount = (shown) => String(shown).replace(/[^0-9.]/g, '');
 const STRUCTURED = {
+  // The updates as the page lists them, each with the address of its own entry.
+  'whats-new': (vals, meta) => [
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: WHATS_NEW.heading, description: meta.description, url: SITE + meta.url,
+      isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: vals.months.flatMap((m) => m.items).map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.title, description: u.summary || undefined, url: `${SITE}${meta.url}#${u.anchor}` })),
+      },
+    },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: WHATS_NEW.heading, item: SITE + meta.url }] },
+  ],
   home: (vals, meta) => [
     { '@context': 'https://schema.org', ...ORG, description: meta.description },
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: 'Linkable', url: SITE + '/', publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB' },
@@ -236,6 +249,7 @@ export async function buildLlms() {
     '## More',
     '',
     `- [Blog](${SITE}/blog): every article, newest first`,
+    `- [${WHATS_NEW.heading}](${SITE}${WHATS_NEW.url}): ${md(WHATS_NEW.description)}`,
     link(page.contact),
     `- [Sign up as a brand](https://app.linkable.link/auth/brand/sign-up)`,
     `- [Sign up as a creator](https://app.linkable.link/auth/signup)`,
@@ -331,6 +345,8 @@ export async function buildBlog() {
         shareX: `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(p.title)}`,
         credit: credit(p),
         cta: postCta(p),
+        // The newsletter box is the brand newsletter's: not under an article for creators.
+        newsletter: p.category !== CREATOR_CATEGORY,
         toc,
         body: html,
       },
@@ -349,6 +365,55 @@ export async function buildBlog() {
   return n;
 }
 
+/* ------------------------------------------------------------ what's new */
+// The product updates page. The updates are written and published in the ops
+// app (Brand newsletter, Product updates); tools/whats-new/sync.mjs copies the
+// published ones into content/whats-new/updates.json, newest first, and this
+// renders them under month headings. Each entry's id is the anchor the weekly
+// newsletter links to (/whats-new#u-1a2b3c4d), so it must not change.
+const WHATS_NEW = {
+  key: 'whats-new', file: 'whats-new/index.html', url: '/whats-new', heading: 'What’s new at Linkable',
+  title: 'What’s New: Product Releases and Updates | Linkable',
+  description: 'Product releases, features, integrations and improvements from Linkable, the creator marketing platform for ecommerce brands. Newest first.',
+  ...OG('whats-new'),
+};
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// "Learn more" goes to a page of ours and nowhere else, and is left out when
+// the update's link is this page (its own entry, or the page as a whole).
+const OUR_PAGE = /^https:\/\/(?:(www|app)\.)?linkable\.link(\/[^\s"<>]*)?$/;
+function learnMore(url) {
+  const m = OUR_PAGE.exec(String(url || ''));
+  if (!m) return null;
+  if (m[1] === 'app') return m[0];
+  const rest = m[2] || '/';
+  return /^\/whats-new\/?(?:[?#].*)?$/.test(rest) ? null : rest;
+}
+export function whatsNewData(updates) {
+  const months = [];
+  const seen = new Set();
+  const dated = (updates || [])
+    .filter((u) => u && /^\d{4}-\d{2}-\d{2}$/.test(u.published_on || '') && /^[a-z][\w-]*$/i.test(u.anchor || '') && String(u.title || '').trim())
+    .sort((a, b) => (a.published_on < b.published_on ? 1 : a.published_on > b.published_on ? -1 : 0));
+  for (const u of dated) {
+    if (seen.has(u.anchor)) continue; // an id must be on the page once
+    seen.add(u.anchor);
+    const d = new Date(u.published_on + 'T00:00:00Z');
+    const label = `${MONTH_NAMES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+    if (months[months.length - 1]?.label !== label) months.push({ label, items: [] });
+    months[months.length - 1].items.push({
+      anchor: u.anchor, day: u.published_on, date: `${d.getUTCDate()} ${label}`,
+      title: md(u.title), summary: md(u.summary || ''), more: learnMore(u.url),
+    });
+  }
+  return { months };
+}
+export async function buildWhatsNew() {
+  const { updates = [] } = readJson(path.join(ROOT, 'content/whats-new/updates.json'), {});
+  const data = whatsNewData(updates);
+  await writePage(WHATS_NEW, data);
+  return data.months.reduce((n, m) => n + m.items.length, 0);
+}
+
 /* ----------------------------------------------------------------- legal */
 export async function buildLegal() {
   const docs = readJson(path.join(ROOT, 'content/legal/documents.json'), []);
@@ -365,4 +430,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (what === 'all' || what === 'static') console.log(`static pages: ${await buildStatic()}`);
   if (what === 'all' || what === 'blog') console.log(`blog posts: ${await buildBlog()} (+ index)`);
   if (what === 'all' || what === 'legal') console.log(`legal pages: ${await buildLegal()}`);
+  if (what === 'all' || what === 'whats-new') console.log(`what's new: ${await buildWhatsNew()} update(s)`);
 }

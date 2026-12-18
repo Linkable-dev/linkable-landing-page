@@ -1,9 +1,10 @@
 // Behaviour the design only mocked: the contact form, the newsletter box and
-// "copy link" on articles. Both forms post to the same endpoint as before
-// (api/form.js, which emails the submission), with capitalised field names
-// because that function treats lowercase ones as spam traps.
+// "copy link" on articles. The contact form posts to api/form.js, which emails
+// the submission, with capitalised field names because that function treats
+// lowercase ones as spam traps. The newsletter box posts to the ops app, which
+// keeps the newsletter's list.
 
-import { FALLBACK_MAILTO, FORM_ENDPOINT } from '../config.js';
+import { FALLBACK_MAILTO, FORM_ENDPOINT, NEWSLETTER_ENDPOINT } from '../config.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -57,24 +58,39 @@ export async function sendContact(app, e) {
   }
 }
 
+// The newsletter box: the weekly Brand Newsletter. The address goes straight
+// onto the list the ops app keeps, and the box shows that app's own answer: a
+// thank you, or a sentence saying what was wrong. `company` is the hidden
+// field of the box; a person leaves it empty, and the list ignores whoever
+// fills it.
+const NEWS_FAILED = 'We couldn’t sign you up just now. Try again in a moment.';
+
 export async function subscribe(app, e) {
-  const input = document.getElementById('lk-news-email');
+  if (app.state && app.state.newsBusy) return;
+  const box = e.target.closest('.bl-news') || document;
+  const input = box.querySelector('#lk-news-email');
   const email = (input?.value || '').trim();
   if (!EMAIL.test(email)) {
     app.setState({ newsError: 'Please enter a valid email address.' });
     input?.focus();
     return;
   }
-  const button = e.target.closest('button');
-  button?.setAttribute('aria-busy', 'true');
+  const company = box.querySelector('#lk-news-company')?.value || '';
+  app.setState({ newsBusy: true, newsError: null });
   try {
-    await post({ Email: email, form: 'newsletter' });
-    app.setState({ subbed: true, newsError: null });
+    const res = await fetch(NEWSLETTER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email, page: location.pathname, company }),
+    });
+    const answer = await res.json().catch(() => ({}));
+    if (res.ok && answer.ok) {
+      app.setState({ newsBusy: false, subbed: true, newsError: null, newsMessage: answer.message || 'Thanks. You’re on the list for our weekly newsletter.' });
+    } else {
+      app.setState({ newsBusy: false, newsError: (typeof answer.error === 'string' && answer.error) || NEWS_FAILED });
+    }
   } catch {
-    app.setState({ newsError: null });
-    mailto('Newsletter subscription', { Email: email });
-  } finally {
-    button?.removeAttribute('aria-busy');
+    app.setState({ newsBusy: false, newsError: NEWS_FAILED });
   }
 }
 
