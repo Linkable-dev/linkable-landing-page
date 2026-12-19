@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 5946222,
+      "alt": "A diverse team of colleagues collaborates in a modern office setting, reviewing documents and working on laptops.",
+      "src": "https://images.pexels.com/photos/5946222/pexels-photo-5946222.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-5946222/",
+      "query": "marketing team reviewing laptop office",
+      "width": 6513,
+      "credit": {
+        "url": "https://www.pexels.com/@theo-decker",
+        "name": "Theo  Decker"
+      },
+      "height": 4342,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/5946222/pexels-photo-5946222.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/5946222/pexels-photo-5946222.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/hiring-managed-creator-marketing-service-5946222-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/hiring-managed-creator-marketing-service-5946222-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "hiring-managed-creator-marketing-service",
+    "title": "Hiring a managed creator marketing service: when it fits",
+    "description": "A practical look at when hiring a managed creator marketing service makes sense and when running it yourself is still the better call.",
+    "excerpt": "If you have budget for creator campaigns but nobody who can own the relationships week to week, a managed service might be the missing piece. Here is how to tell.",
+    "date": "2026-12-19",
+    "updated": "2026-12-19",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "A diverse team of colleagues collaborates in a modern office setting, reviewing documents and working on laptops.",
+    "words": 919,
+    "source": "generated",
+    "keyword": "hiring a managed creator marketing service",
+    "category": "Strategy",
+    "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 11361108,
       "alt": "Close-up of camera setup during an indoor filming session with a blurred speaker in the background.",
       "src": "https://images.pexels.com/photos/11361108/pexels-photo-11361108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
