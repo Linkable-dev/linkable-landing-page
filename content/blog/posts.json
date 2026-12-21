@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 5699830,
+      "alt": "Serious young black lady with Afro braids in casual clothes gesticulating while having unpleasant conversation via video chat on smartphone in modern kitchen",
+      "src": "https://images.pexels.com/photos/5699830/pexels-photo-5699830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/confused-young-ethnic-female-having-video-conversation-on-mobile-phone-at-home-5699830/",
+      "query": "creator checking phone disappointed",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@alex-green",
+        "name": "Alex Green"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/5699830/pexels-photo-5699830.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/5699830/pexels-photo-5699830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/why-brands-ignore-creator-pitches-5699830-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/why-brands-ignore-creator-pitches-5699830-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "why-brands-ignore-creator-pitches",
+    "title": "Why Brands Ignore Creator Pitches and How to Fix It",
+    "description": "Most brand pitches get no reply. Here's why brands ignore creator pitches, from wrong contact to bad timing, and how to fix each one.",
+    "excerpt": "Most pitches never get a reply, and it's rarely about your content. Here are the ordinary, fixable reasons brands go quiet, and what to change before you send the next one.",
+    "date": "2026-12-21",
+    "updated": "2026-12-21",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "Serious young black lady with Afro braids in casual clothes gesticulating while having unpleasant conversation via video chat on smartphone in modern kitchen",
+    "words": 774,
+    "source": "generated",
+    "keyword": "why brands ignore creator pitches",
+    "category": "For creators",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 5946222,
       "alt": "A diverse team of colleagues collaborates in a modern office setting, reviewing documents and working on laptops.",
       "src": "https://images.pexels.com/photos/5946222/pexels-photo-5946222.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",

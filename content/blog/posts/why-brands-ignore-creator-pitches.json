@@ -1,0 +1,107 @@
+{
+  "blocks": [
+    {
+      "text": "You send a pitch to a skincare brand you love, hear nothing back, and start wondering if your content just isn't good enough yet. Most of the time that isn't it. The pitch died somewhere else, and most of the reasons it died are fixable once you know where to look.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why do brands ignore creator pitches?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Brands ignore creator pitches for a handful of ordinary reasons: the pitch reached the wrong person, it never said why that brand specifically, it asked for too much reading before the actual ask showed up, or it landed on a day the brand wasn't looking at pitches at all. None of these are about your follower count or the quality of your photos. They're about the mechanics of the pitch itself, and every one of them can be changed before your next send.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "It helps to accept this up front: a lot of pitches get no reply, full stop. That's normal at the start of working with brands, not a sign you're doing it wrong. What separates the creators who start getting replies from the ones who don't is whether they notice which of these problems keeps repeating and fix that one first.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Are you pitching the wrong person?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A pitch sent to a general info@ inbox or a customer service account often never reaches anyone who can say yes. Brands running creator collaborations usually have a specific person handling them, sometimes in marketing, sometimes a founder at a small brand, and a pitch that lands anywhere else sits unread or gets forwarded into a pile nobody checks.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Finding that person takes some digging: check the brand's website footer, look at who replies to comments on their social posts, or search their team page for anything with \"partnerships\" or \"marketing\" in the title. If that search is eating your evening, [Pitch](/pitch) finds the person who runs creator partnerships at a brand and sends your pitch to them directly, which removes this step entirely. Our guide on [how to find brands looking for creators](/blog/how-to-find-brands-looking-for-creators) covers how to spot brands that are actively open to pitches in the first place.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Your pitch didn't make the fit obvious",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Say you post skincare routines to a few thousand followers. If your pitch could be sent word for word to a coffee brand or a supplement brand, the person reading it has no reason to reply. Brands get far more pitches than they can answer, and the ones that get a reply are the ones that show, in the first couple of lines, why this creator and this brand belong together.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That means naming the specific product line you'd use, describing the content you'd actually make with it, and mentioning your audience in terms that matter to that brand (skincare-curious, budget-conscious, into clean routines) rather than just a follower count. A media kit helps here too, and [how to make a creator media kit brands actually read](/blog/how-to-make-a-creator-media-kit) is worth building before your next round of pitches.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Is your pitch too long to act on?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A brand contact scanning a phone between meetings will not read four paragraphs before finding out what you're asking for. If the ask (free product, a fee, a commission arrangement, a mix) is buried at the bottom, a lot of readers never get there, and the pitch gets closed and forgotten.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Lead with who you are and what you make in one line, say what you're proposing in the next, and keep the rest short enough to read in one glance. If you want a structure that does this well, [the brand pitch email template for creators](/blog/brand-pitch-email-template-creators) is built around exactly this shape.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Timing kills pitches that would otherwise work",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A pitch that would have landed well in a quiet week can disappear during a launch, a sale period, or when the partnerships person is on leave. This has nothing to do with your fit or your content, and it's the hardest reason to diagnose because silence looks the same whether the pitch was wrong or just untimely.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The fix isn't to guess better timing, it's to follow up once things have had time to settle, rather than assuming no reply means no. [How to follow up after pitching a brand](/blog/follow-up-after-pitching-a-brand) walks through when to send that follow up and what to say so it reads as a nudge, not a chase.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Go back over your last few pitches this week and sort them into these buckets: wrong contact, generic pitch, too long, or bad timing. Fix the one that shows up most often before you send the next pitch, rather than trying to fix everything at once.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Expect most pitches to get no reply at all, especially while you're still working out your pitch and finding the right brands. That's normal, not a sign you should stop, and it tends to improve as you fix the common mistakes one at a time.",
+      "q": "How many pitches should I expect to send before I get a reply?"
+    },
+    {
+      "a": "Not on its own. Brands care more about whether your audience fits what they sell than about raw follower count, so a tightly focused smaller audience can out-perform a bigger, vaguer one in a pitch.",
+      "q": "Does a smaller following mean more rejections?"
+    },
+    {
+      "a": "A single, well-timed follow up is reasonable, but repeated pitches to a brand that has gone quiet twice usually aren't worth your time. Move on and put that energy into a brand that fits better.",
+      "q": "Should I keep pitching the same brand if I never hear back?"
+    },
+    {
+      "a": "Yes, there's no reason to limit yourself. Pitch lets you pitch any brand, not only ones running campaigns on Linkable, and writes the pitch from your profile before you send it.",
+      "q": "Is it worth pitching brands that aren't on Linkable?"
+    }
+  ]
+}
