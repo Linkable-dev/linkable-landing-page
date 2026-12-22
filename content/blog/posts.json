@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 6333688,
+      "alt": "Young content creator with beanie and glasses posing in front of ring light indoors.",
+      "src": "https://images.pexels.com/photos/6333688/pexels-photo-6333688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-man-wearing-white-striped-shirt-and-brown-beanie-thinking-on-what-to-vlog-6333688/",
+      "query": "creator filming product review phone",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@karola-g",
+        "name": "kaboompics"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/6333688/pexels-photo-6333688.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/6333688/pexels-photo-6333688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/international-creators-shipping-restricted-products-6333688-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/international-creators-shipping-restricted-products-6333688-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "international-creators-shipping-restricted-products",
+    "title": "International creators for shipping restricted products",
+    "description": "Ship to a handful of countries? Run a parallel no-product campaign so international creators can still make paid or affiliate content for you.",
+    "excerpt": "If your product only ships to a few countries, you don't have to lock out every creator outside them. A parallel campaign with no product attached keeps international creators making paid or affiliate content for you.",
+    "date": "2026-12-22",
+    "updated": "2026-12-22",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Young content creator with beanie and glasses posing in front of ring light indoors.",
+    "words": 803,
+    "source": "generated",
+    "keyword": "international creators for shipping restricted products",
+    "category": "Strategy",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 5699830,
       "alt": "Serious young black lady with Afro braids in casual clothes gesticulating while having unpleasant conversation via video chat on smartphone in modern kitchen",
       "src": "https://images.pexels.com/photos/5699830/pexels-photo-5699830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",

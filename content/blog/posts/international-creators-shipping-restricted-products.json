@@ -1,0 +1,107 @@
+{
+  "blocks": [
+    {
+      "text": "Say you run a supplement brand that ships to a few countries because of customs rules on ingredients. You have been quietly ignoring creators who comment from outside those countries, because your campaign only ships to where your warehouse can send a box. That is a lot of reach you are leaving on the table every month.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Can you still work with international creators for shipping restricted products",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Yes. You open a second, parallel campaign that has no product attached, pay creators a fixed fee or affiliate commission instead of sending stock, and let creators anywhere apply because there is nothing to ship. The creator talks about your brand, links to your site, and never touches a physical unit.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This works because a campaign with nothing to ship, a digital product, a service, or simply paid or affiliate terms with no product line attached, is open to creators in every country. A campaign that ships a product stays limited to the countries you ship to. Running both side by side means your shipping rules stop being a content rule.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why not just widen your shipping countries instead",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Because the restriction usually is not about logistics, it is about the product. Supplements with certain actives, electronics with specific certifications, or anything regulated by customs in only some markets cannot legally ship everywhere, no matter how much budget you throw at freight. Widening the countries you ship to is not always possible, and trying to force it creates customs headaches and returned parcels.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "A parallel campaign sidesteps the problem entirely. The creator in a country you do not ship to is not waiting on a parcel. They are reviewing footage you sent digitally, talking about the brand story, or driving traffic to a page where someone in a country you do ship to can actually buy.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What a no-product campaign actually looks like",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Set it up as paid collaboration or affiliate commission, with a brief that does not depend on the creator holding the product. That can mean sending them existing photography or video assets to repurpose, asking for a talking-head style video about the brand's story or ingredients, or simply having them drive their audience to your site with a tracked link or code while they feature content you already own.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you are on Shopify, affiliate sales from this campaign track through unique creator links and discount codes the same way they would on any other Linkable campaign, and commission payouts run through the platform. If you run WooCommerce or your own Stripe account instead, each accepted creator gets their own coupon or promotion code carrying the campaign's audience discount, and a paid order that uses it counts as that creator's sale. Either way, you are not asking anyone to open a new system to pay these creators, just a second campaign inside the one you already run.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How to brief creators who never see the product",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Be upfront in the application that this is a no-ship, paid or affiliate campaign, so creators self-select rather than applying expecting a box. Hand them the assets that make the product tangible without being in the room: unboxing footage from another market, founder interviews, ingredient explainers, or customer reviews they can react to. Creators are used to working from assets when they cover brands outside their own country, so this is not an unusual ask for them.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Give the brief the same structure you would use anywhere else, with the talking points and claims spelled out, since nobody in this campaign has physically tested the product and claims drift further when someone is describing rather than using. Our [creator brief template for ecommerce](/blog/creator-brief-template-for-ecommerce) works for this version too, you just drop the delivery and unboxing sections.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Where this fits next to your main campaign",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Keep the two campaigns separate rather than trying to merge the rules into one listing. Your main gifted or paid campaign still ships to the countries your warehouse covers, and this second one runs with no product line, open worldwide, paid in cash or commission. Creators applying to either one see the reward before they apply, so there is no confusion about which version they are signing up for.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Running the two in parallel is also a good way to test whether paid or affiliate performs for you outside your shipping zones before deciding how to [split creator budget across campaign types](/blog/split-creator-budget-across-campaign-types). If you have never run a parallel campaign before, the mechanics are the same as any first campaign, covered in our [guide to launching your first creator campaign](/blog/launch-campaign-linkable).",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Open the second campaign this week with no product attached, set it to paid or affiliate, and write the brief around assets instead of a box. You will see applications from creators your shipping rules have been quietly filtering out for months.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "No. Any plan, including Free, supports any collaboration type, so the paid or affiliate no-ship campaign runs under the same plan as your gifted one. The difference is in how you set up the campaign, not which tier you are on.",
+      "q": "Do I need a different Linkable plan to run a no-product campaign"
+    },
+    {
+      "a": "Yes, if they qualify for both. A creator inside your shipping countries could do a gifted post from the product campaign and later join the non-shipping one for a paid or affiliate piece, though most brands keep creators to one or the other to avoid confusing the brief.",
+      "q": "Can the same creator work on both the shipping and non-shipping campaigns"
+    },
+    {
+      "a": "Paid collaboration suits creators making a one-off piece like a brand story video, while affiliate commission suits creators who can drive ongoing traffic to your site. A mix of both is also an option if you want reach and tracked sales from the same campaign.",
+      "q": "What reward works best for a campaign with no product attached"
+    },
+    {
+      "a": "No. Affiliate sales still track through unique creator links and discount codes on Shopify, or through a creator's own coupon or promotion code on WooCommerce or Stripe, so you get the same reporting on content delivered, audiences reached and tracked sales as any other campaign.",
+      "q": "Does a non-shipping campaign hurt my ability to track sales"
+    }
+  ]
+}

@@ -62,6 +62,7 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 
 ## Articles for brands
 
+- [International creators for shipping restricted products](https://www.linkable.link/blog/international-creators-shipping-restricted-products): Ship to a handful of countries? Run a parallel no-product campaign so international creators can still make paid or affiliate content for you.
 - [Hiring a managed creator marketing service: when it fits](https://www.linkable.link/blog/hiring-managed-creator-marketing-service): A practical look at when hiring a managed creator marketing service makes sense and when running it yourself is still the better call.
 - [Public vs private creator campaigns explained for brands](https://www.linkable.link/blog/public-vs-private-creator-campaigns-explained): Public vs private creator campaigns explained: how each works on Linkable, when to use them, and why most brands run both at once.
 - [How to handle refunds in creator commission payouts](https://www.linkable.link/blog/handling-refunds-creator-commission-payouts): Learn how refunds should reduce commission still owed to creators, and how to set up WooCommerce or Stripe campaigns so you never overpay on a reversed sale.
