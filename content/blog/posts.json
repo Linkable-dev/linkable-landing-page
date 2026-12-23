@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 4073039,
+      "alt": "Man taking notes with phone, laptop, and coffee in a casual workspace",
+      "src": "https://images.pexels.com/photos/4073039/pexels-photo-4073039.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/male-arms-holding-cellphone-with-green-screen-4073039/",
+      "query": "creator writing notes phone desk",
+      "width": 6591,
+      "credit": {
+        "url": "https://www.pexels.com/@lucian-petrean-1716046",
+        "name": "Lucian Petrean"
+      },
+      "height": 4394,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/4073039/pexels-photo-4073039.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/4073039/pexels-photo-4073039.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/how-many-brands-to-pitch-each-week-4073039-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/how-many-brands-to-pitch-each-week-4073039-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "how-many-brands-to-pitch-each-week",
+    "title": "How many brands to pitch each week as a creator",
+    "description": "Pitching too many brands a week wastes time and reads as spam. Here is how many to send each week and how to track who you have contacted.",
+    "excerpt": "Sending fifty generic pitches a week feels productive, but it rarely gets replies. Here is a weekly pitching routine built around fewer, better matched brands, and a simple way to track who you have already contacted.",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "Man taking notes with phone, laptop, and coffee in a casual workspace",
+    "words": 954,
+    "source": "generated",
+    "keyword": "how many brands to pitch each week",
+    "category": "For creators",
+    "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 6333688,
       "alt": "Young content creator with beanie and glasses posing in front of ring light indoors.",
       "src": "https://images.pexels.com/photos/6333688/pexels-photo-6333688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -1019,56 +1069,6 @@
   },
   {
     "heroImage": {
-      "id": 7283496,
-      "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
-      "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/woman-in-turtleneck-shirt-using-a-cellphone-7283496/",
-      "query": "creator reading phone message smiling",
-      "width": 6720,
-      "credit": {
-        "url": "https://www.pexels.com/@karola-g",
-        "name": "kaboompics"
-      },
-      "height": 4480,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "how-to-find-brands-looking-for-creators",
-    "title": "How to Find Brands Looking for Creators Right Now",
-    "description": "Learn how to find brands looking for creators, spot a real call from a follower grab, and write a reply that stands out.",
-    "excerpt": "Brand call-outs are everywhere, but not all of them are real. Here's where to look, how to spot the ones worth your time, and how to answer one so it gets noticed.",
-    "date": "2026-12-04",
-    "updated": "2026-12-04",
-    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
-    "imageAlt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
-    "words": 680,
-    "source": "generated",
-    "keyword": "how to find brands looking for creators",
-    "category": "For creators",
-    "readMinutes": 3,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
       "id": 8370422,
       "alt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
       "src": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -1215,6 +1215,56 @@
     "keyword": "Linkable vs Aspire, GRIN and Upfluence",
     "category": "Strategy",
     "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7283496,
+      "alt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
+      "src": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/woman-in-turtleneck-shirt-using-a-cellphone-7283496/",
+      "query": "creator reading phone message smiling",
+      "width": 6720,
+      "credit": {
+        "url": "https://www.pexels.com/@karola-g",
+        "name": "kaboompics"
+      },
+      "height": 4480,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7283496/pexels-photo-7283496.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/how-to-find-brands-looking-for-creators-7283496-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "how-to-find-brands-looking-for-creators",
+    "title": "How to Find Brands Looking for Creators Right Now",
+    "description": "Learn how to find brands looking for creators, spot a real call from a follower grab, and write a reply that stands out.",
+    "excerpt": "Brand call-outs are everywhere, but not all of them are real. Here's where to look, how to spot the ones worth your time, and how to answer one so it gets noticed.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "A young woman with curly hair using a smartphone indoors. Natural light and modern decor.",
+    "words": 680,
+    "source": "generated",
+    "keyword": "how to find brands looking for creators",
+    "category": "For creators",
+    "readMinutes": 3,
     "author": "Linkable Team"
   },
   {
