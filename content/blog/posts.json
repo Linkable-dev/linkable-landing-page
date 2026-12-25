@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 7243099,
+      "alt": "Young ethnic female vlogger with curly hair in jacket preparing cellphone for video record in town",
+      "src": "https://images.pexels.com/photos/7243099/pexels-photo-7243099.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/ethnic-blogger-with-smartphone-on-city-street-7243099/",
+      "query": "creator filming product video phone",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@blue-bird",
+        "name": "Blue Bird"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7243099/pexels-photo-7243099.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7243099/pexels-photo-7243099.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/content-usage-rights-explained-creators-7243099-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/content-usage-rights-explained-creators-7243099-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "content-usage-rights-explained-creators",
+    "title": "Content usage rights explained for creators",
+    "description": "What brands mean by usage rights, why ads cost more than reposts, and how to set a time limit before you sign anything.",
+    "excerpt": "A brand asking to run your content as an ad is asking for something different from a repost, and the price should match. Here's how to spot the difference and set your own limit.",
+    "date": "2026-12-25",
+    "updated": "2026-12-25",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "Young ethnic female vlogger with curly hair in jacket preparing cellphone for video record in town",
+    "words": 921,
+    "source": "generated",
+    "keyword": "content usage rights explained for creators",
+    "category": "For creators",
+    "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 7190885,
       "alt": "Woman enthusiastically unboxing a package in a modern kitchen setting, showcasing online shopping experience.",
       "src": "https://images.pexels.com/photos/7190885/pexels-photo-7190885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -4969,56 +5019,6 @@
   },
   {
     "heroImage": {
-      "id": 6593779,
-      "alt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
-      "src": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
-      "query": "content creator filming smartphone ring light",
-      "width": 6027,
-      "credit": {
-        "url": "https://www.pexels.com/@shvetsa",
-        "name": "Anna Shvets"
-      },
-      "height": 4018,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "how-to-find-creators-shopify-brand",
-    "title": "How to find creators for your Shopify brand every month",
-    "description": "How to find creators for your Shopify brand with a repeatable process: applications first, then targeted discovery, then hand-picked invitations.",
-    "excerpt": "A repeatable sourcing process for Shopify brands: let creators apply, use discovery to fill the gaps, then invite by hand. Plus the signals that matter more than follower count.",
-    "date": "2026-09-08",
-    "updated": "2026-09-08",
-    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
-    "imageAlt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
-    "words": 1348,
-    "source": "generated",
-    "keyword": "how to find creators for your shopify brand",
-    "category": "Sourcing",
-    "readMinutes": 7,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
       "id": 6958455,
       "alt": "A person unboxes a small item from a cardboard package filled with crinkle paper, indoors.",
       "src": "https://images.pexels.com/photos/6958455/pexels-photo-6958455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -5065,6 +5065,56 @@
     "keyword": "gifted vs paid creator collaborations",
     "category": "Strategy",
     "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 6593779,
+      "alt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
+      "src": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
+      "query": "content creator filming smartphone ring light",
+      "width": 6027,
+      "credit": {
+        "url": "https://www.pexels.com/@shvetsa",
+        "name": "Anna Shvets"
+      },
+      "height": 4018,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/how-to-find-creators-shopify-brand-6593779-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "how-to-find-creators-shopify-brand",
+    "title": "How to find creators for your Shopify brand every month",
+    "description": "How to find creators for your Shopify brand with a repeatable process: applications first, then targeted discovery, then hand-picked invitations.",
+    "excerpt": "A repeatable sourcing process for Shopify brands: let creators apply, use discovery to fill the gaps, then invite by hand. Plus the signals that matter more than follower count.",
+    "date": "2026-09-08",
+    "updated": "2026-09-08",
+    "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
+    "imageAlt": "An Asian woman vlogs at home using a smartphone and ring light, perfect setup for influencers.",
+    "words": 1348,
+    "source": "generated",
+    "keyword": "how to find creators for your shopify brand",
+    "category": "Sourcing",
+    "readMinutes": 7,
     "author": "Linkable Team"
   }
 ]
