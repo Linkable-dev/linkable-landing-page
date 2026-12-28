@@ -1,0 +1,122 @@
+{
+  "blocks": [
+    {
+      "text": "You have a handful of creators who post reliably, reply fast and never need chasing for a deadline. They probably know other people doing the same kind of content. Right now you have no way to ask them to bring those people in, so you keep sourcing cold instead of asking the creators who already like working with you.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you set up a creator referral programme",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "You set one up by offering an existing creator a reward, usually a bonus payment or extra product, when a creator they refer completes their first approved collaboration with you. The reward only pays out after the referred creator actually delivers, not just when they sign up, so the programme rewards quality introductions rather than volume.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That's the whole mechanic. The work is in deciding who qualifies to refer, what the reward is worth, and how you track which creator brought in which creator without it turning into a manual mess.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why gifting alone doesn't turn creators into recruiters",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A gifted collaboration is a transaction between you and one creator. There's no reason for that creator to think about anyone else, because nothing in the arrangement rewards them for it. Even your best creators, the ones genuinely happy with the product, have no mechanism to act on that goodwill beyond posting their own content.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "A referral layer changes what the creator is being asked to do. Instead of just making content, they're being asked to vouch for you to someone whose trust they'd be spending. That's a bigger ask, so it needs a reward that matches the size of the favour, not an afterthought bolted onto a thank-you message.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you haven't settled your core gifting mechanics yet, get that right first. Our [creator activation playbook](/blog/creator-activation-playbook) covers how to get a first wave of creators producing reliably before you ask them to recruit on your behalf.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What should you offer for a successful referral",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "The reward has to be worth a creator putting their reputation on the line, and it has to be tied to something you can verify, not something you take on trust. Two structures work well.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The first is a flat bonus, paid once the referred creator finishes an approved collaboration, whether that's gifted or paid. The second is a small affiliate style cut, where the referring creator earns a share of whatever commission structure the referred creator is on, for a limited window. If you already run affiliate commission campaigns, read our piece on [affiliate commission rates for creators](/blog/affiliate-commission-rates-for-creators) before picking a number, so the referral bonus doesn't eat into the margin you've protected elsewhere.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Say you run a small coffee subscription brand and one of your regular creators mentions a friend who does slow mornings and brewing content. You offer her a bonus, payable once her friend completes their first post and it's approved. The friend applies, gets gifted product, posts, and the bonus goes out alongside the regular payout run. Nobody had to chase a spreadsheet to work out who referred whom.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you track referrals without drowning in spreadsheets",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "The failure mode for most referral ideas is tracking. A brand promises a bonus, someone refers a creator by text message or in a group chat, and three weeks later nobody can prove who gets credit. That's how referral programmes quietly die.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Keep the referral tied to something trackable from the start. A unique application link per creator, or a note in the referred creator's application that names who sent them, works, as long as you check it before you approve the collaboration rather than after. On Linkable, you can see every creator's applications and collaboration history in one place, so crediting a referral and paying the bonus alongside the creator's normal payout doesn't need a separate system.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Write the rule down before you launch, even informally: who qualifies to refer, what counts as a completed referral, and when the bonus pays. Creators will ask, and a programme that can't answer those questions on the spot loses credibility fast.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "When to launch a referral layer",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Add this once you have creators you'd be proud to have representing you to their peers, not before. A referral programme launched on a thin roster just asks mediocre creators to bring in more mediocre creators. If you're still working out how many creators you need each month, our guide on [how many creators a brand should work with](/blog/how-many-creators-brand-work-with) is a better starting point than a referral scheme.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Once you've got a group of creators worth cloning, turning that into a standing channel rather than a one-off ask is exactly the shift covered in [turning one creator campaign into a recurring programme](/blog/turn-one-creator-campaign-recurring-programme). A referral layer is one of the easiest ways to make that recurring motion self-feeding.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Pick two or three of your most reliable creators this week and ask them directly whether they know anyone doing similar content. Offer a specific bonus for the first referral that completes a collaboration, track it against their profile, and see whether the quality of the referred creator matches the trust you put in the one who sent them.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "Cash or a fixed fee is easier to value consistently across creators, but product works for smaller brands if the product has a clear retail value the creator will recognise as worth the effort.",
+      "q": "Should the referral bonus be cash or product"
+    },
+    {
+      "a": "Only pay the bonus once the referred creator completes an approved collaboration, so a poor fit who never finishes the work simply never triggers a payout, with no awkward clawback needed.",
+      "q": "What if a creator refers someone who turns out to be a bad fit"
+    },
+    {
+      "a": "No, treat it as an addition. Referrals bring in creators who already resemble your best performers, but you still need outbound or public campaigns to reach new audiences your current roster doesn't touch.",
+      "q": "Can a referral programme replace outbound creator sourcing"
+    },
+    {
+      "a": "Yes. Linkable works whether a brand connects Shopify, WooCommerce, Stripe, or no store at all, so the referral bonus and the referred creator's collaboration can both be tracked and paid through the platform regardless of what you're selling.",
+      "q": "Does a referral programme work for brands without a Shopify store"
+    }
+  ]
+}
