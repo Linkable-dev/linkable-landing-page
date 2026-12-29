@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 7777111,
+      "alt": "Young woman creating vlog content using a smartphone in a cozy indoor setting with wooden furniture.",
+      "src": "https://images.pexels.com/photos/7777111/pexels-photo-7777111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/vlogger-in-front-of-a-smartphone-on-a-tripod-7777111/",
+      "query": "creator filming phone small desk",
+      "width": 7952,
+      "credit": {
+        "url": "https://www.pexels.com/@mikhail-nilov",
+        "name": "Mikhail Nilov"
+      },
+      "height": 5304,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7777111/pexels-photo-7777111.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7777111/pexels-photo-7777111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/instagram-collaborations-small-accounts-7777111-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/instagram-collaborations-small-accounts-7777111-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "instagram-collaborations-small-accounts",
+    "title": "How to Get Instagram Collaborations With a Small Account",
+    "description": "Instagram collaborations for small accounts work best with specific formats and proof, not reach. Here's what to pitch, show and send this week.",
+    "excerpt": "Small accounts land brand collaborations by picking the right content formats and showing engagement instead of reach. Here's what to send and who to pitch first.",
+    "date": "2026-12-29",
+    "updated": "2026-12-29",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Young woman creating vlog content using a smartphone in a cozy indoor setting with wooden furniture.",
+    "words": 805,
+    "source": "generated",
+    "keyword": "instagram collaborations for small accounts",
+    "category": "For creators",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 8368375,
       "alt": "Close-up of a person recording a video with a smartphone indoors, focusing on creative content creation.",
       "src": "https://images.pexels.com/photos/8368375/pexels-photo-8368375.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -1319,56 +1369,6 @@
   },
   {
     "heroImage": {
-      "id": 7309497,
-      "alt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
-      "src": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "page": "https://www.pexels.com/photo/a-woman-packing-a-unique-designed-candles-in-a-pink-box-7309497/",
-      "query": "woman packing handmade candles",
-      "width": 6699,
-      "credit": {
-        "url": "https://www.pexels.com/@rdne",
-        "name": "RDNE Stock project"
-      },
-      "height": 4466,
-      "srcset": [
-        {
-          "w": 940,
-          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-        },
-        {
-          "w": 1880,
-          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-        }
-      ],
-      "provider": "pexels",
-      "files": [
-        {
-          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-940.jpg",
-          "w": 940
-        },
-        {
-          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-1880.jpg",
-          "w": 1880
-        }
-      ]
-    },
-    "slug": "influencer-marketing-for-woocommerce-stores",
-    "title": "Influencer marketing for WooCommerce stores, step by step",
-    "description": "Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.",
-    "excerpt": "How to run creator campaigns on a WooCommerce store: connect it without a plugin, give every creator their own coupon and let paid orders track their sales.",
-    "date": "2026-12-04",
-    "updated": "2026-12-04",
-    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
-    "imageAlt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
-    "words": 740,
-    "source": "generated",
-    "keyword": "influencer marketing for WooCommerce",
-    "category": "Playbook",
-    "readMinutes": 4,
-    "author": "Linkable Team"
-  },
-  {
-    "heroImage": {
       "id": 8370422,
       "alt": "Asian woman in office setting recording content with laptop and ring light, showcasing elegant business setup.",
       "src": "https://images.pexels.com/photos/8370422/pexels-photo-8370422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -1413,6 +1413,56 @@
     "words": 704,
     "source": "generated",
     "keyword": "affiliate marketing for digital products",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
+      "id": 7309497,
+      "alt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
+      "src": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-woman-packing-a-unique-designed-candles-in-a-pink-box-7309497/",
+      "query": "woman packing handmade candles",
+      "width": 6699,
+      "credit": {
+        "url": "https://www.pexels.com/@rdne",
+        "name": "RDNE Stock project"
+      },
+      "height": 4466,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7309497/pexels-photo-7309497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/influencer-marketing-for-woocommerce-stores-7309497-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "influencer-marketing-for-woocommerce-stores",
+    "title": "Influencer marketing for WooCommerce stores, step by step",
+    "description": "Influencer marketing for WooCommerce: connect your store without a plugin, give each creator their own coupon and track and pay commission on sales.",
+    "excerpt": "How to run creator campaigns on a WooCommerce store: connect it without a plugin, give every creator their own coupon and let paid orders track their sales.",
+    "date": "2026-12-04",
+    "updated": "2026-12-04",
+    "image": "UHBbpALD52HI4ZQ8v0zXmnhdJjg",
+    "imageAlt": "A woman carefully packages small decorative candles on a stylish glass table next to pink flowers.",
+    "words": 740,
+    "source": "generated",
+    "keyword": "influencer marketing for WooCommerce",
     "category": "Playbook",
     "readMinutes": 4,
     "author": "Linkable Team"
