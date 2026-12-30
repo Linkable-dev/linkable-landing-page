@@ -49,7 +49,7 @@ export class PageLogic extends DCLogic {
       mBg: yearly ? 'transparent' : '#FFFFFF', mFg: yearly ? '#666563' : '#232323', mSh: yearly ? 'none' : '0 1px 3px rgba(35,35,35,.12)',
       yBg: yearly ? '#FFFFFF' : 'transparent', yFg: yearly ? '#232323' : '#666563', ySh: yearly ? '0 1px 3px rgba(35,35,35,.12)' : 'none',
       faqs: [
-        { q: 'How does the free trial work?', a: 'Every paid plan is free for the first 30 days, with full access to the platform. Change plan or cancel any time.' },
+        { q: 'How does the free trial work?', a: 'Every paid plan is free for the first 14 days, with full access to the platform. Change plan or cancel any time.' },
         { q: 'Is there a free plan?', a: 'Yes. On the Free plan you run unlimited private campaigns with your own creators, shared through your own application link, free forever. You only pay 2.5% of creator driven sales. On Free, Linkable doesn’t bring you creators or reach out to them for you. Upgrade any time to get creators from Linkable applying too.' },
         { q: 'Can I change plan later?', a: 'Yes. Move up or down a plan, or cancel, whenever you need to.' },
         { q: 'What counts towards my monthly creator limit?', a: 'Each new creator you start working with in a month counts once. Applications and invitations are unlimited on every plan.' },
