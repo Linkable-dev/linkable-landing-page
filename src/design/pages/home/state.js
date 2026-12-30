@@ -619,7 +619,7 @@ export class PageLogic extends DCLogic {
         { q: 'How do I find the right creators?', a: 'Creators in our network apply to your campaign, and AI matching suggests the best fits with the reasons they suit your brand. You can also invite creators directly. You always choose who you work with.' },
         { q: 'What can I offer creators?', a: 'Free product, a fixed fee, commission on sales, or any mix of the three. You set it per campaign.' },
         { q: 'Do I need a Shopify store?', a: 'No. Linkable works without Shopify. Connect it when you want product sync, automatic audience discounts and sales attribution.' },
-        { q: 'How does the free trial work?', a: 'Every paid plan is free for the first 30 days, with full access to the platform. Change plan or cancel any time.' },
+        { q: 'How does the free trial work?', a: 'Every paid plan is free for the first 14 days, with full access to the platform. Change plan or cancel any time.' },
         { q: 'What counts towards my monthly creator limit?', a: 'Each new creator you start working with in a month counts once. Applications and invitations are unlimited on every plan.' },
         { q: 'What is the 2.5% fee?', a: 'It applies only to sales tracked through creator links. Everything else is covered by your plan.' },
         { q: 'Who owns the content creators make?', a: 'You agree usage rights in each campaign, and they are saved with every piece of content in your library, so you always know where you can use it.' },
