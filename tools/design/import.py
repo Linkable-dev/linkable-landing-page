@@ -624,11 +624,6 @@ SAYS = {
              ('What is the 2.5% transaction fee?', 'What are the transaction fees?'),
              ('Linkable charges a 2.5% transaction fee on tracked affiliate sales and paid creator fees, regardless of your subscription plan.',
               'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators, on every plan.')],
-    # A profile is shown to brands from 500 followers (creator_gate.go, gateMinFollowers).
-    'Creators': [('No minimum following</span>', 'Open from 500 followers</span>'),
-                 ('pitch your favourite brands. No minimum following.', 'and pitch your favourite brands. Open from 500 followers.'),
-                 ('No. Linkable is open to creators of all sizes, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.',
-                  'Yes, 500. Linkable is open to creators from 500 followers, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.')],
     'Ecommerce': [('A 2.5% transaction fee applies to tracked affiliate sales and paid creator fees.', 'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators.')],
     'Pricing': [('+ 2.5% transaction fee', '+ 2.5% of tracked sales'),
                 ('How does the 2.5% transaction fee work?', 'How do the transaction fees work?'),
