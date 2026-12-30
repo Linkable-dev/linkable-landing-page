@@ -114,11 +114,10 @@ LINK_OVERRIDES = {'creators': {'#signup': APP_SIGNUP, '#join': APP_SIGNUP, '#sta
 # The design writes the source tags into its sign-up links. links.js adds them
 # (and swaps in the campaign a visitor arrived with), so they come off here.
 UTM = re.compile(r'\?utm_source=website&(?:amp;)?utm_medium=cta&(?:amp;)?utm_campaign=[\w-]+')
-# The design sells a ChatGPT and a Claude integration ("connects through MCP").
-# Linkable has no such connection yet, so until it ships their two pages are not
-# built and every link, logo, plan row and sentence about them is left out.
-# Set to True and re-import to bring them all back.
-AI_ASSISTANTS = False
+# The ChatGPT and Claude integrations: live since 30 Dec 2026 (the app's /mcp,
+# its "assistants" switch). Set to False and re-import to leave the two pages
+# and every link, logo, plan row and sentence about them out.
+AI_ASSISTANTS = True
 ASSISTANT_PAGES = {'ChatGPT', 'Claude'}
 
 COOKIE_READ = "try { const c = window.localStorage.getItem('lk_cookie'); if (c) this.setState({ cookieDone: true }); } catch (e) {}"
@@ -649,6 +648,13 @@ SAYS = {
                          'Your strategy describes the creators to look for: niche, audience size and location. When you launch a campaign, Linkable finds creators who match and shows you why.'),
                         ('Your strategy, campaign brief and recommended creators will be ready for you when you sign up.', 'Use the brief from your strategy to set up the campaign, and creators can apply.')],
 }
+# How a brand really connects, until Linkable is in the assistants' own directories.
+SAYS['ChatGPT'] = [('Connect your Linkable account to ChatGPT through the supported integration.',
+                    'Add Linkable to ChatGPT with the address in your Linkable settings. This needs a ChatGPT Business, Enterprise or Edu plan.'),
+                   ('Linkable connects to ChatGPT through MCP, so ChatGPT can work with your Linkable workspace using the permissions you approve.',
+                    'Linkable connects to ChatGPT through MCP, so ChatGPT can work with your Linkable workspace using the permissions you approve. You need a ChatGPT Business, Enterprise or Edu plan to add it.')]
+SAYS['Claude'] = [('Connect your Linkable account to Claude.</p>',
+                   'Add Linkable to Claude as a custom connector, with the address in your Linkable settings.</p>')]
 FEES_BOTH = 'A 2.5% transaction fee applies to tracked sales and paid creator fees.'
 for _page in ('HelpCentre', 'HelpBrands', 'HelpCreators', 'HelpArticle'):
     SAYS[_page] = [(FEES_BOTH, 'Linkable charges brands 2.5% on tracked sales and 5% on fees paid to creators.')]

@@ -54,6 +54,8 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 
 ### Integrations
 
+- [Creator & Influencer Marketing with ChatGPT](https://www.linkable.link/integrations/chatgpt): Connect Linkable with ChatGPT to discover creators, plan influencer marketing campaigns and analyse creator performance through natural conversation.
+- [Creator & Influencer Marketing with Claude](https://www.linkable.link/integrations/claude): Connect Linkable with Claude to discover creators, plan influencer marketing campaigns and analyse creator performance through natural conversation.
 - [Shopify Influencer & Affiliate Marketing App](https://www.linkable.link/integrations/shopify): Connect your Shopify store to Linkable. Sync products, automate gifting orders, apply automatic audience discounts and track every creator's sales.
 - [Influencer & Affiliate Marketing for Squarespace](https://www.linkable.link/integrations/squarespace): Connect Squarespace with Linkable to recruit creators, manage product gifting, build affiliate partnerships and grow your business.
 - [Stripe Affiliate & Creator Marketing Software](https://www.linkable.link/integrations/stripe): Connect Stripe with Linkable to track creator-driven payments, manage affiliate partnerships and automate recurring commission calculations.
