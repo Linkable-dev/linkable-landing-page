@@ -1812,6 +1812,7 @@ html body .m-scroll>:last-child{border-bottom:0!important}
 /* --- added: the finished strategy, and how it prints --- */
 .sb-line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;font-size:15px;line-height:1.5;color:#666563}
 .sb-line b{font-weight:500;color:#222222}
+.sb-picks .sb-cr:nth-child(3){display:flex}
 .sb-basis{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#777672}
 .sb-gap{flex:1}
 #quiz{scroll-margin-top:96px}

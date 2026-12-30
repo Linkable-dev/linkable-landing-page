@@ -52,7 +52,7 @@ export default async function handler(req, res) {
 
   try {
     if (form === 'strategy') {
-      const strategy = strategyEmail(body);
+      const strategy = await strategyEmail(body);
       if (!strategy) return res.status(400).json({ error: 'Please answer every question' });
       const [visitor] = await Promise.all([send({ from: FROM, to: [email], reply_to: TO, ...strategy }), send(toTeam)]);
       return visitor ? res.status(200).json({ ok: true }) : res.status(502).json({ error: 'Could not send the message' });

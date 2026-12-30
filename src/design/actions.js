@@ -5,6 +5,7 @@
 // keeps the newsletter's list.
 
 import { FALLBACK_MAILTO, FORM_ENDPOINT, NEWSLETTER_ENDPOINT } from '../config.js';
+import { recommendedCreators } from './strategy.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -87,7 +88,8 @@ export async function sendPartner(app, e) {
 // answers to the team. It is on the visitor's screen as well, so when the email
 // fails the page says so and offers the PDF.
 export function sendStrategyLead(app, fields) {
-  app.setState({ mailFailed: false });
+  app.setState({ mailFailed: false, picks: [] });
+  recommendedCreators({ ind: fields.Industry, mkt: fields.Market, goal: fields.Goal }).then((picks) => app.setState({ picks }));
   post({ ...fields, form: 'strategy' }).catch(() => app.setState({ mailFailed: true }));
 }
 

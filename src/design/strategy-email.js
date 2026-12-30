@@ -1,7 +1,7 @@
 // The strategy builder's email. It is built only from the listed answers, never
 // from text somebody typed: the form is public, so it must not be possible to
 // use it to send words of one's own to somebody else's inbox.
-import { buildStrategy } from './strategy.js';
+import { buildStrategy, recommendedCreators } from './strategy.js';
 
 const ONE_OF = {
   type: ['E-commerce', 'Service business', 'Digital business'],
@@ -18,7 +18,7 @@ const LAUNCH = 'https://app.linkable.link/auth/brand/sign-up?utm_source=website&
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** {subject, html, text} for the submitted answers, or null when one is not from the list. */
-export function strategyEmail(body) {
+export async function strategyEmail(body) {
   const cs = ['£', '€', '$'].includes(body.cs) ? body.cs : null;
   if (!cs) return null;
   const qa = {};
@@ -30,9 +30,13 @@ export function strategyEmail(body) {
   if (budget < 0) return null;
   const plan = buildStrategy(qa, budget, cs);
 
+  // Names and numbers only: the photo links expire.
+  const picks = (await recommendedCreators(qa)).map((c) => ({ k: c.name, v: `${c.where} · ${c.followers} followers${c.engagement}` }));
+
   const sections = [
     ['Recommended approach', [{ k: plan.title, v: '' }, ...plan.kpis]],
     ['Budget allocation', plan.split.map((r) => ({ k: r.label, v: `${r.pct} · ${r.sum}` })), plan.basis],
+    ...(picks.length ? [['Your recommended creators', picks]] : []),
     ['Creators to look for', plan.creators],
     ['Campaign brief', plan.brief],
     ['30-day roadmap', plan.weeks],
