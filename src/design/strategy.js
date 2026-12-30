@@ -25,6 +25,41 @@ const NICHES = {
 };
 const PLACES = { 'United Kingdom': 'Most of the audience in the United Kingdom', 'United States': 'Most of the audience in the United States', Europe: 'Most of the audience in the European countries you ship to', Worldwide: 'English-speaking audiences in the countries you ship to' };
 
+// Where the app looks for creators who fit the answers: its category keys, its
+// markets, and the size of account each goal asks for.
+const APP_CREATORS = 'https://app.linkable.link/api/website/creators';
+const APP_NICHES = {
+  'Beauty & skincare': 'BEAUTY_SKINCARE', 'Fashion & accessories': 'FASHION_ACCESSORIES', 'Health & wellness': 'HEALTH_WELLNESS', 'Food & beverage': 'FOOD_BEVERAGE',
+  'Fitness & sports': 'FITNESS_SPORTS', 'Home & lifestyle': 'HOME_LIVING', Pets: 'PETS', 'Baby & parenting': 'BABY_PARENTING',
+};
+const APP_MARKETS = { 'United Kingdom': 'uk', 'United States': 'us', Europe: 'europe' };
+const SIZES = { 'Brand awareness': [10000, 100000], 'Content creation': [1000, 25000], 'Drive sales': [5000, 50000], 'Launch a new product': [5000, 50000] };
+
+/**
+ * Up to six creators on Linkable who fit, all of whom agreed to be shown on
+ * this site. Never fails: with none, or the app out of reach, the strategy
+ * still says who to look for.
+ */
+export async function recommendedCreators(qa) {
+  const [min, max] = SIZES[qa.goal] || [0, 0];
+  const q = new URLSearchParams({ niche: APP_NICHES[qa.ind] || '', market: APP_MARKETS[qa.mkt] || '', min, max });
+  try {
+    const res = await fetch(`${APP_CREATORS}?${q}`, { signal: AbortSignal.timeout(5000) });
+    const { creators } = res.ok ? await res.json() : {};
+    return (Array.isArray(creators) ? creators : []).slice(0, 6).map((c) => ({
+      name: String(c.name || ''),
+      photo: /^https:\/\//.test(c.photo) ? c.photo : '',
+      where: [c.country, String(c.category || '')].filter(Boolean).join(' · '),
+      followers: compact(Number(c.followers) || 0),
+      engagement: Number(c.engagement) > 0 ? ` · ${Number(c.engagement).toFixed(1).replace(/\.0$/, '')}% engagement` : '',
+    })).filter((c) => c.name && c.photo);
+  } catch {
+    return [];
+  }
+}
+
+const compact = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, '')}M` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K` : String(n));
+
 const GOALS = {
   'Brand awareness': {
     size: '10K to 100K followers', why: 'large enough to be seen, small enough to be trusted',

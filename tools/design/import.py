@@ -250,6 +250,9 @@ def strategy(body, logic):
     report = ('<div class="sb-blk"><div class="sb-lbl">Recommended approach</div><div class="sb-ap">{{plan.title}}</div>'
               '<div class="sb-kpis"><sc-for list="{{plan.kpis}}" as="r"><span><em>{{r.k}}</em><b>{{r.v}}</b></span></sc-for></div></div>'
               '<div class="sb-blk"><div class="sb-h3">Budget allocation</div><sc-for list="{{plan.split}}" as="r"><div class="sb-al"><span>{{r.label}} · {{r.sum}}</span><b>{{r.pct}}</b><i><em style="{{r.style}}"></em></i></div></sc-for><p class="sb-basis">{{plan.basis}}</p></div>'
+              # Creators on Linkable who agreed to be shown here; the block is
+              # there only when somebody fits (actions.js, loadCreators).
+              '<sc-if value="{{hasPicks}}"><div class="sb-blk"><div class="sb-h3">Your recommended creators</div><div class="sb-crs sb-picks"><sc-for list="{{picks}}" as="c"><div class="sb-cr"><img loading="lazy" decoding="async" src="{{c.photo}}" alt=""><b>{{c.name}}</b><small>{{c.where}}</small><span><em>{{c.followers}}</em> followers{{c.engagement}}</span></div></sc-for></div></div></sc-if>'
               f'<div class="sb-blk"><div class="sb-h3">Creators to look for</div>{row("creators")}</div>'
               f'<div class="sb-blk"><div class="sb-h3">Campaign brief</div>{row("brief")}</div>'
               f'<div class="sb-blk"><div class="sb-h3">30-day roadmap</div>{row("weeks")}</div>'
@@ -267,7 +270,7 @@ def strategy(body, logic):
                   "        sendStrategyLead(this, { cs, Email: qa.email.trim(), Website: qa.site, 'Business type': qa.type, Industry: qa.ind, Goal: qa.goal, Approach: qa.model, Budget: qa.budget, Market: qa.mkt, Experience: qa.exp });\n"
                   "        document.getElementById('quiz')?.scrollIntoView({ block: 'start' });\n"
                   "      } else", label='strategy finish')
-    logic = patch(logic, "      qEmail: qa.email || '',", "      qEmail: (qa.email || '').trim(),\n      qMailed: !st.mailFailed,\n      qMailFailed: !!st.mailFailed,\n      plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,\n      qPrint: () => window.print(),", label='strategy plan')
+    logic = patch(logic, "      qEmail: qa.email || '',", "      qEmail: (qa.email || '').trim(),\n      qMailed: !st.mailFailed,\n      qMailFailed: !!st.mailFailed,\n      picks: st.picks || [],\n      hasPicks: !!(st.picks && st.picks.length),\n      plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,\n      qPrint: () => window.print(),", label='strategy plan')
     # Enter moves on, as in any form.
     logic = patch(logic, 'componentDidMount() {', "componentDidMount() {\n    document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList?.contains('sb-in')) this.renderVals().qNext(); });", label='strategy enter')
     return body, logic
@@ -486,6 +489,7 @@ html body .hc-steps>li{padding-left:0}
 /* --- added: the finished strategy, and how it prints --- */
 .sb-line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;font-size:15px;line-height:1.5;color:#666563}
 .sb-line b{font-weight:500;color:#222222}
+.sb-picks .sb-cr:nth-child(3){display:flex}
 .sb-basis{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#777672}
 .sb-gap{flex:1}
 #quiz{scroll-margin-top:96px}
@@ -624,11 +628,6 @@ SAYS = {
              ('What is the 2.5% transaction fee?', 'What are the transaction fees?'),
              ('Linkable charges a 2.5% transaction fee on tracked affiliate sales and paid creator fees, regardless of your subscription plan.',
               'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators, on every plan.')],
-    # A profile is shown to brands from 500 followers (creator_gate.go, gateMinFollowers).
-    'Creators': [('No minimum following</span>', 'Open from 500 followers</span>'),
-                 ('pitch your favourite brands. No minimum following.', 'and pitch your favourite brands. Open from 500 followers.'),
-                 ('No. Linkable is open to creators of all sizes, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.',
-                  'Yes, 500. Linkable is open to creators from 500 followers, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.')],
     'Ecommerce': [('A 2.5% transaction fee applies to tracked affiliate sales and paid creator fees.', 'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators.')],
     'Pricing': [('+ 2.5% transaction fee', '+ 2.5% of tracked sales'),
                 ('How does the 2.5% transaction fee work?', 'How do the transaction fees work?'),

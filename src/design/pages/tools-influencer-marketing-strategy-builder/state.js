@@ -117,6 +117,8 @@ export class PageLogic extends DCLogic {
       qEmail: (qa.email || '').trim(),
       qMailed: !st.mailFailed,
       qMailFailed: !!st.mailFailed,
+      picks: st.picks || [],
+      hasPicks: !!(st.picks && st.picks.length),
       plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,
       qPrint: () => window.print(),
       qSummary: [{ k: 'Industry', v: qa.ind || '' }, { k: 'Goal', v: qa.goal || '' }, { k: 'Approach', v: qa.model || '' }, { k: 'Budget', v: qa.budget || '' }],
