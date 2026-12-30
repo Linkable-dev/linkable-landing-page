@@ -1,0 +1,104 @@
+{
+ "title": "Partner Programme for Agencies & Tech Partners | Linkable",
+ "description": "Join Linkable's network of agencies, consultants and technology partners helping brands grow through creator marketing. Become a partner.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Partner Programme for Agencies & Tech Partners | Linkable",
+ "ogDescription": "Grow your business. Partner with Linkable.",
+ "ogImage": "/og/partners.png",
+ "ogAlt": "Linkable · Grow your business. Partner with Linkable.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": "WebPage",
+    "@id": "https://www.linkable.link/partners#webpage",
+    "url": "https://www.linkable.link/partners",
+    "name": "Partner Programme for Agencies & Tech Partners | Linkable",
+    "description": "Join Linkable's network of agencies, consultants and technology partners helping brands grow through creator marketing. Become a partner.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/partners.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/partners#breadcrumb"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/partners#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Partnerships",
+      "item": "https://www.linkable.link/partners"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "partners",
+ "url": "/partners"
+}

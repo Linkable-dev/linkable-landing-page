@@ -1,64 +1,123 @@
 # Linkable
 
-> Linkable is where ecommerce brands find creators and run every collaboration in one place. You launch a campaign, creators apply, you choose who to work with, and Linkable handles samples, content, usage rights, tracking and commission payouts.
+> Linkable is an AI-powered influencer and creator marketing platform that helps businesses discover, recruit and collaborate with creators. Manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.
 
 Linkable has two sides. Brands run creator campaigns: the pages under "For brands". Creators apply to those campaigns and pitch brands directly with Pitch: the pages under "For creators". Prices below are in US dollars; UK brands pay in British pounds and brands in Europe in euros.
 
 ## For brands
 
-- [Creator Marketing for Ecommerce Brands](https://www.linkable.link/): Run gifted, paid and affiliate creator campaigns in one place. Find relevant creators, manage collaborations, get content and track performance with Linkable.
-- [Autopilot: Creator Campaigns That Run Themselves](https://www.linkable.link/autopilot): Autopilot sets up your creator campaigns, sources and matches creators and keeps every collaboration moving, so your team doesn’t have to.
-- [Creator Marketing Pricing for Ecommerce Brands](https://www.linkable.link/pricing): Explore Linkable pricing for ecommerce brands. Find creators and run gifted, paid and affiliate campaigns, with everything managed in one place.
+- [Linkable | Creator & Influencer Marketing Platform](https://www.linkable.link/): Discover creators, automate influencer marketing campaigns and manage gifting, paid collaborations and affiliate partnerships in one place.
+- [Autopilot: AI Creator Marketing Agent](https://www.linkable.link/autopilot): Meet Autopilot, Linkable's AI creator marketing agent. It plans campaigns, recruits creators, manages collaborations and recommends what to do next.
+- [Creator Discovery & Influencer Search Platform](https://www.linkable.link/creator-discovery): Find and recruit influencers, UGC creators and affiliates with Linkable. Search creators, automate outreach and receive inbound campaign applications.
+- [Product Gifting & Influencer Seeding Platform](https://www.linkable.link/product-gifting): Automate influencer gifting with Linkable. Discover creators, manage product seeding, automate fulfilment and track campaign performance in one place.
+- [Paid Influencer & Creator Collaboration Platform](https://www.linkable.link/paid-collaborations): Discover creators, negotiate fees, manage content approvals and automate paid creator collaborations with Linkable.
+- [Creator Affiliate Marketing Platform for Brands](https://www.linkable.link/affiliate-marketing): Build your creator affiliate programme with Linkable. Recruit affiliates, set custom commission rates, automate sales tracking and manage creator payouts.
+- [Creator Marketing for Ecommerce Brands](https://www.linkable.link/ecommerce): Grow your ecommerce brand with creators. Recruit creators, send gifted products, run paid and affiliate collaborations and track every sale with Linkable.
+- [Creator Marketing for Apps & Digital Products](https://www.linkable.link/digital-products): Grow your app, software or digital product with creators. Give creators product access, collect content and track sign-ups and subscriptions with Linkable.
+- [Creator Marketing for Experiences & Services](https://www.linkable.link/experiences-services): Grow your restaurant, hotel, gym, salon or experience with creators. Invite creators in, collect authentic content and measure the bookings they bring.
+- [Pricing: Plans for Brands and Creators](https://www.linkable.link/pricing): Start free and manage your own creators. Upgrade to Starter, Growth or Scale to recruit new creators, or to Pitch Pro to pitch more brands. 14-day free trial.
 
 ### Plans for brands
 
-- Free: $0 forever. For brands working with their own creators. Unlimited private campaigns. Your own application link to share. Samples, content and usage rights handled. No card needed.
-- Starter: $99 a month (or $990 a year, save 17%). For brands getting started with creators. Work with up to 10 new creators a month. Run up to 2 public campaigns at once. Unlimited private campaigns. Campaign and creator insights. Dedicated support and onboarding.
-- Growth: $199 a month (or $1,990 a year, save 17%). For brands working with creators every month. Work with up to 50 new creators a month. Run up to 10 public campaigns at once. Unlimited private campaigns. Campaign and creator insights. Dedicated support and onboarding.
-- Scale: $499 a month (or $4,990 a year, save 17%). For brands running a full creator program. Work with up to 100 new creators a month. Run up to 20 public campaigns at once. Unlimited private campaigns. Advanced campaign and creator insights. Priority support and onboarding.
+- Free: $0 a month (plus 2.5% of tracked sales; no card needed). Manage your own creators. Unlimited private campaigns. Your own application links. Creator CRM. Manage collaborations.
+- Starter: $99 a month (plus 2.5% of tracked sales; 14-day free trial). Start discovering creators. Everything in Free, plus:. 10 new creator collaborations per month. 2 active public campaigns. 400 monthly invitations. 2 team members.
+- Growth: $199 a month (plus 2.5% of tracked sales; 14-day free trial). Scale your partnerships. Everything in Free, plus:. 50 new creator collaborations per month. 10 active public campaigns. 1,500 monthly invitations. 5 team members.
+- Scale: $499 a month (plus 2.5% of tracked sales; 14-day free trial). Run a full creator programme. Everything in Free, plus:. 100 new creator collaborations per month. 20 active public campaigns. 3,000 monthly invitations. Unlimited team members.
 
 ### Questions brands ask
 
-- **What is Linkable?** Linkable is where ecommerce brands find creators and run every collaboration in one place. You launch a campaign, creators apply, you choose who to work with, and Linkable handles samples, content, usage rights, tracking and commission payouts.
-- **How do I find the right creators?** Creators in our network apply to your campaign, and AI matching suggests the best fits with the reasons they suit your brand. You can also invite creators directly. You always choose who you work with.
-- **What can I offer creators?** Free product, a fixed fee, commission on sales, or any mix of the three. You set it per campaign.
-- **Do I need a Shopify store?** No. Linkable works without Shopify. Connect it when you want product sync, automatic audience discounts and sales attribution.
-- **How does the free trial work?** Every paid plan is free for the first 14 days, with full access to the platform. Change plan or cancel any time.
-- **What counts towards my monthly creator limit?** Each new creator you start working with in a month counts once. Applications and invitations are unlimited on every plan.
-- **What is the 2.5% fee?** It applies only to sales tracked through creator links. Everything else is covered by your plan.
-- **Who owns the content creators make?** You agree usage rights in each campaign, and they are saved with every piece of content in your library, so you always know where you can use it.
-- **Can your team run campaigns for us?** Yes. Our managed service plans your campaigns, finds the right creators and manages every collaboration from start to finish. Talk to our team to set it up.
-- **Is there a free plan?** Yes. On the Free plan you run unlimited private campaigns with your own creators, shared through your own application link, free forever. You only pay 2.5% of creator driven sales. On Free, Linkable doesn’t bring you creators or reach out to them for you. Upgrade any time to get creators from Linkable applying too.
-- **Can I change plan later?** Yes. Move up or down a plan, or cancel, whenever you need to.
-- **How does yearly billing work?** Pay once a year and save 17% compared with paying monthly.
-- **Which currency are prices in?** Prices are shown in US dollars. UK brands pay in British pounds, brands in Europe pay in euros, and everyone else pays in US dollars.
-- **How much does the managed service cost?** It depends on the campaigns you want us to run. Talk to our team and we’ll put together a plan for your brand.
+- **What is Linkable?** Linkable is an AI-powered influencer and creator marketing platform that helps businesses discover, recruit and collaborate with creators. Manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.
+- **How do I find the right creators?** Discover influencers and content creators based on their niche, location, audience, engagement and content style. Invite creators directly, receive campaign applications or automate recruitment with Autopilot.
+- **What can I offer creators?** You can offer gifted products, fixed fees, affiliate commissions or any combination of these. Set your campaign requirements and negotiate individual collaboration terms with each creator.
+- **What types of businesses can use Linkable?** Linkable is designed for ecommerce brands, digital product businesses, subscription businesses, experience and service providers, and agencies managing creator campaigns on behalf of their clients.
+- **Do I need a Shopify store?** No. Linkable integrates with Shopify, WooCommerce, Squarespace and Stripe. You can also use Linkable without connecting a store.
+- **Can I manage my existing creators?** Yes. You can bring your existing creators to Linkable for free, create private campaigns, share application links and manage your collaborations in one place.
+- **How does Autopilot work?** Autopilot uses AI to automate campaign creation, creator recruitment and collaboration management based on your brand and objectives. You remain in control of who you work with, your collaboration terms and content approvals.
+- **Can I use creator content in paid ads?** Yes. You can agree on content usage rights as part of each collaboration and repurpose user-generated content (UGC) across your website, social channels and paid advertising, in line with the agreed terms.
+- **How does the free trial work?** You can manage your existing creators for free or try any paid plan free for 14 days to discover and recruit new creators. Choose the plan that suits your business as your creator programme grows.
+- **What are the transaction fees?** Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators, on every plan.
+- **Can I use Linkable for free?** Yes. Linkable's Free plan allows you to manage your existing creator relationships, run private campaigns and manage collaborations without a monthly subscription.
+- **Is Linkable suitable for small businesses?** Yes. You can start on the Free plan and manage your own creators without a monthly subscription. When you want to discover and recruit new creators, every paid plan includes a 14-day free trial.
+- **How does the 14-day free trial work?** You can try Starter, Growth or Scale free for 14 days, giving you time to explore the platform, discover creators and launch your campaigns before committing to a subscription.
+- **What happens when my free trial ends?** Your plan starts and your card is charged, unless you cancel before the last day. If you cancel, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations.
+- **What is the difference between the paid plans?** Starter, Growth and Scale provide access to the core platform, with different monthly creator allowances, invitation limits, active public campaigns, team members and levels of support.
+- **What counts towards my monthly creator allowance?** Your monthly creator allowance determines how many new creators you can start collaborating with through Linkable's discovery and recruitment tools. Receiving applications or sending invitations does not count towards this allowance.
+- **Is there a limit to how many creators can apply to my campaigns?** No. All paid plans include unlimited creator applications. You can review applications and choose which creators you want to collaborate with within your plan's monthly allowance.
+- **How do the transaction fees work?** Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators through Linkable. For example, a $100 creator fee carries a $5 transaction fee. The same rates apply on every plan, including Free. Gifted collaborations have no transaction fee.
+- **Do I need a separate subscription for gifting, paid collaborations and affiliate marketing?** No. All collaboration types are available within the same platform. You can also combine gifted products, fixed fees and affiliate commissions in a single collaboration.
+- **Can I use Linkable to manage my existing influencer and affiliate programmes?** Yes. Invite the creators you already work with and manage every collaboration, affiliate link, commission and payout in one place. Private campaigns for your existing creators are available on every plan, including Free.
+- **Can I run gifted collaborations without paying creators a fixed fee?** Yes. You can offer a gifted product on its own, or combine it with a fixed fee or affiliate commission when it suits the collaboration. Transaction fees only apply to affiliate sales and fees paid to creators.
+- **Can I use Linkable without a Shopify store?** Yes. Linkable supports businesses using Shopify, WooCommerce and Stripe, as well as businesses without a connected store. Available automations depend on your integration.
+- **Can I change my subscription plan?** Yes. You can upgrade or downgrade your subscription as your creator marketing needs change.
+- **Do you offer annual billing?** Yes. Annual subscriptions give you approximately 17% off the equivalent monthly subscription price.
+- **Can I cancel my subscription at any time?** Yes. You can cancel your subscription without committing to another billing period.
+
+### Integrations
+
+- [Shopify Influencer & Affiliate Marketing App](https://www.linkable.link/integrations/shopify): Connect your Shopify store to Linkable. Sync products, automate gifting orders, apply automatic audience discounts and track every creator's sales.
+- [Influencer & Affiliate Marketing for Squarespace](https://www.linkable.link/integrations/squarespace): Connect Squarespace with Linkable to recruit creators, manage product gifting, build affiliate partnerships and grow your business.
+- [Stripe Affiliate & Creator Marketing Software](https://www.linkable.link/integrations/stripe): Connect Stripe with Linkable to track creator-driven payments, manage affiliate partnerships and automate recurring commission calculations.
+- [Influencer & Affiliate Marketing for WooCommerce](https://www.linkable.link/integrations/woocommerce): Connect WooCommerce with Linkable to recruit creators, automate product gifting, apply audience discounts, track sales and manage creator payouts.
+
+### Industries
+
+- [Baby & Parenting Influencer Marketing](https://www.linkable.link/industries/baby-parenting): Find parenting and baby influencers, gift products to trusted parent creators, run paid collaborations and track creator-driven sales with Linkable.
+- [Beauty Influencer Marketing Platform](https://www.linkable.link/industries/beauty): Find beauty and skincare influencers, launch product gifting campaigns and track creator-driven sales with Linkable, the creator platform for beauty brands.
+- [Fashion Influencer Marketing Platform](https://www.linkable.link/industries/fashion): Find fashion and accessories influencers, send gifted pieces, run paid collaborations and track creator-driven sales with Linkable.
+- [Fitness & Sports Influencer Marketing](https://www.linkable.link/industries/fitness): Find fitness and sports influencers, gift activewear and equipment, run paid collaborations and track creator-driven sales with Linkable.
+- [Food & Beverage Influencer Marketing](https://www.linkable.link/industries/food-beverage): Find food and drink influencers, send tasting boxes, commission recipe content and track creator-driven sales with Linkable.
+- [Home & Lifestyle Influencer Marketing](https://www.linkable.link/industries/home-living): Find home and lifestyle influencers, gift homeware and decor, commission styled content and track creator-driven sales with Linkable.
+- [Pet Care & Accessories Influencer Marketing](https://www.linkable.link/industries/pets): Find pet influencers, gift food, treats, toys and accessories, run paid collaborations and track creator-driven sales with Linkable.
+- [Health & Wellness Influencer Marketing](https://www.linkable.link/industries/wellness): Find health and wellness influencers, gift supplements and self-care products, run paid collaborations and track creator-driven sales with Linkable.
 
 ## For creators
 
-- [Brand Collaborations for Creators](https://www.linkable.link/creators): Discover gifted, paid and affiliate collaborations with ecommerce brands. Create content, promote products you love and earn through Linkable.
+- [Brand Deals & Collaborations for Creators](https://www.linkable.link/creators): Join Linkable free to discover paid, gifted and affiliate collaborations, and pitch your favourite brands. Open from 500 followers.
 - [Pitch Brands With AI: Land Brand Deals as a Creator](https://www.linkable.link/pitch): Find brands worth pitching, get a pitch written for you and sent to the person who runs partnerships, with follow ups handled. Free for 10 pitches a month.
 
 ### Plans for creators
 
-- Free: $0. Every creator gets 10 pitches a month for free, follow ups included. Pitch Pro gives you unlimited pitches to brands on Linkable, 100 a month to any other brand, and Auto Pitch, which pitches 25 brands for you every week.
-- Pitch Pro: $19 a month (or $190 a year, save 17%).
+- Free: $0 a month (no card needed). Start pitching brands. 10 pitches per month. Brand discovery and matching. Direct brand contacts. AI-powered proposals and media kit. Automated follow-ups. Manage collaborations.
+- Pitch Pro: $19 a month (cancel any time; billed monthly). Land more brand partnerships. Everything in Free, plus:. Unlimited pitches to brands on Linkable. 100 pitches per month to external brands. Auto Pitch — up to 25 brands per week.
 
 ### Questions creators ask
 
-- **Is Linkable free for creators?** Yes. Creating a profile, applying to campaigns and pitching brands is always free.
-- **Do I need a big following?** No. Brands look for creators who fit their audience, not just the biggest numbers. Many campaigns are open to smaller creators.
-- **How do I get paid?** Commission is tracked through your own link and paid out to you. Fixed fees are agreed with each brand before you start.
-- **Which platforms can I use?** Instagram and TikTok. Connect your accounts and your audience insights are added to your profile automatically.
-- **What can I pitch?** Any idea for a brand on Linkable. Set the content, the deliverables and your rate, and the brand replies in your inbox.
-- **Who owns the content I make?** You do. Usage rights are agreed per campaign, so you always know how a brand can use your content.
-- **Can I work with brands outside the UK?** Yes. Brands on Linkable work with creators in many countries, and each campaign shows where it ships.
-- **Is Pitch free?** Yes. Every creator gets 10 pitches a month for free, follow ups included. Pitch Pro gives you unlimited pitches to brands on Linkable, 100 a month to any other brand, and Auto Pitch, which pitches 25 brands for you every week.
-- **Which brands can I pitch?** Any brand you want to work with, including brands that aren’t on Linkable yet. Linkable also suggests brands that fit your niche and audience.
-- **Who receives my pitch?** We find the person who runs creator partnerships at the brand and send your pitch to them, not to a generic inbox.
-- **Can I edit the pitch before it’s sent?** Yes. Everything AI drafts is yours to change, from the idea to what you’ll create and what you ask for.
-- **Can I cancel Pitch Pro?** Yes, any time. You keep Pro until the end of your billing period, then move back to the free plan.
-- **Is there a yearly plan?** Yes. Pay for Pitch Pro once a year and save 17% compared with paying monthly.
+- **Is Linkable free for creators?** Yes. Creating a profile, discovering campaigns, applying for collaborations and managing brand partnerships is free. We also offer Pitch Pro, an optional paid subscription for creators looking to proactively secure more brand partnerships.
+- **Do I need a minimum number of followers?** Yes, 500. Linkable is open to creators from 500 followers, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.
+- **How do I find brand collaborations?** Explore our marketplace to discover campaigns that match your content, interests and audience. You can apply directly to campaigns or receive invitations from brands interested in working with you.
+- **What types of collaborations are available?** Linkable supports gifted collaborations, paid content creation and affiliate partnerships. Brands can also combine these incentives within a single campaign.
+- **Can I negotiate my own rates?** Yes. You can propose your own rates and discuss collaboration terms directly with brands before accepting a partnership.
+- **How do I get paid for collaborations?** You can track your collaboration fees, affiliate commissions and payment status directly through Linkable. Payment arrangements depend on the terms agreed with each brand.
+- **Can I reach out to brands directly?** Yes. With Pitch, you can discover brands worldwide, reach their decision-makers with personalised proposals and automate your follow-ups.
+- **Is Linkable available worldwide?** Yes. Creators can join Linkable from around the world. Campaign availability may vary depending on your location, brand requirements and shipping destinations.
+- **What is Pitch?** Pitch helps creators discover brands, reach relevant decision-makers and send personalised collaboration proposals with AI-powered tools.
+- **Can I pitch brands that aren’t on Linkable?** Yes. You can pitch brands worldwide, whether or not they are registered on Linkable.
+- **How does Linkable match me with brands?** Linkable recommends relevant brands based on your creator profile, niche and audience, and highlights brands actively looking to work with creators.
+- **Can I customise my pitches?** Yes. Every pitch can be reviewed and edited before sending. You can personalise your content ideas, deliverables, fees and commission terms.
+- **How do automated follow-ups work?** Linkable automatically follows up with brands that haven’t responded to your pitch, so you don’t have to chase replies manually.
+- **What happens when a brand accepts my pitch?** You can manage the entire collaboration directly on Linkable, including product delivery, content submissions, approvals and payments.
+- **What is Auto Pitch?** Available with Pitch Pro, Auto Pitch discovers relevant brands and sends personalised pitches on your behalf to up to 25 brands every week.
+- **Can I use Pitch for free?** Yes. The free plan includes 10 pitches per month and automated follow-ups. Pitch Pro includes unlimited pitches to brands on Linkable, 100 monthly pitches to other brands and Auto Pitch.
+
+## Help Centre
+
+- [Help Centre](https://www.linkable.link/help): Find answers, step-by-step guides and support for brands and creators using Linkable.
+- [Getting started with Linkable](https://www.linkable.link/help/brands/getting-started): Set up your brand account and get to know the platform in a few minutes.
+- [Connecting your store](https://www.linkable.link/help/brands/connect-store): Connect Shopify, WooCommerce, Squarespace or Stripe to sync products, automate gifting orders and track sales.
+- [Creating your first campaign](https://www.linkable.link/help/brands/first-campaign): Choose a campaign type, set your requirements and decide how you reward creators.
+- [Finding and recruiting creators](https://www.linkable.link/help/brands/find-creators): Discover creators, send invitations or let AI recruit them for you.
+- [Managing creator collaborations](https://www.linkable.link/help/brands/collaborations): Review applications, approve content, message creators and keep every deadline on track.
+- [Managing product gifting](https://www.linkable.link/help/brands/product-gifting): Choose products to gift, create orders and track delivery.
+- [Tracking sales and commissions](https://www.linkable.link/help/brands/sales-commissions): Use affiliate links, automatic discounts and attribution to reward creators for the sales they drive.
+- [Managing your subscription](https://www.linkable.link/help/brands/subscription): Understand plans, free trials, billing and how to cancel.
+- [Getting started for creators](https://www.linkable.link/help/creators/creator-start): Create your creator account and build a profile brands want to work with.
+- [Finding brand opportunities](https://www.linkable.link/help/creators/opportunities): Discover brands and campaigns that match your audience.
+- [Applying to campaigns](https://www.linkable.link/help/creators/applying): Understand the requirements and incentives, then apply in one step.
+- [Pitching brands](https://www.linkable.link/help/creators/pitching): Send personalised proposals to the brands you want to work with.
+- [Getting started with Pitch Pro](https://www.linkable.link/help/creators/pitch-pro): Pitch more brands and let Auto Pitch find opportunities for you.
+- [Creating your media kit](https://www.linkable.link/help/creators/media-kit): Set up a media kit that shows brands your audience and best work.
+- [Managing your collaborations](https://www.linkable.link/help/creators/creator-collabs): Keep track of deliverables, messages and deadlines in one place.
+- [Getting paid](https://www.linkable.link/help/creators/getting-paid): How fixed fees and affiliate commissions are paid to you.
 
 ## Articles for brands
 
@@ -120,6 +179,7 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 - [How to scale creator marketing without an agency](https://www.linkable.link/blog/scale-creator-marketing-without-agency): Learn how to scale creator marketing without an agency using templates, creator tiers and automation, and when a managed service makes more sense.
 - [How to pay creators for your ecommerce campaigns](https://www.linkable.link/blog/how-to-pay-creators-ecommerce-campaigns): A clear guide to how to pay creators for ecommerce campaigns: gifted, paid and affiliate models, timing, and keeping payouts painless as you scale.
 - [Creator gifting etiquette for brands that creators respect](https://www.linkable.link/blog/creator-gifting-etiquette-for-brands): Learn creator gifting etiquette for brands: what makes creators say yes, what makes them decline, and how to make gifted product feel fair.
+- [How to run your first gifted creator campaign](https://www.linkable.link/blog/first-gifted-campaign): A step-by-step guide to finding the right creators, launching your first gifted campaign and managing the content it creates.
 - [How to run a creator campaign on a Shopify store](https://www.linkable.link/blog/run-creator-campaign-shopify-store): A step-by-step guide to running a creator campaign on a Shopify store, from picking the product to recruiting, shipping, approving and paying creators.
 - [Creator marketing mistakes ecommerce brands keep making](https://www.linkable.link/blog/creator-marketing-mistakes-ecommerce-brands): The creator marketing mistakes ecommerce brands make again and again, from vague briefs to no tracking, and how to fix each one.
 - [Creator marketing for home and lifestyle brands, done right](https://www.linkable.link/blog/creator-marketing-home-lifestyle-brands): Creator marketing for home and lifestyle brands works best through unboxing, room tours and seasonal timing, not quick product demos.
@@ -147,12 +207,12 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 - [A creator brief template for ecommerce that stops reshoots](https://www.linkable.link/blog/creator-brief-template-for-ecommerce): A one-page creator brief template for ecommerce brands that gives creators everything they need to deliver usable content the first time.
 - [How to find creators for your Shopify brand every month](https://www.linkable.link/blog/how-to-find-creators-shopify-brand): How to find creators for your Shopify brand with a repeatable process: applications first, then targeted discovery, then hand-picked invitations.
 - [Gifted vs paid creator collaborations: which do you need](https://www.linkable.link/blog/gifted-vs-paid-creator-collaborations): Gifted vs paid creator collaborations explained: when free product works, when to pay, and how to move a creator up without overpaying.
-- [How to Onboard Your First 10 Creators on Linkable](https://www.linkable.link/blog/onboard-first-creators): Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.
-- [How to Launch Your First Creator Campaign on Linkable](https://www.linkable.link/blog/launch-campaign-linkable): Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.
-- [How Ecommerce Brands Can Build Creator Partnerships That Actually Drive Revenue](https://www.linkable.link/blog/creator-partnerships-that-sell): Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.
-- [How to activate creators and drive your first sales on Linkable](https://www.linkable.link/blog/creator-activation-playbook): Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.
-- [TikTok Shop vs Driving Traffic to Shopify: What’s the Smarter Play for DTC Brands?](https://www.linkable.link/blog/tiktok-shop-vs-driving-traffic-to-shopify): Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.
-- [The Hidden Cost of Uncontrolled Discount Codes](https://www.linkable.link/blog/leaked-discount-codes): Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.
+- [How to Onboard Your First 10 Creators on Linkable](https://www.linkable.link/blog/onboard-first-creators): This guide walks Shopify brands through the step-by-step process of onboarding their first 10 creators on Linkable.
+- [How to Launch Your First Creator Campaign on Linkable](https://www.linkable.link/blog/launch-campaign-linkable): A step-by-step guide for Shopify brands launching their first creator campaign on Linkable.
+- [How Ecommerce Brands Can Build Creator Partnerships That Actually Drive Revenue](https://www.linkable.link/blog/creator-partnerships-that-sell): A simple breakdown of what actually makes creator partnerships work, how to pick the right creators, track real performance, and turn content into sales.
+- [How to activate creators and drive your first sales on Linkable](https://www.linkable.link/blog/creator-activation-playbook): A step-by-step playbook to turn accepted creators into active promoters and drive your first sales.
+- [TikTok Shop vs Driving Traffic to Shopify: What’s the Smarter Play for DTC Brands?](https://www.linkable.link/blog/tiktok-shop-vs-driving-traffic-to-shopify): Discover how to use TikTok as a high-performance distribution engine while maintaining control over margin, data, and creator attribution through Shopify.
+- [The Hidden Cost of Uncontrolled Discount Codes](https://www.linkable.link/blog/leaked-discount-codes): A look at the hidden costs of traditional discount codes and the systems modern ecommerce brands are using to regain control.
 
 ## Articles for creators
 
@@ -177,8 +237,10 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 
 ## More
 
+- [Free Influencer Marketing Strategy Builder](https://www.linkable.link/tools/influencer-marketing-strategy-builder): Build a free, personalised influencer marketing strategy in minutes, with the creators to look for, budget allocation, a campaign brief and a 30-day action plan.
+- [Partner Programme for Agencies & Tech Partners](https://www.linkable.link/partners): Join Linkable's network of agencies, consultants and technology partners helping brands grow through creator marketing. Become a partner.
 - [Blog](https://www.linkable.link/blog): every article, newest first
 - [What’s new at Linkable](https://www.linkable.link/whats-new): Product releases, features, integrations and improvements from Linkable, the creator marketing platform for ecommerce brands. Newest first.
-- [Contact Linkable – Speak With the Team](https://www.linkable.link/contact): Get in touch with the Linkable team for support, partnerships, or press inquiries. We usually reply within 24 hours.
+- [Talk to Our Team | Book a Linkable Demo](https://www.linkable.link/contact): Book a demo with Linkable. Talk to our team about your creator programme and see what Linkable can do for your brand.
 - [Sign up as a brand](https://app.linkable.link/auth/brand/sign-up)
 - [Sign up as a creator](https://app.linkable.link/auth/signup)

@@ -29,7 +29,8 @@ export function pageData() {
 }
 
 export class DCLogic {
-  constructor() {
+  constructor(props = {}) {
+    this.props = props;
     this.state = {};
     this._render = null;
     this._queued = false;
@@ -47,9 +48,24 @@ export class DCLogic {
 
 // Attributes the page toggles itself, which the template never mentions.
 const KEEP = { DETAILS: new Set(['open']) };
-// Classes the runtime adds outside the template (see IntersectionObserver in
-// state.js); a re-render must not strip them.
-const KEEP_CLASS = ['pc-in'];
+// Classes a page's own scripts add outside the template (an open menu, "this
+// section has been seen"); a re-render must not strip them. What the template
+// last drew on an element is remembered on it, so everything else is theirs.
+const drawn = new WeakMap();
+function classFor(el, value) {
+  const before = drawn.get(el);
+  drawn.set(el, value);
+  if (before === undefined) return value;
+  const ours = new Set((before + ' ' + value).split(/\s+/));
+  const theirs = [...el.classList].filter((c) => !ours.has(c));
+  return theirs.length ? `${value} ${theirs.join(' ')}`.trim() : value;
+}
+// Remember what a freshly drawn piece of the page looks like.
+function remember(root) {
+  if (root.nodeType !== 1) return;
+  drawn.set(root, root.getAttribute('class') || '');
+  for (const el of root.querySelectorAll('*')) drawn.set(el, el.getAttribute('class') || '');
+}
 
 function morphElement(live, next) {
   if (live.tagName === 'CANVAS') return; // sized by script for the device pixel ratio
@@ -61,10 +77,7 @@ function morphElement(live, next) {
     if (!next.hasAttribute(name) && !(keep && keep.has(name))) live.removeAttribute(name);
   }
   for (const { name, value } of Array.from(next.attributes)) {
-    let v = value;
-    if (name === 'class') {
-      for (const c of KEEP_CLASS) if (live.classList.contains(c) && !v.split(/\s+/).includes(c)) v += ' ' + c;
-    }
+    const v = name === 'class' ? classFor(live, value) : value;
     if (live.getAttribute(name) !== v) live.setAttribute(name, v);
   }
   morphChildren(live, next);
@@ -75,13 +88,14 @@ function morphChildren(live, next) {
   for (let i = 0; i < wanted.length; i++) {
     const n = wanted[i];
     const l = live.childNodes[i];
-    if (!l) { live.appendChild(n); continue; }
+    if (!l) { live.appendChild(n); remember(n); continue; }
     if (l.nodeType === 3 && n.nodeType === 3) {
       if (l.nodeValue !== n.nodeValue) l.nodeValue = n.nodeValue;
     } else if (l.nodeType === 1 && n.nodeType === 1 && l.tagName === n.tagName) {
       morphElement(l, n);
     } else {
       l.replaceWith(n);
+      remember(n);
     }
   }
   while (live.childNodes.length > wanted.length) live.lastChild.remove();
@@ -158,11 +172,7 @@ function patchElement(el, p, n) {
   }
   for (const [name, v] of now) {
     if (was.get(name) === v) continue;
-    let value = decode(v);
-    if (name === 'class') {
-      for (const c of KEEP_CLASS) if (el.classList.contains(c) && !value.split(/\s+/).includes(c)) value += ' ' + c;
-    }
-    el.setAttribute(name, value);
+    el.setAttribute(name, name === 'class' ? classFor(el, decode(v)) : decode(v));
   }
   patchChildren(el, p.kids, n.kids);
 }
@@ -174,7 +184,7 @@ function verify(root, html) {
   tpl.innerHTML = html;
   const attrs = (el) => [...el.attributes]
     .filter((a) => !(a.name === 'open' && el.tagName === 'DETAILS'))
-    .map((a) => [a.name, a.name === 'class' ? a.value.split(/\s+/).filter((c) => c && !KEEP_CLASS.includes(c)).join(' ') : a.value])
+    .map((a) => [a.name, a.name === 'class' && drawn.has(el) ? drawn.get(el) : a.value])
     .sort().join('|');
   const walk = (a, b, path) => {
     if (a.nodeType !== b.nodeType) return path + ': node type';
@@ -182,6 +192,9 @@ function verify(root, html) {
     if (a.nodeType !== 1) return null;
     if (a.tagName !== b.tagName) return `${path}: <${a.tagName}> vs <${b.tagName}>`;
     if (a.tagName === 'CANVAS' || a.hasAttribute('data-lk-own')) return null;
+    // A style a script set on an element the template leaves unstyled is the script's.
+    const own = a.hasAttribute('style') && !b.hasAttribute('style') ? a.getAttribute('style') : null;
+    if (own !== null) b.setAttribute('style', own);
     if (attrs(a) !== attrs(b)) return `${path}>${a.tagName}: attrs ${attrs(a).slice(0, 120)} vs ${attrs(b).slice(0, 120)}`;
     if (a.childNodes.length !== b.childNodes.length) return `${path}>${a.tagName}: ${a.childNodes.length} vs ${b.childNodes.length} children`;
     for (let i = 0; i < a.childNodes.length; i++) {
@@ -206,16 +219,18 @@ export function mount(root, tree, app, opts) {
     const r = render(tree, app.renderVals(), opts);
     handlers = r.handlers;
     if (prev) patchChildren(root, prev, r.nodes);
-    else morphHtml(root, r.html);
+    else { morphHtml(root, r.html); for (const el of root.children) remember(el); }
     prev = r.nodes;
     if (import.meta.env?.DEV) verify(root, r.html);
   };
-  root.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-on]');
+  const listen = (type, attribute) => root.addEventListener(type, (e) => {
+    const el = e.target.closest(`[${attribute}]`);
     if (!el || !root.contains(el)) return;
-    const fn = handlers[Number(el.dataset.on)];
+    const fn = handlers[Number(el.getAttribute(attribute))];
     if (fn) fn(e);
   });
+  listen('click', 'data-on');
+  listen('input', 'data-on-input');
   app._render = draw;
   draw();
   if (app.componentDidMount) app.componentDidMount();

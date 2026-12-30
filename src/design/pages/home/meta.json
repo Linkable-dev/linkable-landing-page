@@ -1,0 +1,356 @@
+{
+ "title": "Linkable | Creator & Influencer Marketing Platform",
+ "description": "Discover creators, automate influencer marketing campaigns and manage gifting, paid collaborations and affiliate partnerships in one place.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Linkable | Creator & Influencer Marketing Platform",
+ "ogDescription": "Discover creators, automate campaigns and grow your brand with Linkable.",
+ "ogImage": "/og/home.png",
+ "ogAlt": "Linkable · Grow your brand with the right creators.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/#webpage",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable | Creator & Influencer Marketing Platform",
+    "description": "Discover creators, automate influencer marketing campaigns and manage gifting, paid collaborations and affiliate partnerships in one place.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/home.png",
+     "width": 1200,
+     "height": 630
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable is an AI-powered influencer and creator marketing platform that helps businesses discover, recruit and collaborate with creators. Manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I find the right creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Discover influencers and content creators based on their niche, location, audience, engagement and content style. Invite creators directly, receive campaign applications or automate recruitment with Autopilot."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What can I offer creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can offer gifted products, fixed fees, affiliate commissions or any combination of these. Set your campaign requirements and negotiate individual collaboration terms with each creator."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What types of businesses can use Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable is designed for ecommerce brands, digital product businesses, subscription businesses, experience and service providers, and agencies managing creator campaigns on behalf of their clients."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do I need a Shopify store?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. Linkable integrates with Shopify, WooCommerce, Squarespace and Stripe. You can also use Linkable without connecting a store."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I manage my existing creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can bring your existing creators to Linkable for free, create private campaigns, share application links and manage your collaborations in one place."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How does Autopilot work?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Autopilot uses AI to automate campaign creation, creator recruitment and collaboration management based on your brand and objectives. You remain in control of who you work with, your collaboration terms and content approvals."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I use creator content in paid ads?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can agree on content usage rights as part of each collaboration and repurpose user-generated content (UGC) across your website, social channels and paid advertising, in line with the agreed terms."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How does the free trial work?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage your existing creators for free or try any paid plan free for 14 days to discover and recruit new creators. Choose the plan that suits your business as your creator programme grows."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What are the transaction fees?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators, on every plan."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "featureList": [
+     "AI-powered campaign creation",
+     "Creator discovery and recruitment",
+     "Product gifting",
+     "Paid collaborations",
+     "Affiliate marketing",
+     "Creator CRM",
+     "Content and usage rights management",
+     "Performance analytics",
+     "Automated creator payments"
+    ],
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "offers": [
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "GBP",
+      "description": "For brands working with their own creators.",
+      "url": "https://www.linkable.link/pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "Starter",
+      "price": "99",
+      "priceCurrency": "GBP",
+      "description": "For brands getting started with creators.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "99",
+       "priceCurrency": "GBP",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Growth",
+      "price": "199",
+      "priceCurrency": "GBP",
+      "description": "For brands working with creators every month.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "199",
+       "priceCurrency": "GBP",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Scale",
+      "price": "499",
+      "priceCurrency": "GBP",
+      "description": "For brands running a full creator programme.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "499",
+       "priceCurrency": "GBP",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "For brands working with their own creators.",
+      "url": "https://www.linkable.link/pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "Starter",
+      "price": "99",
+      "priceCurrency": "USD",
+      "description": "For brands getting started with creators.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "99",
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Growth",
+      "price": "199",
+      "priceCurrency": "USD",
+      "description": "For brands working with creators every month.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "199",
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Scale",
+      "price": "499",
+      "priceCurrency": "USD",
+      "description": "For brands running a full creator programme.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "499",
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "description": "For brands working with their own creators.",
+      "url": "https://www.linkable.link/pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "Starter",
+      "price": "99",
+      "priceCurrency": "EUR",
+      "description": "For brands getting started with creators.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "99",
+       "priceCurrency": "EUR",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Growth",
+      "price": "199",
+      "priceCurrency": "EUR",
+      "description": "For brands working with creators every month.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "199",
+       "priceCurrency": "EUR",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Scale",
+      "price": "499",
+      "priceCurrency": "EUR",
+      "description": "For brands running a full creator programme.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "499",
+       "priceCurrency": "EUR",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "key": "home",
+ "url": "/"
+}

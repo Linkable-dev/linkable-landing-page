@@ -1,7 +1,7 @@
 // Renders the site's pages from the design templates (src/design/pages/*).
 //
 //   node tools/design/build.mjs            every page
-//   node tools/design/build.mjs static     home, creators, pricing, autopilot, pitch, contact, 404
+//   node tools/design/build.mjs static     every page with an address of its own, and the Help Centre guides
 //   node tools/design/build.mjs blog       blog index + every post (content/blog)
 //   node tools/design/build.mjs legal      the legal documents and /bot (content/legal/documents.json)
 //   node tools/design/build.mjs whats-new  the product updates page (content/whats-new/updates.json)
@@ -26,27 +26,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 process.env.TZ = 'UTC';
 const TRACKING = fs.readFileSync(path.join(ROOT, 'tools/design/tracking.html'), 'utf8');
 // Link-preview cards rendered by tools/design/og.mjs (1200x630).
-const OG = (name) => ({ image: `/assets/og/${name}.jpg`, imageW: 1200, imageH: 630 });
+const OG = (name) => ({ image: `/og/${name}.png`, imageW: 1200, imageH: 630 });
 
-// Titles and descriptions carried over from the Framer pages these replace.
-const STATIC = [
-  { key: 'home', file: 'index.html', url: '/', title: 'Creator Marketing for Ecommerce Brands | Linkable', description: 'Run gifted, paid and affiliate creator campaigns in one place. Find relevant creators, manage collaborations, get content and track performance with Linkable.', ...OG('home') },
-  { key: 'creators', file: 'creators/index.html', url: '/creators', title: 'Brand Collaborations for Creators | Linkable', description: 'Discover gifted, paid and affiliate collaborations with ecommerce brands. Create content, promote products you love and earn through Linkable.', ...OG('creators') },
-  { key: 'pricing', file: 'pricing/index.html', url: '/pricing', title: 'Creator Marketing Pricing for Ecommerce Brands | Linkable', description: 'Explore Linkable pricing for ecommerce brands. Find creators and run gifted, paid and affiliate campaigns, with everything managed in one place.', ...OG('pricing') },
-  { key: 'autopilot', file: 'autopilot/index.html', url: '/autopilot', title: 'Autopilot: Creator Campaigns That Run Themselves | Linkable', description: 'Autopilot sets up your creator campaigns, sources and matches creators and keeps every collaboration moving, so your team doesn’t have to.', ...OG('autopilot') },
-  { key: 'pitch', file: 'pitch/index.html', url: '/pitch', title: 'Pitch Brands With AI: Land Brand Deals as a Creator | Linkable', description: 'Find brands worth pitching, get a pitch written for you and sent to the person who runs partnerships, with follow ups handled. Free for 10 pitches a month.', ...OG('pitch') },
-  { key: 'contact', file: 'contact/index.html', url: '/contact', title: 'Contact Linkable – Speak With the Team', description: 'Get in touch with the Linkable team for support, partnerships, or press inquiries. We usually reply within 24 hours.', ...OG('contact') },
-  { key: 'notfound', file: '404.html', url: '/404', title: 'Linkable – Page Not Found', description: 'The page you’re looking for doesn’t exist. Visit Linkable to discover creator campaigns for ecommerce brands.', robots: 'noindex', ...OG('home') },
-];
+// Every page the design draws at an address of its own. Its title, description,
+// social card and JSON-LD come from the design file (import.py, meta.json).
+// Pages without an address are templates: articles, guides, legal documents.
+const PAGES_DIR = path.join(ROOT, 'src/design/pages');
+const metaOf = (key) => readJson(path.join(PAGES_DIR, key, 'meta.json'), null);
+const SITE_FACTS = readJson(path.join(ROOT, 'content/site.json'), null);
+const FED = new Set(['blog']); // rendered with their content below
+const STATIC = fs.readdirSync(PAGES_DIR).sort().map(metaOf).filter((m) => m?.url && !FED.has(m.key))
+  .map((m) => ({ ...m, image: m.ogImage, imageAlt: m.ogAlt, imageW: 1200, imageH: 630, file: m.url === '/' ? 'index.html' : m.url === '/404' ? '404.html' : `${m.url.slice(1)}/index.html` }));
 
-// Absolute URLs use SITE (www.linkable.link). Until that domain serves this site,
-// vite.config.js rewrites asset and og:url origins to the deploying domain at
-// build time, or link previews would fetch images from Framer and get a 404.
-function head({ key, url, title, description, image, imageW, imageH, imageAlt = title, type = 'website', robots = 'max-image-preview:large', extra = '' }) {
+function head({ key, url, title, description, image, imageW, imageH, imageAlt = title, ogTitle = title, ogDescription = description, type = 'website', robots = 'index, follow, max-image-preview:large, max-snippet:-1', extra = '' }) {
   const canonical = SITE + url;
   const img = SITE + image;
-  // One stylesheet per page: page.css either carries every style (standalone:
-  // home, pitch) or imports site.css ahead of its own rules (import.py).
+  // One stylesheet per page: page.css carries every style (import.py).
   const css = [`/src/design/pages/${key}/page.css`, '/src/consent.css'];
   return `<!doctype html>
 <html lang="en" data-page="${key}">
@@ -64,13 +59,13 @@ function head({ key, url, title, description, image, imageW, imageH, imageAlt = 
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="${type}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(ogTitle)}">
+<meta property="og:description" content="${esc(ogDescription)}">
 <meta property="og:image" content="${img}">
 ${imageW ? `<meta property="og:image:width" content="${imageW}">\n<meta property="og:image:height" content="${imageH}">\n` : ''}<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:title" content="${esc(ogTitle)}">
+<meta name="twitter:description" content="${esc(ogDescription)}">
 <meta name="twitter:image" content="${img}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 ${extra}<link rel="preload" href="/assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -113,6 +108,7 @@ async function renderBody(key, data) {
 
 async function writePage(meta, data) {
   const body = await renderBody(meta.key, data);
+  if (meta.ld) meta = { ...meta, extra: (meta.extra || '') + ldScript(designLd(meta, compiled.get(meta.key).vals)) };
   if (STRUCTURED[meta.key]) meta = { ...meta, extra: (meta.extra || '') + ldScript(STRUCTURED[meta.key](compiled.get(meta.key).vals, meta)) };
   const json = data ? `<script type="application/json" id="lk-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '';
   const out = head(meta) + `<body>\n<div id="lk-root">\n${body}\n</div>\n${json}</body>\n</html>\n`;
@@ -126,17 +122,19 @@ async function writePage(meta, data) {
 // what the page itself shows (the values above), never written here: a price or
 // an answer that changes in the design changes here on the next build. Blog
 // posts add their own (BlogPosting, FAQPage) in buildBlog.
-const ldScript = (ld) => (ld.length ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : '');
-const ORG = {
-  '@type': 'Organization',
-  '@id': SITE + '/#organization',
-  name: 'Linkable',
-  legalName: 'Linkable Ltd',
-  url: SITE + '/',
-  logo: SITE + AUTHOR.avatar,
-  // The profiles the footer links to (tools/design/import.py, LINKS).
-  sameAs: ['https://www.instagram.com/linkable.link/', 'https://www.linkedin.com/company/joinlinkable/', 'https://www.facebook.com/profile.php?id=61571103328154'],
-};
+const ldScript = (ld) => (ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : '');
+const ORG_ID = SITE + '/#organization'; // the design's own node, on every page it draws
+// The graph the design file carries, with the questions as the page shows them
+// (US dollars, see TZ above), so the two cannot disagree.
+function designLd(meta, vals) {
+  const ld = structuredClone(meta.ld);
+  for (const node of ld['@graph'] || [ld]) {
+    if (![].concat(node['@type']).includes('FAQPage')) continue;
+    if (!vals.faqs?.length) throw new Error(`${meta.key}: FAQ data without questions on the page`);
+    node.mainEntity = faqLd(vals)[0].mainEntity;
+  }
+  return ld;
+}
 // The page's FAQ section. Every answer is on the page (one open, the rest a
 // click away), in the page's own words.
 const faqLd = (vals) => (vals.faqs?.length
@@ -149,7 +147,7 @@ const STRUCTURED = {
   'whats-new': (vals, meta) => [
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: WHATS_NEW.heading, description: meta.description, url: SITE + meta.url,
-      isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB',
+      isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': ORG_ID }, inLanguage: 'en-GB',
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: vals.months.flatMap((m) => m.items).map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.title, description: u.summary || undefined, url: `${SITE}${meta.url}#${u.anchor}` })),
@@ -157,38 +155,49 @@ const STRUCTURED = {
     },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: WHATS_NEW.heading, item: SITE + meta.url }] },
   ],
-  home: (vals, meta) => [
-    { '@context': 'https://schema.org', ...ORG, description: meta.description },
-    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: 'Linkable', url: SITE + '/', publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB' },
-    ...faqLd(vals),
-  ],
-  creators: (vals) => faqLd(vals),
-  pricing: (vals, meta) => [
-    {
-      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Linkable', url: SITE + meta.url, description: meta.description,
-      applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG['@id'] },
-      offers: vals.plans.map((p) => ({ '@type': 'Offer', name: p.name, description: [p.blurb, ...p.features].join(' '), price: amount(p.shown), priceCurrency: vals.curName, url: SITE + meta.url })),
-    },
-    ...faqLd(vals),
-  ],
-  pitch: (vals, meta) => [
-    {
-      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Linkable Pitch', url: SITE + meta.url, description: meta.description,
-      applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG['@id'] },
-      offers: [
-        // US dollars, as on every static page (TZ above); this page's values name the currency only in words.
-        { '@type': 'Offer', name: 'Free', price: amount(vals.freePrice), priceCurrency: 'USD', url: SITE + meta.url },
-        { '@type': 'Offer', name: 'Pitch Pro', price: amount(vals.proPrice), priceCurrency: 'USD', url: SITE + meta.url },
-      ],
-    },
-    ...faqLd(vals),
-  ],
 };
+
+// The Help Centre guides: one template (HelpArticle), one page per guide.
+async function buildGuides() {
+  const graph = metaOf('help').ld['@graph'];
+  const shared = graph.filter((n) => ['Organization', 'WebSite'].includes(n['@type']));
+  const guides = Object.fromEntries((await import('../../src/design/guides.js')).guides('$').map((g) => [g.slug, g]));
+  for (const g of SITE_FACTS.guides) {
+    const url = g.url.replace(SITE, '');
+    const [side, name] = g.audience === 'brands' ? ['/help/brands', 'For brands'] : ['/help/creators', 'For creators'];
+    const { t, steps } = guides[g.slug];
+    const extra = ldScript({
+      '@context': 'https://schema.org',
+      '@graph': [...shared, {
+        '@type': 'TechArticle', '@id': g.url + '#article', headline: t, description: g.description, url: g.url, mainEntityOfPage: g.url, inLanguage: 'en',
+        dateModified: SITE_FACTS.lastmod, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@id': SITE + '/#website' }, image: SITE + '/og/help-guides.png',
+        articleBody: steps.map((s) => `${s.h}. ${s.p}`).join(' '),
+      }, {
+        '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Help Centre', '/help'], [name, side], [t, url]].map(([label, path], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item: SITE + path })),
+      }],
+    });
+    await writePage({ key: 'help-article', file: `${url.slice(1)}/index.html`, url, title: g.title, description: g.description, ...OG('help-guides'), imageAlt: 'Linkable · Step-by-step guides.', type: 'article', extra }, { slug: g.slug });
+  }
+  return SITE_FACTS.guides.length;
+}
 
 export async function buildStatic() {
   for (const meta of STATIC) await writePage(meta);
+  const guides = await buildGuides();
+  buildSitemap();
   await buildLlms();
-  return STATIC.length;
+  return STATIC.length + guides;
+}
+
+// The design's pages and the guides, dated the day the design was signed off.
+// The blog, what's new and legal tools keep their own lines (updated in place).
+function buildSitemap() {
+  const file = path.join(ROOT, 'public/sitemap.xml');
+  const ours = [...STATIC.filter((m) => !/noindex/.test(m.robots)).map((m) => m.url), '/blog', ...SITE_FACTS.guides.map((g) => g.url.replace(SITE, ''))];
+  const locs = new Set(ours.map((u) => SITE + u));
+  const theirs = fs.readFileSync(file, 'utf8').split('\n').filter((l) => /<url>/.test(l) && !locs.has(l.match(/<loc>(.*?)<\/loc>/)[1]));
+  const line = (u) => `  <url><loc>${SITE}${u}</loc><lastmod>${SITE_FACTS.lastmod}</lastmod></url>`;
+  fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...ours.sort((a, b) => a.split('/').length - b.split('/').length || (a < b ? -1 : 1)).map(line), ...theirs].join('\n')}\n</urlset>\n`);
 }
 
 /* -------------------------------------------------------------- llms.txt */
@@ -204,11 +213,22 @@ export async function buildLlms() {
   const home = await pageVals('home');
   const creators = await pageVals('creators');
   const posts = [...readJson(path.join(CONTENT, 'posts.json'), [])].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  const link = (m) => `- [${m.title.replace(/ \| Linkable$/, '')}](${SITE}${m.url === '/' ? '/' : m.url}): ${md(m.description)}`;
+  const link = (m) => `- [${m.title.replace(/ \| Linkable$/, '')}](${SITE}${m.url}): ${md(m.description)}`;
+  const under = (prefix) => STATIC.filter((m) => m.url.startsWith(prefix)).map(link);
   const post = (p) => `- [${md(p.title)}](${SITE}/blog/${p.slug}): ${md(p.description || p.excerpt)}`;
-  const qa = (faqs) => faqs.map((f) => `- **${md(f.q)}** ${md(f.a)}`);
+  // An answer once, whichever pages ask the question.
+  const asked = new Set();
+  const qa = (...lists) => lists.flat().filter((f) => !asked.has(f.q) && asked.add(f.q)).map((f) => `- **${md(f.q)}** ${md(f.a)}`);
   const forCreators = posts.filter((p) => p.category === CREATOR_CATEGORY);
   const forBrands = posts.filter((p) => p.category !== CREATOR_CATEGORY);
+  const guide = (g) => `- [${g.title.replace(/ \| Linkable Help Centre$/, '')}](${g.url}): ${md(g.description)}`;
+  // The pricing page's own cards, for each side of its switch.
+  const { PageLogic: Pricing } = compiled.get('pricing');
+  const plans = (aud) => {
+    const app = new Pricing();
+    app.state = { cookieDone: true, aud };
+    return app.renderVals().tiers.map((t) => `- ${t.name}: ${t.shown} a month (${md([t.sub.replace(/^\+ /, 'plus '), t.ctaNote].filter((x, i, a) => x && a.indexOf(x) === i).join('; ')).toLowerCase()}). ${md(t.blurb)} ${t.feats.map((f) => md(`${f.n} ${f.t}`)).join('. ')}.`);
+  };
   const out = [
     '# Linkable',
     '',
@@ -218,15 +238,23 @@ export async function buildLlms() {
     '',
     '## For brands',
     '',
-    link(page.home), link(page.autopilot), link(page.pricing),
+    ...['home', 'autopilot', 'creator-discovery', 'product-gifting', 'paid-collaborations', 'affiliate-marketing', 'ecommerce', 'digital-products', 'experiences-services', 'pricing'].map((k) => link(page[k])),
     '',
     '### Plans for brands',
     '',
-    ...pricing.plans.map((p) => `- ${p.name}: ${p.shown} ${p.per === '/month' ? 'a month' : p.per}${p.paid ? ` (${p.note})` : ''}. ${md(p.blurb)} ${p.features.join('. ')}.`),
+    ...plans('brands'),
     '',
     '### Questions brands ask',
     '',
-    ...qa([...home.faqs, ...pricing.faqs.filter((f) => !home.faqs.some((h) => h.q === f.q))]),
+    ...qa(home.faqs, pricing.faqs),
+    '',
+    '### Integrations',
+    '',
+    ...under('/integrations/'),
+    '',
+    '### Industries',
+    '',
+    ...under('/industries/'),
     '',
     '## For creators',
     '',
@@ -234,12 +262,16 @@ export async function buildLlms() {
     '',
     '### Plans for creators',
     '',
-    `- Free: ${pitch.freePrice}. ${md(pitch.faqs.find((f) => f.q === 'Is Pitch free?')?.a || '').replace(/^Yes\. /, '')}`,
-    `- Pitch Pro: ${pitch.proPrice} a month (${pitch.proNote}).`,
+    ...plans('creators'),
     '',
     '### Questions creators ask',
     '',
-    ...qa([...creators.faqs, ...pitch.faqs.filter((f) => !creators.faqs.some((c) => c.q === f.q))]),
+    ...qa(creators.faqs, pitch.faqs),
+    '',
+    '## Help Centre',
+    '',
+    link(page.help),
+    ...SITE_FACTS.guides.map(guide),
     '',
     '## Articles for brands',
     '',
@@ -248,6 +280,8 @@ export async function buildLlms() {
     ...(forCreators.length ? ['## Articles for creators', '', ...forCreators.map(post), ''] : []),
     '## More',
     '',
+    ...under('/tools/'),
+    link(page.partners),
     `- [Blog](${SITE}/blog): every article, newest first`,
     `- [${WHATS_NEW.heading}](${SITE}${WHATS_NEW.url}): ${md(WHATS_NEW.description)}`,
     link(page.contact),
@@ -284,6 +318,9 @@ function card(p) {
     href: `/blog/${p.slug}`,
     src: img.src,
     srcset: img.srcset || null,
+    day: p.date,
+    updatedDay: p.updated && p.updated > p.date ? p.updated : null,
+    updated: p.updated && p.updated > p.date ? fmtDate(p.updated) : null,
     imgW: img.width,
     imgH: img.height,
     alt: p.imageAlt || p.heroImage?.alt || p.title,
@@ -304,10 +341,13 @@ function credit(p) {
   return { name, url: c.url || p.heroImage.page || null, on: provider ? ` on ${provider}` : '' };
 }
 
+const blogDesign = metaOf('blog');
+const BLOG_META = { title: blogDesign.title, description: blogDesign.description, ogTitle: blogDesign.ogTitle, ogDescription: blogDesign.ogDescription, ...OG('blog'), imageAlt: blogDesign.ogAlt, ld: blogDesign.ld };
 export async function buildBlog() {
   const registry = readJson(path.join(CONTENT, 'posts.json'), []);
   const posts = [...registry].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const cards = posts.map(card);
+  const slugs = new Set(posts.map((p) => p.slug));
 
   // Category chips: the categories in use, most common first.
   const counts = new Map();
@@ -315,7 +355,7 @@ export async function buildBlog() {
   const cats = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b));
 
   await writePage(
-    { key: 'blog', file: 'blog/index.html', url: '/blog', title: 'Linkable Blog – Creator Marketing Insights & Ecommerce Growth', description: 'Read the latest insights on creator marketing, affiliate campaigns, ecommerce strategy and product-led partnerships.', ...OG('blog') },
+    { key: 'blog', file: 'blog/index.html', url: '/blog', ...BLOG_META },
     { feat: { ...cards[0], author: posts[0].author || AUTHOR.name }, posts: cards.slice(1), cats },
   );
 
@@ -327,7 +367,10 @@ export async function buildBlog() {
       continue;
     }
     const { blocks = [], faqs = [] } = readJson(file, {});
-    const { html, toc } = renderArticle(blocks, faqs);
+    const article = renderArticle(blocks, faqs);
+    const toc = article.toc;
+    // A link to an article that is not published (yet) is only its words.
+    const html = article.html.replace(/<a href="\/blog\/([a-z0-9-]+)">(.*?)<\/a>/g, (link, slug, words) => (slugs.has(slug) ? link : words));
     const url = `${SITE}/blog/${p.slug}`;
     const c = cards[i];
     const author = p.author || AUTHOR.name;
@@ -339,7 +382,6 @@ export async function buildBlog() {
         ...c,
         excerpt: p.excerpt,
         author,
-        initial: author.trim()[0].toUpperCase(),
         url,
         shareLinkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
         shareX: `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(p.title)}`,
@@ -419,13 +461,13 @@ export async function buildLegal() {
   const docs = readJson(path.join(ROOT, 'content/legal/documents.json'), []);
   for (const doc of docs) {
     const url = doc.path || `/legal/${doc.slug}`; // /bot shares this layout (tools/build-legal.py)
-    await writePage({ key: 'legal', file: `${url.slice(1)}/index.html`, url, title: `${doc.title} - Linkable`, description: doc.meta, ...OG(doc.og || doc.slug) }, { doc });
+    await writePage({ key: 'legal', file: `${url.slice(1)}/index.html`, url, title: `${doc.title} | Linkable`, description: doc.meta, ...OG(doc.path === '/bot' ? 'bot' : `legal-${doc.slug}`) }, { doc });
   }
   return docs.length;
 }
 
 /* ------------------------------------------------------------------- cli */
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const what = process.argv[2] || 'all';
   if (what === 'all' || what === 'static') console.log(`static pages: ${await buildStatic()}`);
   if (what === 'all' || what === 'blog') console.log(`blog posts: ${await buildBlog()} (+ index)`);

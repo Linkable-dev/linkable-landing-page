@@ -1,0 +1,221 @@
+{
+ "title": "Creator Marketing for Ecommerce Brands | Linkable",
+ "description": "Grow your ecommerce brand with creators. Recruit creators, send gifted products, run paid and affiliate collaborations and track every sale with Linkable.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Creator Marketing for Ecommerce Brands | Linkable",
+ "ogDescription": "Recruit creators, send gifted products and track every sale they drive.",
+ "ogImage": "/og/ecommerce.png",
+ "ogAlt": "Linkable · Grow your ecommerce brand with creators.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/ecommerce#webpage",
+    "url": "https://www.linkable.link/ecommerce",
+    "name": "Creator Marketing for Ecommerce Brands | Linkable",
+    "description": "Grow your ecommerce brand with creators. Recruit creators, send gifted products, run paid and affiliate collaborations and track every sale with Linkable.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/ecommerce.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/ecommerce#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is influencer marketing for ecommerce?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Influencer marketing for ecommerce involves working with creators to promote products, create authentic content and drive sales. Linkable helps ecommerce brands manage product gifting, paid collaborations and affiliate partnerships from one platform."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I find influencers for my ecommerce brand?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Discover creators based on your brand, target audience and campaign objectives. Explore creator profiles, send direct invitations, automate recruitment with AI or receive applications through the Linkable creator marketplace."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Which ecommerce platforms does Linkable integrate with?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable integrates with Shopify, WooCommerce, Squarespace and Stripe to streamline creator marketing workflows, including product gifting, sales tracking and affiliate commissions. You can also use Linkable without connecting a store."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I automate product gifting and fulfilment?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Linkable collects creator shipping details, automatically creates gifting orders through supported ecommerce integrations and tracks deliveries, reducing the manual work involved in product gifting campaigns."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I hire UGC creators for my ecommerce brand?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can collaborate with creators to produce user-generated content (UGC), including product demonstrations, reviews, lifestyle photography and videos, without requiring them to publish content on their own social channels."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I start a creator affiliate programme?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Create an affiliate campaign, define your commission structure and recruit relevant creators. Linkable helps you manage personalised affiliate links, automatic audience discounts, sales attribution and creator commissions in one place."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How are creator sales and commissions tracked?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable attributes sales to individual creators through personalised affiliate links and supported integrations, with audience discounts applied automatically at checkout. Creator commissions are calculated based on agreed rates and eligible transactions."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I combine product gifting, fixed fees and affiliate commissions?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can combine gifted products, fixed fees and performance-based commissions within the same collaboration. Tailor your incentives to individual creators, campaign objectives and marketing budgets."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I reuse creator content in paid ads and on my website?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can agree on content usage rights before starting a collaboration and repurpose approved creator content across your website, product pages, social channels and paid advertising, in line with the agreed terms."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I automate my influencer marketing campaigns with AI?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable’s Autopilot helps brands automate campaign planning, creator recruitment and collaboration workflows. You remain in control of your objectives, creator selection, collaboration terms and content approvals."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I measure the ROI of ecommerce influencer marketing?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Track creator content performance, engagement, attributed sales and collaboration costs. Compare the revenue and value generated by your creator partnerships against your investment to identify opportunities to improve campaign profitability."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much does Linkable cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators. Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/ecommerce#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ecommerce brands",
+      "item": "https://www.linkable.link/ecommerce"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "ecommerce",
+ "url": "/ecommerce"
+}

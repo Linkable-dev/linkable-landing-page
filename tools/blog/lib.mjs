@@ -62,7 +62,7 @@ export function heroInfo(post) {
 }
 
 /* ---------------------------------------------------- inline markdown */
-const ALLOWED_INTERNAL = /^\/(pricing|creators|contact|autopilot|pitch|blog(\/[a-z0-9-]+)?)$/;
+const ALLOWED_INTERNAL = /^\/(pricing|creators|contact|autopilot|pitch|partners|product-gifting|paid-collaborations|affiliate-marketing|creator-discovery|ecommerce|digital-products|experiences-services|integrations\/[a-z]+|industries\/[a-z-]+|tools\/[a-z-]+|help(\/[a-z-]+){0,2}|blog(\/[a-z0-9-]+)?)$/;
 const ALLOWED_EXTERNAL = /^https:\/\/(apps\.shopify\.com\/linkable-1|app\.linkable\.link\/)/;
 export function inline(text) {
   let s = esc(text);
@@ -99,6 +99,7 @@ export function renderArticle(blocks, faqs = []) {
     switch (b.type) {
       case 'h2': return h2(b.text);
       case 'h3': return `<h3>${inline(b.text)}</h3>`;
+      case 'tip': return `<div class="ps-tip"><b>Tip</b>${inline(b.text)}</div>`;
       case 'quote': return `<blockquote><p>${inline(b.text)}</p></blockquote>`;
       case 'ul':
       case 'ol': return `<${b.type}>${b.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${b.type}>`;

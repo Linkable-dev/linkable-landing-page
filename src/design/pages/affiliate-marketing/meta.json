@@ -1,0 +1,221 @@
+{
+ "title": "Creator Affiliate Marketing Platform for Brands | Linkable",
+ "description": "Build your creator affiliate programme with Linkable. Recruit affiliates, set custom commission rates, automate sales tracking and manage creator payouts.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Creator Affiliate Marketing Platform for Brands | Linkable",
+ "ogDescription": "Recruit creator affiliates, track every sale and pay commissions automatically.",
+ "ogImage": "/og/affiliate-marketing.png",
+ "ogAlt": "Linkable · Drive sales with creator affiliate marketing.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/affiliate-marketing#webpage",
+    "url": "https://www.linkable.link/affiliate-marketing",
+    "name": "Creator Affiliate Marketing Platform for Brands | Linkable",
+    "description": "Build your creator affiliate programme with Linkable. Recruit affiliates, set custom commission rates, automate sales tracking and manage creator payouts.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/affiliate-marketing.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/affiliate-marketing#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is creator affiliate marketing?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Creator affiliate marketing is a performance-based marketing strategy where brands reward influencers and content creators with commissions for the sales they generate. Linkable helps businesses recruit affiliates, manage partnerships, track sales and handle creator commissions."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I start a creator affiliate programme?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "With Linkable, you can launch an affiliate campaign, define commission rates and audience discounts, recruit relevant creators and provide them with personalised affiliate links."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I find influencers for my affiliate programme?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Discover creators based on niche, location, audience demographics, engagement and previous collaborations. Receive applications, invite creators directly or automate recruitment based on your campaign criteria."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much affiliate commission should I offer creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Affiliate commission rates depend on your product margins, industry and campaign objectives. Linkable allows you to set custom commission rates and negotiate individual incentives with creators."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How are affiliate sales tracked?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable uses personalised affiliate links to attribute eligible purchases to individual creators through supported integrations, allowing you to monitor orders, revenue and commissions. Audience discounts are applied automatically at checkout, so no codes are needed."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I automatically generate affiliate links and audience discounts?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Linkable automatically generates personalised affiliate links for accepted creators and applies their audience discount at checkout when the relevant tracking and store integrations are configured."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does Linkable support recurring affiliate commissions?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. With supported subscription integrations, you can reward creators for the initial payment, recurring payments over a defined period or payments made throughout the customer’s active subscription."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I run an affiliate programme for digital products or SaaS?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Linkable supports affiliate partnerships for physical products, digital products, software and subscriptions, including recurring commission structures through supported integrations."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I combine affiliate commissions with gifted products or fixed fees?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can combine affiliate commissions, gifted products and fixed fees within a single collaboration, helping you attract creators and encourage ongoing promotion."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How are affiliate commissions and payouts managed?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable calculates creator commissions based on attributed sales and the agreed commission terms. You can track creator earnings and manage commission payments directly through the platform."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I measure affiliate marketing ROI?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Track attributed revenue, conversions, creator commissions and campaign costs to evaluate the return on your affiliate partnerships and identify your strongest revenue-generating creators."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much does it cost to run an affiliate programme with Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable offers a free plan for managing your existing creator relationships. Paid plans start at £99 per month, following a 14-day free trial, and include creator discovery and recruitment. Applicable transaction fees are separate."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/affiliate-marketing#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Affiliate marketing",
+      "item": "https://www.linkable.link/affiliate-marketing"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "affiliate-marketing",
+ "url": "/affiliate-marketing"
+}

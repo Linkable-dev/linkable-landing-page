@@ -1,0 +1,231 @@
+{
+ "title": "Shopify Influencer & Affiliate Marketing App | Linkable",
+ "description": "Connect your Shopify store to Linkable. Sync products, automate gifting orders, apply automatic audience discounts and track every creator's sales.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Shopify Influencer & Affiliate Marketing App | Linkable",
+ "ogDescription": "Sync products, automate gifting orders and track every creator's sales on Shopify.",
+ "ogImage": "/og/integrations-shopify.png",
+ "ogAlt": "Linkable · Grow your Shopify store with creators.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/integrations/shopify#webpage",
+    "url": "https://www.linkable.link/integrations/shopify",
+    "name": "Shopify Influencer & Affiliate Marketing App | Linkable",
+    "description": "Connect your Shopify store to Linkable. Sync products, automate gifting orders, apply automatic audience discounts and track every creator's sales.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/integrations-shopify.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/integrations/shopify#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mentions": {
+     "@type": "SoftwareApplication",
+     "name": "Shopify",
+     "url": "https://www.shopify.com"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How does Linkable integrate with Shopify?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable connects directly to your Shopify store to synchronise products and variants, automate gifting orders, manage audience discounts and attribute sales to individual creators."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I connect my Shopify store to Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Connect your Shopify store through Linkable and authorise the integration. Once connected, you can import products and start creating creator campaigns."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I find influencers for my Shopify store?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Discover relevant creators using advanced filters, send personalised campaign invitations, automate recruitment with AI or receive inbound applications through the creator marketplace."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I automate product gifting through Shopify?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Linkable automatically creates gifting orders in Shopify for confirmed collaborations, allowing you to fulfil them through your existing shipping workflow."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can creators choose their product variants?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Creators can select from the available product variants offered within a collaboration, including sizes and colours."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do gifting orders appear in my Shopify dashboard?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Gifting orders created through Linkable appear in your Shopify store, allowing you to manage fulfilment alongside your existing orders."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I create an affiliate programme for my Shopify store?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Linkable enables you to recruit creators, create personalised affiliate links, define commission rates and track eligible Shopify sales."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do creator audience discounts work?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can offer personalised discounts to a creator’s audience. Eligible discounts are applied automatically at checkout according to the agreed collaboration settings."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How are affiliate sales and commissions tracked?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable attributes eligible Shopify orders to individual creators and calculates commissions according to the agreed rates and attribution rules."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What happens when a customer returns or refunds an order?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Refunded orders are reflected in the commission calculations, helping ensure creators are rewarded based on eligible sales."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How are creators paid?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage fixed collaboration fees and affiliate commissions through Linkable’s centralised payment workflows."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much does Linkable cost for Shopify merchants?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators. Applicable transaction fees are outlined on the pricing page."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/integrations/shopify#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Integrations"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify",
+      "item": "https://www.linkable.link/integrations/shopify"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "integrations-shopify",
+ "url": "/integrations/shopify"
+}

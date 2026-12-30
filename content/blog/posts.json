@@ -2,7 +2,7 @@
   {
     "slug": "creator-activation-playbook",
     "title": "How to activate creators and drive your first sales on Linkable",
-    "description": "Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.",
+    "description": "A step-by-step playbook to turn accepted creators into active promoters and drive your first sales.",
     "excerpt": "A step-by-step playbook to turn accepted creators into active promoters and drive your first sales.",
     "date": "2025-02-27",
     "image": "",
@@ -37,7 +37,7 @@
   {
     "slug": "creator-partnerships-that-sell",
     "title": "How Ecommerce Brands Can Build Creator Partnerships That Actually Drive Revenue",
-    "description": "Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.",
+    "description": "A simple breakdown of what actually makes creator partnerships work, how to pick the right creators, track real performance, and turn content into sales.",
     "excerpt": "A simple breakdown of what actually makes creator partnerships work, how to pick the right creators, track real performance, and turn content into sales.",
     "date": "2025-11-28",
     "image": "",
@@ -72,7 +72,7 @@
   {
     "slug": "launch-campaign-linkable",
     "title": "How to Launch Your First Creator Campaign on Linkable",
-    "description": "Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.",
+    "description": "A step-by-step guide for Shopify brands launching their first creator campaign on Linkable.",
     "excerpt": "A step-by-step guide for Shopify brands launching their first creator campaign on Linkable.",
     "date": "2025-12-05",
     "image": "",
@@ -107,7 +107,7 @@
   {
     "slug": "leaked-discount-codes",
     "title": "The Hidden Cost of Uncontrolled Discount Codes",
-    "description": "Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.",
+    "description": "A look at the hidden costs of traditional discount codes and the systems modern ecommerce brands are using to regain control.",
     "excerpt": "A look at the hidden costs of traditional discount codes and the systems modern ecommerce brands are using to regain control.",
     "date": "2025-01-15",
     "image": "",
@@ -142,7 +142,7 @@
   {
     "slug": "onboard-first-creators",
     "title": "How to Onboard Your First 10 Creators on Linkable",
-    "description": "Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.",
+    "description": "This guide walks Shopify brands through the step-by-step process of onboarding their first 10 creators on Linkable.",
     "excerpt": "This guide walks Shopify brands through the step-by-step process of onboarding their first 10 creators on Linkable.",
     "date": "2026-02-06",
     "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
@@ -181,7 +181,7 @@
   {
     "slug": "tiktok-shop-vs-driving-traffic-to-shopify",
     "title": "TikTok Shop vs Driving Traffic to Shopify: What’s the Smarter Play for DTC Brands?",
-    "description": "Linkable helps ecommerce brands collaborate with creators more effectively, from discovering the right partners to sending products, launching campaigns, and tracking real performance in one place.",
+    "description": "Discover how to use TikTok as a high-performance distribution engine while maintaining control over margin, data, and creator attribution through Shopify.",
     "excerpt": "Discover how to use TikTok as a high-performance distribution engine while maintaining control over margin, data, and creator attribution through Shopify.",
     "date": "2025-01-18",
     "image": "oKC7eyfhhTpy1BKnKx3AXAE53iE",
@@ -5366,5 +5366,36 @@
     "category": "Strategy",
     "readMinutes": 5,
     "author": "Linkable Team"
+  },
+  {
+    "slug": "first-gifted-campaign",
+    "title": "How to run your first gifted creator campaign",
+    "description": "A step-by-step guide to finding the right creators, launching your first gifted campaign and managing the content it creates.",
+    "excerpt": "A step-by-step guide to finding the right creators, launching your campaign and managing content.",
+    "date": "2026-10-08",
+    "image": "",
+    "imageAlt": "Two creators enjoying a gifted green drink together",
+    "words": 451,
+    "source": "design",
+    "heroImage": {
+      "files": [
+        {
+          "path": "/assets/blog/first-gifted-campaign-640.jpg",
+          "w": 640
+        },
+        {
+          "path": "/assets/blog/first-gifted-campaign-1080.jpg",
+          "w": 1080
+        },
+        {
+          "path": "/assets/blog/first-gifted-campaign-1280.jpg",
+          "w": 1280
+        }
+      ],
+      "width": 1280,
+      "height": 853,
+      "alt": "Two creators enjoying a gifted green drink together"
+    },
+    "category": "Playbook"
   }
 ]

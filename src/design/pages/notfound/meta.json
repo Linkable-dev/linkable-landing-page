@@ -1,0 +1,12 @@
+{
+ "title": "Page Not Found | Linkable",
+ "description": "We couldn’t find that page. Here are a few places to start instead.",
+ "robots": "noindex, follow",
+ "ogTitle": "Page Not Found | Linkable",
+ "ogDescription": "We couldn’t find that page. Here are a few places to start instead.",
+ "ogImage": "/og/home.png",
+ "ogAlt": "Linkable",
+ "ld": null,
+ "key": "notfound",
+ "url": "/404"
+}

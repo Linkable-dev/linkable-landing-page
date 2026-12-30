@@ -1,9 +1,17 @@
-// Vercel serverless function: receives the contact / newsletter form
-// submissions and emails them through Resend (RESEND_API_KEY in the
+// Vercel serverless function: receives the demo, partner and strategy
+// builder submissions and emails them through Resend (RESEND_API_KEY in the
 // Vercel project; the linkable.link domain is verified there).
 const TO = process.env.FORM_TO || 'federico@linkable.link';
 const FROM = process.env.FORM_FROM || 'Linkable <noreply@linkable.link>';
 const HONEYPOT = ['website', 'company', 'message', 'subject', 'title', 'description', 'feedback', 'notes'];
+// What the team reads in its inbox, by form.
+const SUBJECTS = {
+  contact: 'Contact request from',
+  demo: 'Demo request from',
+  partner: 'Partnership enquiry from',
+  strategy: 'Strategy builder used by',
+  newsletter: 'Newsletter signup:',
+};
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -15,7 +23,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const body = typeof req.body === 'string' ? safeJson(req.body) : req.body || {};
-  const form = body.form === 'newsletter' ? 'newsletter' : 'contact';
+  const form = Object.hasOwn(SUBJECTS, body.form) ? body.form : 'contact';
 
   // Framer's hidden honeypot inputs (lowercase names) must stay empty; the
   // real fields are capitalised (Name, Email, Company, Phone, Message).
@@ -39,7 +47,7 @@ export default async function handler(req, res) {
         from: FROM,
         to: [TO],
         reply_to: email,
-        subject: form === 'newsletter' ? `Newsletter signup: ${email}` : `Contact request from ${body.Name || email}`,
+        subject: `${SUBJECTS[form]} ${String(body.Name || email).replace(/\s+/g, ' ').slice(0, 120)}`,
         text: fields.join('\n'),
       }),
     });

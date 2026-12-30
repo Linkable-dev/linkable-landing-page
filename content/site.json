@@ -1,0 +1,291 @@
+{
+ "lastmod": "2026-12-29",
+ "cards": {
+  "home.png": {
+   "title": "Grow your brand with the right creators.",
+   "label": "Creator & influencer marketing platform"
+  },
+  "product-gifting.png": {
+   "title": "Turn product gifting into brand growth.",
+   "label": "Product gifting"
+  },
+  "paid-collaborations.png": {
+   "title": "Create authentic content with paid collaborations.",
+   "label": "Paid collaborations"
+  },
+  "affiliate-marketing.png": {
+   "title": "Drive sales with creator affiliate marketing.",
+   "label": "Affiliate marketing"
+  },
+  "creator-discovery.png": {
+   "title": "Find and recruit the right creators.",
+   "label": "Creator discovery"
+  },
+  "autopilot.png": {
+   "title": "Your AI creator marketing agent.",
+   "label": "Autopilot"
+  },
+  "ecommerce.png": {
+   "title": "Grow your ecommerce brand with creators.",
+   "label": "Ecommerce brands"
+  },
+  "digital-products.png": {
+   "title": "Grow your digital product with creators.",
+   "label": "Digital products"
+  },
+  "experiences-services.png": {
+   "title": "Grow your business with creators.",
+   "label": "Experiences & services"
+  },
+  "integrations-shopify.png": {
+   "title": "Grow your Shopify store with creators.",
+   "label": "Shopify integration"
+  },
+  "integrations-woocommerce.png": {
+   "title": "Grow your WooCommerce store with creators.",
+   "label": "WooCommerce integration"
+  },
+  "integrations-squarespace.png": {
+   "title": "Grow your Squarespace business with creators.",
+   "label": "Squarespace integration"
+  },
+  "integrations-stripe.png": {
+   "title": "Run your affiliate programme with Stripe.",
+   "label": "Stripe integration"
+  },
+  "industries-beauty.png": {
+   "title": "Find beauty and skincare influencers.",
+   "label": "Beauty & skincare"
+  },
+  "industries-fashion.png": {
+   "title": "Find fashion and accessories influencers.",
+   "label": "Fashion & accessories"
+  },
+  "industries-fitness.png": {
+   "title": "Find fitness and sports influencers.",
+   "label": "Fitness & sports"
+  },
+  "industries-food-beverage.png": {
+   "title": "Find food and beverage influencers.",
+   "label": "Food & beverage"
+  },
+  "industries-home-living.png": {
+   "title": "Find home and lifestyle influencers.",
+   "label": "Home & living"
+  },
+  "industries-pets.png": {
+   "title": "Find pet care and accessories influencers.",
+   "label": "Pet care & accessories"
+  },
+  "industries-baby-parenting.png": {
+   "title": "Find baby and parenting influencers.",
+   "label": "Baby & parenting"
+  },
+  "industries-wellness.png": {
+   "title": "Find health and wellness influencers.",
+   "label": "Health & wellness"
+  },
+  "pricing.png": {
+   "title": "Start free. Scale as you grow.",
+   "label": "Pricing"
+  },
+  "creators.png": {
+   "title": "Work with brands you love.",
+   "label": "Linkable for creators"
+  },
+  "pitch.png": {
+   "title": "Pitch any brand. Land more deals.",
+   "label": "Linkable Pitch"
+  },
+  "tools-influencer-marketing-strategy-builder.png": {
+   "title": "Your brand. Your goals. Your creator strategy.",
+   "label": "Free strategy builder"
+  },
+  "partners.png": {
+   "title": "Grow your business. Partner with Linkable.",
+   "label": "Partnerships"
+  },
+  "contact.png": {
+   "title": "Grow your brand with creators.",
+   "label": "Talk to our team"
+  },
+  "blog.png": {
+   "title": "Insights for brands and creators.",
+   "label": "Linkable blog"
+  },
+  "blog-first-gifted-campaign.png": {
+   "title": "How to run your first gifted creator campaign.",
+   "label": "Linkable blog"
+  },
+  "help.png": {
+   "title": "How can we help?",
+   "label": "Help Centre"
+  },
+  "help-brands.png": {
+   "title": "Help for brands.",
+   "label": "Help Centre"
+  },
+  "help-creators.png": {
+   "title": "Help for creators.",
+   "label": "Help Centre"
+  },
+  "help-guides.png": {
+   "title": "Step-by-step guides.",
+   "label": "Help Centre"
+  },
+  "legal-privacy-policy.png": {
+   "title": "Privacy Policy",
+   "label": "Linkable"
+  },
+  "legal-terms-of-service.png": {
+   "title": "Terms of Service",
+   "label": "Linkable"
+  }
+ },
+ "guides": [
+  {
+   "slug": "getting-started",
+   "audience": "brands",
+   "title": "Getting started with Linkable | Linkable Help Centre",
+   "description": "Set up your brand account and get to know the platform in a few minutes.",
+   "url": "https://www.linkable.link/help/brands/getting-started",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "connect-store",
+   "audience": "brands",
+   "title": "Connecting your store | Linkable Help Centre",
+   "description": "Connect Shopify, WooCommerce, Squarespace or Stripe to sync products, automate gifting orders and track sales.",
+   "url": "https://www.linkable.link/help/brands/connect-store",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "first-campaign",
+   "audience": "brands",
+   "title": "Creating your first campaign | Linkable Help Centre",
+   "description": "Choose a campaign type, set your requirements and decide how you reward creators.",
+   "url": "https://www.linkable.link/help/brands/first-campaign",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "find-creators",
+   "audience": "brands",
+   "title": "Finding and recruiting creators | Linkable Help Centre",
+   "description": "Discover creators, send invitations or let AI recruit them for you.",
+   "url": "https://www.linkable.link/help/brands/find-creators",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "collaborations",
+   "audience": "brands",
+   "title": "Managing creator collaborations | Linkable Help Centre",
+   "description": "Review applications, approve content, message creators and keep every deadline on track.",
+   "url": "https://www.linkable.link/help/brands/collaborations",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "product-gifting",
+   "audience": "brands",
+   "title": "Managing product gifting | Linkable Help Centre",
+   "description": "Choose products to gift, create orders and track delivery.",
+   "url": "https://www.linkable.link/help/brands/product-gifting",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "sales-commissions",
+   "audience": "brands",
+   "title": "Tracking sales and commissions | Linkable Help Centre",
+   "description": "Use affiliate links, automatic discounts and attribution to reward creators for the sales they drive.",
+   "url": "https://www.linkable.link/help/brands/sales-commissions",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "subscription",
+   "audience": "brands",
+   "title": "Managing your subscription | Linkable Help Centre",
+   "description": "Understand plans, free trials, billing and how to cancel.",
+   "url": "https://www.linkable.link/help/brands/subscription",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "creator-start",
+   "audience": "creators",
+   "title": "Getting started for creators | Linkable Help Centre",
+   "description": "Create your creator account and build a profile brands want to work with.",
+   "url": "https://www.linkable.link/help/creators/creator-start",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "opportunities",
+   "audience": "creators",
+   "title": "Finding brand opportunities | Linkable Help Centre",
+   "description": "Discover brands and campaigns that match your audience.",
+   "url": "https://www.linkable.link/help/creators/opportunities",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "applying",
+   "audience": "creators",
+   "title": "Applying to campaigns | Linkable Help Centre",
+   "description": "Understand the requirements and incentives, then apply in one step.",
+   "url": "https://www.linkable.link/help/creators/applying",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "pitching",
+   "audience": "creators",
+   "title": "Pitching brands | Linkable Help Centre",
+   "description": "Send personalised proposals to the brands you want to work with.",
+   "url": "https://www.linkable.link/help/creators/pitching",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "pitch-pro",
+   "audience": "creators",
+   "title": "Getting started with Pitch Pro | Linkable Help Centre",
+   "description": "Pitch more brands and let Auto Pitch find opportunities for you.",
+   "url": "https://www.linkable.link/help/creators/pitch-pro",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "media-kit",
+   "audience": "creators",
+   "title": "Creating your media kit | Linkable Help Centre",
+   "description": "Set up a media kit that shows brands your audience and best work.",
+   "url": "https://www.linkable.link/help/creators/media-kit",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "creator-collabs",
+   "audience": "creators",
+   "title": "Managing your collaborations | Linkable Help Centre",
+   "description": "Keep track of deliverables, messages and deadlines in one place.",
+   "url": "https://www.linkable.link/help/creators/creator-collabs",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "getting-paid",
+   "audience": "creators",
+   "title": "Getting paid | Linkable Help Centre",
+   "description": "How fixed fees and affiliate commissions are paid to you.",
+   "url": "https://www.linkable.link/help/creators/getting-paid",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
+  }
+ ]
+}

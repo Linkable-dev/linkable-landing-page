@@ -2,7 +2,38 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/partners", "destination": "https://app.linkable.link/partners", "permanent": false },
-    { "source": "/r/:handle", "destination": "https://app.linkable.link/r/:handle", "permanent": false }
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "linkable-landing-page.vercel.app"
+        }
+      ],
+      "destination": "https://www.linkable.link/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/r/:handle",
+      "destination": "https://app.linkable.link/r/:handle",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/projects/asterisk",
+      "destination": "/api/gone"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(assets|og|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }

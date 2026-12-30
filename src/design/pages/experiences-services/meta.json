@@ -1,0 +1,221 @@
+{
+ "title": "Creator Marketing for Experiences & Services | Linkable",
+ "description": "Grow your restaurant, hotel, gym, salon or experience with creators. Invite creators in, collect authentic content and measure the bookings they bring.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Creator Marketing for Experiences & Services | Linkable",
+ "ogDescription": "Attract new customers through creator partnerships.",
+ "ogImage": "/og/experiences-services.png",
+ "ogAlt": "Linkable · Grow your business with creators.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/experiences-services#webpage",
+    "url": "https://www.linkable.link/experiences-services",
+    "name": "Creator Marketing for Experiences & Services | Linkable",
+    "description": "Grow your restaurant, hotel, gym, salon or experience with creators. Invite creators in, collect authentic content and measure the bookings they bring.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/experiences-services.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/experiences-services#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is influencer marketing for experiences and services?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Influencer marketing for experiences and services involves partnering with creators to showcase your business, reach new audiences and attract customers through authentic content and recommendations."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What types of businesses can use Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable supports restaurants, cafés, hotels, resorts, gyms, wellness studios, beauty salons, spas, event organisers and other service-based businesses."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I find influencers in my local area?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can discover creators based on location, niche, audience size and social platform to find relevant partners for your business."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I offer complimentary experiences instead of paying creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can offer complimentary stays, meals, treatments, classes or other experiences in exchange for agreed content deliverables. Creators can decide whether to accept your proposed terms."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do I need an online store to use Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. You can recruit creators, launch campaigns, manage collaborations and collect content without connecting an online store."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I work with travel, food and lifestyle influencers?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can discover and recruit creators across different niches, including travel, hospitality, food and drink, fitness, beauty, wellness and lifestyle."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I hire creators to produce content without posting it?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can work with UGC creators to produce photography, videos and other content for your website, social channels and advertising campaigns without requiring them to publish it themselves."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I track bookings and sales generated by creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can track eligible transactions through personalised affiliate links and supported integrations. Booking attribution depends on your booking and payment systems."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I reward creators for referring new customers?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can offer performance-based commissions on eligible referred transactions, either independently or alongside complimentary experiences and fixed fees."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I reuse the content creators produce?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, subject to the agreed content usage rights. You can repurpose approved content across your website, social media, email campaigns and paid advertising."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I automate creator recruitment?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. AI Recruiter helps you discover and invite relevant creators based on your campaign requirements, while you retain control over who you collaborate with."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much does Linkable cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/experiences-services#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Experiences & services",
+      "item": "https://www.linkable.link/experiences-services"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "experiences-services",
+ "url": "/experiences-services"
+}

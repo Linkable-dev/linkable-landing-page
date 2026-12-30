@@ -1,0 +1,221 @@
+{
+ "title": "Creator Marketing for Apps & Digital Products | Linkable",
+ "description": "Grow your app, software or digital product with creators. Give creators product access, collect content and track sign-ups and subscriptions with Linkable.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Creator Marketing for Apps & Digital Products | Linkable",
+ "ogDescription": "Give creators product access and track every sign-up and subscription.",
+ "ogImage": "/og/digital-products.png",
+ "ogAlt": "Linkable · Grow your digital product with creators.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/digital-products#webpage",
+    "url": "https://www.linkable.link/digital-products",
+    "name": "Creator Marketing for Apps & Digital Products | Linkable",
+    "description": "Grow your app, software or digital product with creators. Give creators product access, collect content and track sign-ups and subscriptions with Linkable.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/digital-products.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/digital-products#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is influencer marketing for digital products?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Influencer marketing for digital products involves partnering with creators to promote apps, software, memberships and other digital products through product access, paid content and affiliate partnerships."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What types of digital businesses can use Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable supports SaaS companies, mobile apps, online courses, digital memberships, subscription businesses and other businesses selling digital products."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I work with creators without a physical product?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can offer complimentary product access, fixed fees, affiliate commissions or a combination of these incentives without shipping a physical product."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I find creators for my digital product?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Discover creators based on their niche, location, audience and social platform. Send personalised invitations, automate recruitment with AI or receive inbound applications through the creator marketplace."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I offer creators free access to my software or app?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can offer creators complimentary access, extended trials or premium subscriptions as part of your collaboration terms."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I hire creators to produce product tutorials and UGC?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can collaborate with creators to produce product demonstrations, tutorials, reviews and user-generated content for your website, social channels and advertising campaigns."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does Linkable integrate with Stripe?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Connect Stripe to attribute eligible payments to individual creators, track subscription revenue and calculate affiliate commissions."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How are purchases and subscriptions tracked?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable uses personalised affiliate links and supported payment integrations to attribute eligible purchases and subscription payments to individual creators."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I pay creators recurring affiliate commissions?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. With the supported Stripe integration, you can reward creators for the first payment, recurring payments over 12 months or ongoing payments while the referred customer remains subscribed."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I combine product access, fixed fees and commissions?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can customise collaboration incentives to combine complimentary access, fixed payments and performance-based commissions."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I reuse creator content in paid advertising?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, provided the agreed content usage rights permit it. You can repurpose creator content across your website, social channels, email campaigns and paid advertising."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much does Linkable cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/digital-products#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Digital products",
+      "item": "https://www.linkable.link/digital-products"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "digital-products",
+ "url": "/digital-products"
+}
