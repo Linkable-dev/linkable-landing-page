@@ -70,8 +70,9 @@ node tools/design/build.mjs                                    # templates + con
 - **Link previews.** Each page has Open Graph and Twitter tags with a 1200x630 card from `public/og/`, drawn from
   the words in `content/site.json` by `node tools/design/og.mjs` (needs Playwright and Chrome; run it by hand when
   a title changes). Articles use their own hero photo.
-- **Search engines and AI assistants.** `public/robots.txt` names the AI crawlers and answer engines it lets in
-  (OpenAI, Anthropic, Perplexity, Google, Apple, Amazon, Meta). `public/llms.txt` is a plain-text map of the site
+- **Search engines and AI assistants.** `public/robots.txt` lets in search engines and the AI crawlers that
+  search or fetch a page for a user, and blocks the ones that collect pages to train models. It is the file from
+  the website design; to allow training, remove that block. `public/llms.txt` is a plain-text map of the site
   for them: what Linkable is, the plans, the pages' own questions and answers and every article, grouped for
   brands and for creators. It is written by the build (`buildLlms` in `tools/design/build.mjs`), the blog sync
   included, so do not edit it by hand. The JSON-LD graph of each page comes from its

@@ -242,10 +242,10 @@ def partners(body, logic):
 
 
 def strategy(body, logic):
-    """The design's report is a mock-up and its email was never going to be sent:
-    the strategy is worked out on the page (src/design/strategy.js)."""
+    """The design's report is a mock-up: the strategy is worked out from the
+    answers (src/design/strategy.js), shown on the page and emailed (api/form.js)."""
     body = patch(body, '<h2 class="sb-q">Your strategy is on its way.</h2><p class="sb-sub">We’ll email your personalised strategy to {{qEmail}}. Your recommended creators and campaign brief will be ready when you launch your campaign.</p>',
-                 '<h2 class="sb-q">Your strategy is ready.</h2><p class="sb-sub">Built from your answers. Save it as a PDF to keep it or share it with your team.</p>', label='strategy done')
+                 '<sc-if value="{{qMailed}}"><h2 class="sb-q">Your strategy is on its way.</h2><p class="sb-sub">We’ll email your personalised strategy to {{qEmail}}. Your recommended creators and campaign brief will be ready when you launch your campaign.</p></sc-if><sc-if value="{{qMailFailed}}"><h2 class="sb-q">Your strategy is ready.</h2><p class="sb-sub">We couldn’t email it just now, so save it as a PDF to keep it.</p></sc-if>', label='strategy done')
     row = lambda name: f'<sc-for list="{{{{plan.{name}}}}}" as="r"><div class="sb-line"><b>{{{{r.k}}}}</b><span>{{{{r.v}}}}</span></div></sc-for>'  # noqa: E731
     report = ('<div class="sb-blk"><div class="sb-lbl">Recommended approach</div><div class="sb-ap">{{plan.title}}</div>'
               '<div class="sb-kpis"><sc-for list="{{plan.kpis}}" as="r"><span><em>{{r.k}}</em><b>{{r.v}}</b></span></sc-for></div></div>'
@@ -259,15 +259,15 @@ def strategy(body, logic):
     body = body[:j] + '\n<sc-if value="{{plan}}">' + report + '</sc-if>' + body[j:]
     body = patch(body, 'Start again</button><span></span>', 'Start again</button><span class="sb-gap"></span><button type="button" class="btn btn-ghost" onClick="{{qPrint}}" style="min-height: 48px; font-size: 15px; padding: 0 20px; cursor: pointer; font-family: inherit">Save as PDF</button>', label='strategy pdf')
     logic = patch(logic, "t: 'Where should we send your strategy?', s: 'Your personalised strategy will arrive in a few minutes.'",
-                  "t: 'What’s your work email?', s: 'Your strategy opens on this page straight away. Our team may write to you about it.'", label='strategy email question')
+                  "t: 'Where should we send your strategy?', s: 'Your personalised strategy will arrive in a few minutes. Our team may write to you about it.'", label='strategy email question')
     logic = patch(logic, '/.+@.+\\..+/.test(qv)', '/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(qv.trim())', label='strategy email check')
     logic = patch(logic, 'if (qi === QS.length - 1) this.setState({ qDone: true }); else',
                   "if (qi === QS.length - 1) {\n"
                   "        this.setState({ qDone: true });\n"
-                  "        sendStrategyLead({ Email: qa.email.trim(), Website: qa.site, 'Business type': qa.type, Industry: qa.ind, Goal: qa.goal, Approach: qa.model, Budget: qa.budget, Market: qa.mkt, Experience: qa.exp });\n"
+                  "        sendStrategyLead(this, { cs, Email: qa.email.trim(), Website: qa.site, 'Business type': qa.type, Industry: qa.ind, Goal: qa.goal, Approach: qa.model, Budget: qa.budget, Market: qa.mkt, Experience: qa.exp });\n"
                   "        document.getElementById('quiz')?.scrollIntoView({ block: 'start' });\n"
                   "      } else", label='strategy finish')
-    logic = patch(logic, "      qEmail: qa.email || '',", "      plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,\n      qPrint: () => window.print(),", label='strategy plan')
+    logic = patch(logic, "      qEmail: qa.email || '',", "      qEmail: (qa.email || '').trim(),\n      qMailed: !st.mailFailed,\n      qMailFailed: !!st.mailFailed,\n      plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,\n      qPrint: () => window.print(),", label='strategy plan')
     # Enter moves on, as in any form.
     logic = patch(logic, 'componentDidMount() {', "componentDidMount() {\n    document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList?.contains('sb-in')) this.renderVals().qNext(); });", label='strategy enter')
     return body, logic
@@ -636,7 +636,7 @@ SAYS = {
                  'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators through Linkable. For example, a $100 creator fee carries a $5 transaction fee. The same rates apply on every plan, including Free.'),
                 # The trial starts with a card and turns into the plan by itself.
                 ("If you don't continue with a paid subscription, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations.",
-                 "Your plan starts and your card is charged, unless you cancel before the last day. If you cancel, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations."),
+                 "Your plan starts and your card is charged, unless you cancel before the last day. If you don't continue with a paid subscription, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations."),
                 ('The 2.5% transaction fee only applies to affiliate sales and fees paid to creators.', 'Transaction fees only apply to affiliate sales and fees paid to creators.'),
                 ('<div class="ct-l">Transaction fee</div>', '<div class="ct-l">Fee on tracked sales</div>')],
     'StrategyBuilder': [('strategy in minutes, with recommended creators, budget allocation,', 'strategy in minutes, with the creators to look for, budget allocation,'),

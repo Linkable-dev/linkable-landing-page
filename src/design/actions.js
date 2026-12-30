@@ -83,10 +83,12 @@ export async function sendPartner(app, e) {
   }
 }
 
-// The strategy builder's answers, for the team. The strategy itself is already
-// on the visitor's screen, so a failure here is not theirs to deal with.
-export function sendStrategyLead(fields) {
-  post({ ...fields, form: 'strategy' }).catch(() => {});
+// The strategy builder's answers: the strategy is emailed to the visitor and the
+// answers to the team. It is on the visitor's screen as well, so when the email
+// fails the page says so and offers the PDF.
+export function sendStrategyLead(app, fields) {
+  app.setState({ mailFailed: false });
+  post({ ...fields, form: 'strategy' }).catch(() => app.setState({ mailFailed: true }));
 }
 
 // The newsletter box: the weekly Brand Newsletter. The address goes straight

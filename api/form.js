@@ -1,5 +1,8 @@
+import { strategyEmail } from '../src/design/strategy-email.js';
+
 // Vercel serverless function: receives the demo, partner and strategy
-// builder submissions and emails them through Resend (RESEND_API_KEY in the
+// builder submissions and emails them to the team (and the strategy to the
+// visitor who asked for it) through Resend (RESEND_API_KEY in the
 // Vercel project; the linkable.link domain is verified there).
 const TO = process.env.FORM_TO || 'federico@linkable.link';
 const FROM = process.env.FORM_FROM || 'Linkable <noreply@linkable.link>';
@@ -39,28 +42,39 @@ export default async function handler(req, res) {
 
   if (!process.env.RESEND_API_KEY) return res.status(503).json({ error: 'Email delivery is not configured' });
 
+  const toTeam = {
+    from: FROM,
+    to: [TO],
+    reply_to: email,
+    subject: `${SUBJECTS[form]} ${String(body.Name || email).replace(/\s+/g, ' ').slice(0, 120)}`,
+    text: fields.join('\n'),
+  };
+
   try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: FROM,
-        to: [TO],
-        reply_to: email,
-        subject: `${SUBJECTS[form]} ${String(body.Name || email).replace(/\s+/g, ' ').slice(0, 120)}`,
-        text: fields.join('\n'),
-      }),
-    });
-    const out = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      console.error('resend error', r.status, out);
-      return res.status(502).json({ error: 'Could not send the message' });
+    if (form === 'strategy') {
+      const strategy = strategyEmail(body);
+      if (!strategy) return res.status(400).json({ error: 'Please answer every question' });
+      const [visitor] = await Promise.all([send({ from: FROM, to: [email], reply_to: TO, ...strategy }), send(toTeam)]);
+      return visitor ? res.status(200).json({ ok: true }) : res.status(502).json({ error: 'Could not send the message' });
     }
-    return res.status(200).json({ ok: true, id: out.id });
+    const id = await send(toTeam);
+    return id ? res.status(200).json({ ok: true, id }) : res.status(502).json({ error: 'Could not send the message' });
   } catch (err) {
     console.error('form email failed', err);
     return res.status(502).json({ error: 'Could not send the message' });
   }
+}
+
+/** Sends one email; its id, or null when Resend refused it. */
+async function send(message) {
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(message),
+  });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) console.error('resend error', r.status, out);
+  return r.ok ? out.id || 'sent' : null;
 }
 
 function safeJson(s) {
