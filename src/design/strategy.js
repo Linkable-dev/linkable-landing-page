@@ -115,7 +115,7 @@ export function buildStrategy(qa, budgetIndex, cs) {
     targets: [
       { k: 'By day 14', v: `${creators} creators confirmed` },
       { k: 'By day 30', v: `${Math.max(1, Math.round(creators * 0.8))} or more posts live` },
-      { k: 'What to measure', v: goal.track.join(', ') },
+      { k: 'What to measure', v: goal.track.map((t, i) => (i ? t[0].toLowerCase() + t.slice(1) : t)).join(', ') },
     ],
   };
 }

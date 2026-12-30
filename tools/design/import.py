@@ -368,7 +368,7 @@ def post(body, logic):
     body = patch(body, '<time datetime="2026-10-08">8 Oct 2026</time></span><span>·</span><span>Updated <time datetime="2026-10-08">8 Oct 2026</time></span>',
                  '<time datetime="{{post.day}}">{{post.date}}</time></span><sc-if value="{{post.updated}}"><span>·</span><span>Updated <time datetime="{{post.updatedDay}}">{{post.updated}}</time></span></sc-if>')
     body, n = re.subn(r'<div class="ps-hero"><img src="/_blob/[a-f0-9]{32}" alt="[^"]*" style="([^"]*)"></div>',
-                      r'<div class="ps-hero"><img src="{{post.src}}" srcset="{{post.srcset}}" sizes="(max-width: 1240px) 100vw, 1192px" alt="{{post.alt}}" fetchpriority="high" style="\1"></div>' '\n'
+                      r'<div class="ps-hero"><img src="{{post.src}}" srcset="{{post.srcset}}" sizes="(max-width: 1240px) 100vw, 1192px" alt="{{post.alt}}" fetchpriority="high" style="\1; object-position: 50% 28%"></div>' '\n'
                       # The stock photo licence asks for a credit line.
                       r'<sc-if value="{{post.credit}}"><div class="ps-credit">Photo: <a href="{{post.credit.url}}" target="_blank" rel="noopener nofollow">{{post.credit.name}}</a>{{post.credit.on}}</div></sc-if>', body)
     assert n == 1, 'post hero'
@@ -472,6 +472,12 @@ PAGE_CSS = {
 .ps-credit{margin-top:10px;text-align:right;font-size:13px;color:#666563}
 .ps-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 """,
+    'help-article': """
+/* The numbers are drawn; the list's own markers stay off. */
+.hc-steps,.hc-steps>li{list-style:none}
+html body .hc-steps>li{padding-left:0}
+.hc-steps>li::before{content:none!important}
+""",
     'partners': """
 .pt-creators{margin:32px 0 0;font-size:16px;line-height:1.55;color:#666563}
 .pt-creators a{color:#222222;font-weight:500;text-decoration:underline;text-underline-offset:3px}
@@ -484,7 +490,7 @@ PAGE_CSS = {
 .sb-gap{flex:1}
 #quiz{scroll-margin-top:96px}
 @media (max-width:760px){.sb-line{grid-template-columns:minmax(0,1fr);gap:2px}.sb-done .sb-nav{flex-wrap:wrap}}
-@media print{body *{visibility:hidden}.sb-quiz,.sb-quiz *{visibility:visible}.sb-quiz{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none}.sb-done .sb-nav,.sb-ok{display:none}.sb-blk{break-inside:avoid}#lk-root{height:0}}
+@media print{header,footer,main>section:not(#top),.pg-crumb,.sb-hero,.sb-done .sb-nav,.sb-ok,.sb-done>.sb-sub{display:none!important}#top{padding:0!important}.sb-quiz{max-width:none;margin:0;padding:0;border:0;box-shadow:none}.sb-blk{break-inside:avoid}.sb-bar,.sb-al i,.sb-al em{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 """,
     'legal': """
 /* --- added for the real legal text (h3 subsections, numbered lists, an intro before the first h2) --- */
@@ -661,6 +667,24 @@ def read_design(name):
     return d
 
 
+# The layouts of the legal documents and of the 404 as the site already had them
+# (tools/design/pages), for an export that comes without those two files: they
+# take the Blog page's header, footer and styles, like What's new.
+KEPT = {'Privacy': 'legal', 'NotFound': 'notfound'}
+
+
+def kept_page(name):
+    key = KEPT[name]
+    middle, css = (open(os.path.join(ROOT, 'tools', 'design', 'pages', f'{key}.{ext}'), encoding='utf-8').read() for ext in ('html', 'css'))
+    styles, body, logic = split('Blog')
+    head = body[:body.index('</header>') + len('</header>')]
+    foot = body[body.index('<footer'):]
+    # Only what the header, footer and cookie bar need.
+    logic = between(logic, '    const all = [', "const subbed = !!(this.state && this.state.subbed);\n", '', f'{name} logic')
+    logic = between(logic, '      cats:', 'subscribe: () => this.setState({ subbed: true }),\n', '', f'{name} logic 2')
+    return styles + [css], head + '\n\n' + middle + '\n\n' + foot, logic
+
+
 def split(name):
     d = read_design(name)
     cut = d.find('</helmet>')
@@ -690,6 +714,12 @@ def read_meta(name):
         'ogAlt': get('property', 'og:image:alt'),
         'ld': json.loads(ld.group(1)) if ld else None,
     }
+
+
+def kept_meta(key):
+    title = 'Page Not Found | Linkable'
+    desc = 'We couldn’t find that page. Here are a few places to start instead.'
+    return {'title': title, 'description': desc, 'robots': 'noindex, follow', 'ogTitle': title, 'ogDescription': desc, 'ogImage': '/og/home.png', 'ogAlt': 'Linkable', 'ld': None}
 
 
 # The font each file loads for itself; FONTS above serves a woff2 copy instead.
@@ -766,10 +796,11 @@ for name, (key, address) in PAGES.items():
     if name in ASSISTANT_PAGES and not AI_ASSISTANTS:
         shutil.rmtree(os.path.join(PAGES_OUT, key), ignore_errors=True)
         continue
-    if PARTIAL and not os.path.exists(os.path.join(SRC, name + '.dc.html')):
+    kept = name in KEPT and not os.path.exists(os.path.join(SRC, name + '.dc.html'))
+    if PARTIAL and not kept and not os.path.exists(os.path.join(SRC, name + '.dc.html')):
         skipped.append(name)
         continue
-    styles, body, logic = split(name)
+    styles, body, logic = kept_page(name) if kept else split(name)
     body, classes, instances = fold_components(name, body, styles)
     if not AI_ASSISTANTS:
         body, logic = without_assistants(name, body, logic, styles)
@@ -777,10 +808,13 @@ for name, (key, address) in PAGES.items():
     assert '/_blob/4ffc2a20e893d1ca298945ba7eb477bb' not in ''.join(styles), f'{name}: Satoshi block changed'
 
     named = set(re.findall(r'utm_campaign=([\w-]+)', body + logic))
-    assert named <= {key} or not address, f'{name}: its links say {named}, this page is {key}'
+    assert named <= {key, (address or '').strip('/')} or kept or not address, f'{name}: its links say {named}, this page is {key}'
     body, logic = UTM.sub('', body), UTM.sub('', logic)
     logic = scroll_to_top(logic, name)
-    if key in PAGE_PATCHES:
+    if kept:
+        if key == 'legal':
+            logic = patch(logic, 'return {\n      cookieShow:', 'return {\n      doc: pageData().doc,\n      cookieShow:', label='legal logic')
+    elif key in PAGE_PATCHES:
         body, logic = PAGE_PATCHES[key](body, logic)
 
     links = dict(LINKS, **LINK_OVERRIDES.get(key, {}))
@@ -823,8 +857,8 @@ for name, (key, address) in PAGES.items():
     write('page.css', f'/* Every style of {name}.dc.html, in the design\'s own order. */\n' + FONTS
           + ''.join(f'\n/* --- block {n} --- */\n' + with_images(s).strip('\n') for n, s in enumerate(styles, 1))
           + PAGE_CSS.get(key, '') + (news_css if key == 'post' else '') + FIXES)
-    write('meta.json', json.dumps(dict(read_meta(name), key=key, url=address), ensure_ascii=False, indent=1) + '\n')
-    print(f'wrote src/design/pages/{key}/ from {name}.dc.html')
+    write('meta.json', json.dumps(dict(kept_meta(key) if kept or key == 'notfound' else read_meta(name), key=key, url=address), ensure_ascii=False, indent=1) + '\n')
+    print(f'wrote src/design/pages/{key}/ from ' + (f'tools/design/pages/{key}.html' if kept else f'{name}.dc.html'))
 
 if GUIDES:
     write_guides()
@@ -844,7 +878,8 @@ seo = json.load(open(os.path.join(SRC, 'seo', 'seo-config.json'), encoding='utf-
 json.dump({
     'lastmod': seo['lastmod'],
     'cards': {p['og_image'].rsplit('/', 1)[1]: {'title': p['card'][0], 'label': p['card'][1]} for p in seo['pages'] if p.get('card') and p.get('og_image') and (AI_ASSISTANTS or p['file'] not in ASSISTANT_PAGES)},
-    'guides': seo['help_guides'],
+    # Two guides share a name; the creators' one says so in its title.
+    'guides': [dict(g, title='Getting started for creators | Linkable Help Centre') if g['slug'] == 'creator-start' else g for g in seo['help_guides']],
 }, open(os.path.join(ROOT, 'content', 'site.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 for job in encoding:

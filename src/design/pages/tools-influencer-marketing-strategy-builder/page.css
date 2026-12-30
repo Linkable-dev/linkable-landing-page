@@ -1816,7 +1816,7 @@ html body .m-scroll>:last-child{border-bottom:0!important}
 .sb-gap{flex:1}
 #quiz{scroll-margin-top:96px}
 @media (max-width:760px){.sb-line{grid-template-columns:minmax(0,1fr);gap:2px}.sb-done .sb-nav{flex-wrap:wrap}}
-@media print{body *{visibility:hidden}.sb-quiz,.sb-quiz *{visibility:visible}.sb-quiz{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none}.sb-done .sb-nav,.sb-ok{display:none}.sb-blk{break-inside:avoid}#lk-root{height:0}}
+@media print{header,footer,main>section:not(#top),.pg-crumb,.sb-hero,.sb-done .sb-nav,.sb-ok,.sb-done>.sb-sub{display:none!important}#top{padding:0!important}.sb-quiz{max-width:none;margin:0;padding:0;border:0;box-shadow:none}.sb-blk{break-inside:avoid}.sb-bar,.sb-al i,.sb-al em{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 /* --- fixes on top of the design --------------------------------------------- */
 /* The featured review rides a scroll-driven entry animation; the design's

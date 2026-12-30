@@ -347,6 +347,7 @@ export async function buildBlog() {
   const registry = readJson(path.join(CONTENT, 'posts.json'), []);
   const posts = [...registry].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const cards = posts.map(card);
+  const slugs = new Set(posts.map((p) => p.slug));
 
   // Category chips: the categories in use, most common first.
   const counts = new Map();
@@ -366,7 +367,10 @@ export async function buildBlog() {
       continue;
     }
     const { blocks = [], faqs = [] } = readJson(file, {});
-    const { html, toc } = renderArticle(blocks, faqs);
+    const article = renderArticle(blocks, faqs);
+    const toc = article.toc;
+    // A link to an article that is not published (yet) is only its words.
+    const html = article.html.replace(/<a href="\/blog\/([a-z0-9-]+)">(.*?)<\/a>/g, (link, slug, words) => (slugs.has(slug) ? link : words));
     const url = `${SITE}/blog/${p.slug}`;
     const c = cards[i];
     const author = p.author || AUTHOR.name;

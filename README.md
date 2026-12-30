@@ -1,25 +1,30 @@
 # Linkable landing page
 
 Static marketing site for [linkable.link](https://www.linkable.link/), built with Vite and deployed on Vercel.
-Every page is rendered from the Claude Design export of the site (`linkable-site.zip`) into plain HTML, with a
+Every page is rendered from the "Linkable Website" design canvas into plain HTML, with a
 small vanilla JavaScript runtime for the interactions. There is no framework and nothing from Framer is left.
 
 ## Pages
 
-| Route | File | Template (`src/design/pages/`) |
-| --- | --- | --- |
-| `/` | `index.html` | `home` |
-| `/creators`, `/pricing`, `/autopilot`, `/contact` | `<route>/index.html` | `creators`, `pricing`, `autopilot`, `contact` |
-| `/blog` | `blog/index.html` | `blog` |
-| `/blog/<slug>` | `blog/<slug>/index.html` | `post` |
-| `/whats-new` | `whats-new/index.html` | `whats-new` |
-| `/legal/privacy-policy`, `/legal/terms-of-service`, `/legal/cookie-policy` | `legal/<slug>/index.html` | `legal` |
-| `/bot` (the LinkableBot crawler page) | `bot/index.html` | `legal` |
-| not-found page | `404.html` (served by Vercel for unknown routes) | `notfound` |
+| Route | Template (`src/design/pages/`) |
+| --- | --- |
+| `/`, `/pricing`, `/creators`, `/pitch`, `/autopilot`, `/contact`, `/partners` | `home`, and one per page |
+| `/product-gifting`, `/paid-collaborations`, `/affiliate-marketing`, `/creator-discovery` | one per page |
+| `/ecommerce`, `/digital-products`, `/experiences-services` | one per page |
+| `/integrations/<name>`, `/industries/<name>` | `integrations-<name>`, `industries-<name>` |
+| `/tools/influencer-marketing-strategy-builder` | `tools-influencer-marketing-strategy-builder` |
+| `/help`, `/help/brands`, `/help/creators`, `/help/<side>/<guide>` | `help`, `help-brands`, `help-creators`, `help-article` |
+| `/blog`, `/blog/<slug>` | `blog`, `post` |
+| `/whats-new` | `whats-new` |
+| `/legal/<document>`, `/bot` | `legal` |
+| not-found page (`404.html`) | `notfound` |
+
+`/projects/asterisk` answers 410 (`api/gone.js`), `/r/<handle>` goes to the app, and
+`linkable-landing-page.vercel.app` sends every page to www.linkable.link (`vercel.json`).
 
 These HTML files are generated; do not edit them by hand. Design media is in `public/assets/site`, blog photos in
 `public/assets/blog` and `public/assets/images`, fonts in `public/assets/fonts`. `public/sitemap.xml` and
-`public/robots.txt` list the public pages; update the sitemap when adding a page.
+`public/robots.txt` list the public pages; the build writes the design's pages into the sitemap.
 
 ## Develop / build
 
@@ -37,37 +42,40 @@ Vite: build command `vite build`, output directory `dist`.
 ## How the pages are built
 
 ```bash
-python3 tools/design/import.py <extracted linkable-site zip>   # design export -> src/design/, public/assets/site
+python3 tools/design/import.py <folder>   # design files -> src/design/, public/assets/site, content/site.json
 node tools/design/build.mjs                                    # templates + content -> the HTML files above
 ```
 
-- **Import.** Each design file in the zip's `source/` is a body template (`{{...}}` bindings, `<sc-for>`,
-  `<sc-if>`), its styles and a logic class whose `renderVals()` drives every animation and interaction. The
-  importer writes them to `src/design/pages/<page>/{template.html,page.css,state.js}`, the styles every page
-  shares to `src/design/site.css`, and the media to `public/assets/site`. On the way it patches in the real
-  links, the consent module, working forms and data bindings for the blog and legal mock-ups. Every patch
-  asserts how often it matched, so a reworked design fails the import rather than shipping a placeholder.
+- **Import.** The folder holds the canvas's `project/*.dc.html` files, its images as `images/<id>.<ext>` and
+  `seo/seo-config.json`. Each design file is a body template (`{{...}}` bindings, `<sc-for>`, `<sc-if>`), its
+  styles, its search metadata and a logic class whose `renderVals()` drives every animation and interaction. The
+  importer writes them to `src/design/pages/<page>/{template.html,page.css,state.js,meta.json}` (sections kept in
+  their own file are folded in) and the pictures, as WebP at the size they are drawn
+  (`tools/design/image-widths.json`), to `public/assets/site`. On the way it patches in the real links, the
+  consent module, working forms and data bindings. Every patch asserts how often it matched, so a reworked design
+  fails the import rather than shipping a placeholder.
+  - `SAYS` corrects sentences that do not match the product (transaction fees, the follower minimum, how a trial
+    ends). Change it when the product changes.
+  - `AI_ASSISTANTS = False` leaves the ChatGPT and Claude integrations out everywhere: the product has no such
+    connection yet. Set it to True and import again when it ships.
+  - The strategy builder works out its plan on the page (`src/design/strategy.js`); the design only had a sample.
+  - The Privacy and 404 layouts come from `tools/design/pages/` when the folder has no file for them.
 - **Build.** `tools/design/build.mjs` renders each template with `src/design/render.js` at its initial state,
-  adds the `<head>` (SEO tags carried over from the old pages, the consent-gated tracking tags in
+  adds the `<head>` (the design's metadata, the consent-gated tracking tags in
   `tools/design/tracking.html`, font preloads) and writes the page. Pages fed by content also embed it as JSON.
   `node tools/design/build.mjs static|blog|legal|whats-new` rebuilds one group.
 - **Runtime.** `src/design/entry.js` loads the page's template and logic class, and `src/design/runtime.js`
   re-renders on every state change, patching the live DOM in place so the demo video keeps playing and entry
-  animations do not replay. `src/design/actions.js` holds the contact form, the newsletter box and "copy link".
-- **Link previews.** Each page has Open Graph and Twitter tags with a 1200x630 card from `public/assets/og/`,
-  rendered from the built pages by `node tools/design/og.mjs` (needs Playwright and Chrome, run it by hand when a
-  hero changes). Articles use their own hero photo. Absolute URLs are written for `https://www.linkable.link`;
-  while that domain still serves Framer, `vite.config.js` rewrites image URLs and `og:url` at build time to
-  `https://linkable-landing-page.vercel.app` (or `SITE_ORIGIN` if set), so previews never fetch images from the
-  wrong site. When www.linkable.link points at Vercel, set `SITE_ORIGIN=https://www.linkable.link` on the Vercel
-  project. Canonical links keep pointing at www.linkable.link.
+  animations do not replay. `src/design/actions.js` holds the forms, the newsletter box and "copy link".
+- **Link previews.** Each page has Open Graph and Twitter tags with a 1200x630 card from `public/og/`, drawn from
+  the words in `content/site.json` by `node tools/design/og.mjs` (needs Playwright and Chrome; run it by hand when
+  a title changes). Articles use their own hero photo.
 - **Search engines and AI assistants.** `public/robots.txt` names the AI crawlers and answer engines it lets in
   (OpenAI, Anthropic, Perplexity, Google, Apple, Amazon, Meta). `public/llms.txt` is a plain-text map of the site
   for them: what Linkable is, the plans, the pages' own questions and answers and every article, grouped for
   brands and for creators. It is written by the build (`buildLlms` in `tools/design/build.mjs`), the blog sync
-  included, so do not edit it by hand. The same build adds JSON-LD to the static pages (`STRUCTURED`):
-  Organization and WebSite on home, the plans as offers on pricing and Pitch, and each page's FAQ section. All of
-  it is read from the values the page renders, so a price changed in the design changes there too.
+  included, so do not edit it by hand. The JSON-LD graph of each page comes from its
+  design file, with the questions replaced by the ones the page shows.
 - **Sign-up links.** Every link to the app's sign up says where it was clicked: `utm_source=website`,
   `utm_medium=cta`, `utm_campaign=<page>` (`src/design/links.js`). The app stores these on a new account. A visitor
   who arrives with a campaign of ours (`utm_*` or an ad click id) keeps that campaign on the sign-up links and on
@@ -83,7 +91,8 @@ then rebuild.
 
 ## Forms
 
-The contact form POSTs to `api/form.js`, a Vercel serverless function that emails each submission to
+The demo form (`/contact`, which also opens the booking calendar), the partner form and the strategy builder POST
+to `api/form.js`, a Vercel serverless function that emails each submission to
 `federico@linkable.link` through Resend. Environment variables on the Vercel project:
 
 | Variable | Value |
@@ -94,7 +103,7 @@ The contact form POSTs to `api/form.js`, a Vercel serverless function that email
 
 If the function is unavailable the page falls back to opening the visitor's mail client, addressed to
 `federico@linkable.link`. To use another backend instead, set `VITE_FORM_ENDPOINT` at build time (the form
-POSTs JSON `{ ...fields, form: "contact", page }`).
+POSTs JSON `{ ...fields, form, page }`).
 
 The newsletter box is the sign-up for the weekly Brand Newsletter. It POSTs JSON `{ email, page, company }` to the
 ops app (`NEWSLETTER_ENDPOINT` in `src/config.js`, `VITE_NEWSLETTER_ENDPOINT` to override), which keeps the list and
@@ -117,8 +126,8 @@ entries (`/whats-new#u-1a2b3c4d`; the anchor comes from the update's id and neve
 - The workflow's ten-minute check also compares the list with the one last synced
   (`content/whats-new/sync-state.json`), and the ops app asks for a run whenever a published update changes.
 - The page is not in the design export. `tools/design/import.py` builds its template from the Blog page's header,
-  newsletter box and footer around `tools/design/whats-new.html`; its `page.css` and `state.js` under
-  `src/design/pages/whats-new/` are written by hand.
+  newsletter box and footer around `tools/design/whats-new.html`; its styles are the Blog page's plus
+  `tools/design/whats-new.css`, and its `state.js` is written by hand.
 
 ## Blog articles
 
@@ -143,7 +152,7 @@ Linkable Ops app (Blog section), which also writes one AI-drafted article per da
 - The sync workflow polls the database every 10 minutes with a two-request fingerprint check
   (`content/blog/sync-state.json`) and only renders when something changed, so edits go live within about 10
   minutes even without a GitHub token.
-- The blog index features the newest post and lists the rest twelve at a time ("Show more posts"). The category
+- The blog index features the newest post and lists the rest twelve at a time ("Load more"). The category
   chips are the categories in use, most common first.
 
 ## Legal pages
