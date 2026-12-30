@@ -219,6 +219,56 @@
   },
   {
     "heroImage": {
+      "id": 39570847,
+      "alt": "Smiling man in casual attire holding a cinema camera and gimbal, adjusting equipment in a bright studio.",
+      "src": "https://images.pexels.com/photos/39570847/pexels-photo-39570847.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/cinematographer-adjusting-camera-stabilizer-in-studio-39570847/",
+      "query": "creator filming product unboxing table",
+      "width": 6424,
+      "credit": {
+        "url": "https://www.pexels.com/@sanketgraphy",
+        "name": "Sanket  Mishra"
+      },
+      "height": 4283,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/39570847/pexels-photo-39570847.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/39570847/pexels-photo-39570847.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/brief-creators-unboxing-videos-39570847-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/brief-creators-unboxing-videos-39570847-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "brief-creators-unboxing-videos",
+    "title": "How to brief creators for unboxing videos that feel real",
+    "description": "Learn how to brief creators for unboxing videos with a short checklist instead of a shot list, so the footage stays believable and still sells.",
+    "excerpt": "Unboxing content falls flat when brands script every second of it. Here's how to brief creators with a short checklist instead, so the reaction stays real.",
+    "date": "2026-12-30",
+    "updated": "2026-12-30",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "Smiling man in casual attire holding a cinema camera and gimbal, adjusting equipment in a bright studio.",
+    "words": 826,
+    "source": "generated",
+    "keyword": "how to brief creators for unboxing videos",
+    "category": "Playbook",
+    "readMinutes": 4,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 7777111,
       "alt": "Young woman creating vlog content using a smartphone in a cozy indoor setting with wooden furniture.",
       "src": "https://images.pexels.com/photos/7777111/pexels-photo-7777111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",

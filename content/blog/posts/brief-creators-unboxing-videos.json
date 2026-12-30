@@ -1,0 +1,107 @@
+{
+  "blocks": [
+    {
+      "text": "You send a box, a brief with twelve numbered shots, camera angles for each one, and a line of suggested dialogue. Three days later you get back a video that looks like a training manual read aloud. The box opens, the creator says the line you wrote, and nobody watching believes a word of it.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "That's the pattern we see most often when brands ask how to brief creators for unboxing videos. The instinct is to control every frame. The result is content that feels like an ad because it was built like one.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you brief creators for unboxing videos without killing the content",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Give the creator a short checklist of things to show and say, not a shot list of how to show them. A checklist might be: show the outer packaging before opening, react to the first thing you see inside, hold the product up so the label is readable at some point, mention one thing you didn't expect. That's it. No camera angles, no scripted lines, no instructions on where to stand.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "The difference matters because unboxing works when it looks like something a person filmed for themselves, not something a brand storyboarded. A creator who knows what needs to appear in the video, but not how it needs to appear, will film it the way their own audience expects. That's the footage that gets watched to the end.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Why does over-scripting ruin unboxing content",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Because the whole appeal of unboxing is that it reads as a genuine first reaction. The moment a creator is reciting a line, or hitting a camera angle you specified, that reaction disappears and the audience can tell. Unboxing is one of the few formats where the creator's own clumsiness, the fumbling with tape, the pause while they read the label, is part of what makes it convincing.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "A brand brief that lists exact shots also tends to produce content that looks identical across creators, which defeats the point of working with more than one. If you've read our [creator brief template for ecommerce](/blog/creator-brief-template-for-ecommerce), you'll know the same principle applies there: the brief should stop reshoots and confusion, not dictate performance. Unboxing briefs need the same restraint, just applied to a format where the temptation to over-script is stronger because the brand can see exactly what's inside the box.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What should actually be in the checklist",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Keep it to what must appear, why it matters to you, and anything the creator legally needs to say. Say you run a skincare brand sending a new serum. Your checklist might ask the creator to show the box before opening it, react to the applicator (because that's the part customers ask about most), mention how it smells, and include the required disclosure if the collaboration is paid or affiliate. Four points. No dialogue, no shot order, no run time.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Where you do need precision is on claims. If your product makes a specific claim about what it does, that's worth briefing tightly, because getting that wrong is a compliance problem, not a tone problem. We've written separately about [how to brief creators on product claims without scripts](/blog/brief-creators-product-claims), and the same split applies here: control the facts, leave the performance alone.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "How do you get this approved without endless back and forth",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Set the expectation before the box ships, not after the first cut comes back. Tell the creator up front what the checklist covers and that you won't be asking for reshoots over tone, pacing or phrasing, only over the specific items on the list. That one sentence in the brief cuts most of the disagreements before they start, because the creator isn't guessing what ",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If you're managing this across more than a couple of creators at once, a shared approval process matters more than a longer brief. On Linkable, briefs, product shipping and approvals sit in one place with the creator, so you're reacting to one thread of footage and notes rather than scattered emails. If your approval step is still the slow part of your process, our piece on [a creator content approval process that doesn't slow you down](/blog/creator-content-approval-process) is worth reading alongside this one.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "When a tighter brief is the right call",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Not every unboxing needs this much freedom. If the product has a part that's easy to use wrong on camera, such as a device with a specific first-use step, you can ask for that step to be shown clearly without it turning into a script. The rule holds either way: specify the outcome you need shown, not the exact words or angles used to show it. That's the version of control that doesn't read as control once it's on screen.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This week, take the next unboxing brief you're about to send and cut it down to four or five checklist items. Remove every scripted line and every numbered shot, send it, and compare the footage to what you'd have got from the longer version.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "No. A script is what makes unboxing content sound like an ad. Give the creator the points that must appear and let them use their own words, keeping any required disclosure or claim wording exact.",
+      "q": "Should an unboxing brief include a script for the creator to read"
+    },
+    {
+      "a": "Keep it to four or five items covering what must be shown, what must be said for legal or disclosure reasons, and anything specific to the product. More than that starts to function like a shot list again.",
+      "q": "How many items should an unboxing checklist have"
+    },
+    {
+      "a": "Yes. The format matters more than the payment type. A gifted creator working from a short checklist will usually produce footage that looks just as natural as a paid one, because the brief leaves the same room for their own reaction.",
+      "q": "Does a short checklist work for gifted collaborations as well as paid ones"
+    },
+    {
+      "a": "Ask for that specific item to be added rather than asking for a reshoot of the whole video. Framing the request around the missing item, not the overall feel, keeps the footage natural and avoids the back and forth a vague note creates.",
+      "q": "What if the creator misses one of the checklist items in the first cut"
+    }
+  ]
+}
