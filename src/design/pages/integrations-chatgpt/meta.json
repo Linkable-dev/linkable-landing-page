@@ -1,0 +1,191 @@
+{
+ "title": "Creator & Influencer Marketing with ChatGPT | Linkable",
+ "description": "Connect Linkable with ChatGPT to discover creators, plan influencer marketing campaigns and analyse creator performance through natural conversation.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Creator & Influencer Marketing with ChatGPT | Linkable",
+ "ogDescription": "Discover creators, plan campaigns and analyse performance in ChatGPT.",
+ "ogImage": "/og/integrations-chatgpt.png",
+ "ogAlt": "Linkable · Run creator campaigns with ChatGPT.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
+     "addressLocality": "London",
+     "postalCode": "E1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/integrations/chatgpt#webpage",
+    "url": "https://www.linkable.link/integrations/chatgpt",
+    "name": "Creator & Influencer Marketing with ChatGPT | Linkable",
+    "description": "Connect Linkable with ChatGPT to discover creators, plan influencer marketing campaigns and analyse creator performance through natural conversation.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/integrations-chatgpt.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/integrations/chatgpt#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mentions": {
+     "@type": "SoftwareApplication",
+     "name": "ChatGPT",
+     "url": "https://chatgpt.com"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How does Linkable integrate with ChatGPT?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable connects to ChatGPT through MCP, so ChatGPT can work with your Linkable workspace using the permissions you approve. You need a ChatGPT Business, Enterprise or Edu plan to add it."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What can I do with Linkable through ChatGPT?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Discover creators, prepare campaigns, review your collaborations and ask questions about campaign performance, all in conversation."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can ChatGPT access my campaign data?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Only after you connect your account and authorise access. You can disconnect the integration at any time."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I create campaigns directly from ChatGPT?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can prepare a campaign in conversation and review it in Linkable before it goes live."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What permissions does ChatGPT have?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "ChatGPT can only see data and take actions that your Linkable account permissions allow. You approve access when you connect and can disconnect the integration at any time."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do I remain in control of my campaigns?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You review campaigns and creator offers before anything is sent, and every collaboration stays visible in Linkable."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do I need a Linkable account?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Create a free Linkable account, then connect it to ChatGPT. Paid plans start at £99 per month, following a 14-day free trial."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/integrations/chatgpt#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Integrations"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ChatGPT",
+      "item": "https://www.linkable.link/integrations/chatgpt"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "integrations-chatgpt",
+ "url": "/integrations/chatgpt"
+}

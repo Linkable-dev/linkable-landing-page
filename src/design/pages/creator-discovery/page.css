@@ -2002,7 +2002,7 @@ html body .m-panel a.m-cta{min-height:47px!important;font-size:15px!important}
 html body .m-panel a.m-login{min-height:40px!important;font-size:14px!important}
 html body .m-scroll>:last-child{border-bottom:0!important}
 /* --- block 50 --- */
-html body #integrations .in-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:48px!important;border-top:1px solid #E8E6E1!important;border-bottom:1px solid #E8E6E1!important;gap:0!important}
+html body #integrations .in-strip{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;margin-top:48px!important;border-top:1px solid #E8E6E1!important;border-bottom:1px solid #E8E6E1!important;gap:0!important}
 html body #integrations .in-cell{position:relative;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;height:150px!important;padding:0 12px!important;text-decoration:none;background:transparent!important;border:0!important;border-left:1px solid #E8E6E1!important;transition:background-color .2s ease}
 html body #integrations .in-cell:first-child{border-left:0!important}
 html body #integrations .in-cell:hover{background:#F8F7F4!important}
@@ -2017,8 +2017,6 @@ html body #integrations .in-lede{margin:16px 0 0;max-width:600px;font-size:19px;
 @media (max-width:600px){html body #integrations .in-lede{font-size:16px;line-height:1.5}}
 @media (prefers-reduced-motion: reduce){html body #integrations .in-cell,html body #integrations .in-lg{transition:none}}
 html body #integrations.in-dig .in-cell:nth-child(4){order:-1;border-left:0!important}html body #integrations.in-dig .in-cell:first-child{border-left:1px solid #E8E6E1!important}@media (max-width:900px){html body #integrations.in-dig .in-cell{border-top:0!important;border-left:1px solid #E8E6E1!important}html body #integrations.in-dig .in-cell:nth-child(4),html body #integrations.in-dig .in-cell:nth-child(3){border-left:0!important}html body #integrations.in-dig .in-cell:nth-child(3),html body #integrations.in-dig .in-cell:nth-child(5),html body #integrations.in-dig .in-cell:nth-child(6){border-top:1px solid #E8E6E1!important}}
-
-@media (max-width:900px){html body #integrations:not(.in-store) .in-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #integrations:not(.in-store) .in-cell{border-left:0!important;border-top:0!important}html body #integrations:not(.in-store):not(.in-dig) .in-cell:nth-child(even),html body #integrations.in-dig .in-cell:nth-child(1),html body #integrations.in-dig .in-cell:nth-child(3){border-left:1px solid #E8E6E1!important}html body #integrations:not(.in-store):not(.in-dig) .in-cell:nth-child(n+3),html body #integrations.in-dig .in-cell:nth-child(2),html body #integrations.in-dig .in-cell:nth-child(3){border-top:1px solid #E8E6E1!important}}
 /* --- fixes on top of the design --------------------------------------------- */
 /* The featured review rides a scroll-driven entry animation; the design's
    reduced-motion override forgot it, which left the card invisible. */
