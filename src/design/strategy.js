@@ -1,8 +1,8 @@
 // The free strategy builder (/tools/influencer-marketing-strategy-builder).
 //
-// The design drew the questions and a sample report and promised an email that
-// nothing would have sent. The strategy is worked out here instead, from the
-// answers, and shown on the page the moment the last one is given. Every number
+// The design drew the questions and a sample report. The strategy is worked out
+// here from the answers: the page shows it the moment the last one is given and
+// api/form.js emails the same one (strategy-email.js). Every number
 // follows from the visitor's own budget and the costs stated under the plan;
 // nothing is presented as a result anybody has measured.
 

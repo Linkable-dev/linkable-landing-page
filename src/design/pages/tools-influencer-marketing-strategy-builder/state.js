@@ -73,7 +73,7 @@ export class PageLogic extends DCLogic {
         { id: 'budget', t: 'What’s your monthly creator budget?', s: 'Include product, shipping and creator fees.', o: ['Under ' + cs + '500', cs + '500–' + cs + '2,000', cs + '2,000–' + cs + '5,000', cs + '5,000+'] },
         { id: 'mkt', t: 'Where are your customers?', s: 'We’ll prioritise creators with audiences there.', o: ['United Kingdom', 'United States', 'Europe', 'Worldwide'] },
         { id: 'exp', t: 'Have you worked with creators before?', s: 'We’ll tailor the roadmap to your experience.', o: ['This is my first campaign', 'A few times', 'We run an ongoing programme'] },
-        { id: 'email', t: 'What’s your work email?', s: 'Your strategy opens on this page straight away. Our team may write to you about it.', text: 'email', ph: 'you@yourbrand.com' }
+        { id: 'email', t: 'Where should we send your strategy?', s: 'Your personalised strategy will arrive in a few minutes. Our team may write to you about it.', text: 'email', ph: 'you@yourbrand.com' }
       ];
       const qa = st.qa || {};
       const qi = st.qi || 0;
@@ -111,9 +111,12 @@ export class PageLogic extends DCLogic {
       qNextCls: qOk ? 'sb-next' : 'sb-next off',
       qNext: () => { if (!qOk) return; if (qi === QS.length - 1) {
         this.setState({ qDone: true });
-        sendStrategyLead({ Email: qa.email.trim(), Website: qa.site, 'Business type': qa.type, Industry: qa.ind, Goal: qa.goal, Approach: qa.model, Budget: qa.budget, Market: qa.mkt, Experience: qa.exp });
+        sendStrategyLead(this, { cs, Email: qa.email.trim(), Website: qa.site, 'Business type': qa.type, Industry: qa.ind, Goal: qa.goal, Approach: qa.model, Budget: qa.budget, Market: qa.mkt, Experience: qa.exp });
         document.getElementById('quiz')?.scrollIntoView({ block: 'start' });
       } else this.setState({ qi: qi + 1 }); },
+      qEmail: (qa.email || '').trim(),
+      qMailed: !st.mailFailed,
+      qMailFailed: !!st.mailFailed,
       plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,
       qPrint: () => window.print(),
       qSummary: [{ k: 'Industry', v: qa.ind || '' }, { k: 'Goal', v: qa.goal || '' }, { k: 'Approach', v: qa.model || '' }, { k: 'Budget', v: qa.budget || '' }],
