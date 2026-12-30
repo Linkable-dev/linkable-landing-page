@@ -1,0 +1,278 @@
+{
+ "title": "Pitch Brands With AI: Land Brand Deals as a Creator | Linkable",
+ "description": "Find brands worth pitching, get a pitch written for you and sent to the person who runs partnerships, with follow ups handled. Free for 10 pitches a month.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Pitch Brands With AI: Land Brand Deals as a Creator | Linkable",
+ "ogDescription": "Pitch any brand. Land more deals.",
+ "ogImage": "/og/pitch.png",
+ "ogAlt": "Linkable · Pitch any brand. Land more deals.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 York Road",
+     "addressLocality": "London",
+     "postalCode": "SE1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/pitch#webpage",
+    "url": "https://www.linkable.link/pitch",
+    "name": "Pitch Brands With AI: Land Brand Deals as a Creator | Linkable",
+    "description": "Find brands worth pitching, get a pitch written for you and sent to the person who runs partnerships, with follow ups handled. Free for 10 pitches a month.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/pitch.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/pitch#breadcrumb"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is Pitch?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Pitch helps creators discover brands, reach relevant decision-makers and send personalised collaboration proposals with AI-powered tools."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I pitch brands that aren’t on Linkable?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can pitch brands worldwide, whether or not they are registered on Linkable."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How does Linkable match me with brands?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable recommends relevant brands based on your creator profile, niche and audience, and highlights brands actively looking to work with creators."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I customise my pitches?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Every pitch can be reviewed and edited before sending. You can personalise your content ideas, deliverables, fees and commission terms."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do automated follow-ups work?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Linkable automatically follows up with brands that haven’t responded to your pitch, so you don’t have to chase replies manually."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What happens when a brand accepts my pitch?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage the entire collaboration directly on Linkable, including product delivery, content submissions, approvals and payments."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What is Auto Pitch?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Available with Pitch Pro, Auto Pitch discovers relevant brands and sends personalised pitches on your behalf to up to 25 brands every week."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I use Pitch for free?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. The free plan includes 10 pitches per month and automated follow-ups. Pitch Pro includes unlimited pitches to brands on Linkable, 100 monthly pitches to other brands and Auto Pitch."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/pitch#pitch",
+    "name": "Linkable Pitch",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/pitch",
+    "description": "Pitch helps creators discover brands, reach relevant decision-makers and send personalised collaboration proposals.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "offers": [
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "GBP",
+      "description": "10 pitches per month.",
+      "url": "https://www.linkable.link/pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "Pitch Pro",
+      "price": "19",
+      "priceCurrency": "GBP",
+      "description": "Unlimited pitches to brands on Linkable and 100 pitches per month to external brands.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "19",
+       "priceCurrency": "GBP",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "10 pitches per month.",
+      "url": "https://www.linkable.link/pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "Pitch Pro",
+      "price": "19",
+      "priceCurrency": "USD",
+      "description": "Unlimited pitches to brands on Linkable and 100 pitches per month to external brands.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "19",
+       "priceCurrency": "USD",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     },
+     {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "description": "10 pitches per month.",
+      "url": "https://www.linkable.link/pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "Pitch Pro",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "description": "Unlimited pitches to brands on Linkable and 100 pitches per month to external brands.",
+      "url": "https://www.linkable.link/pricing",
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": "19",
+       "priceCurrency": "EUR",
+       "unitText": "MONTH",
+       "billingDuration": "P1M"
+      }
+     }
+    ]
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/pitch#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "For creators",
+      "item": "https://www.linkable.link/creators"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pitch",
+      "item": "https://www.linkable.link/pitch"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "pitch",
+ "url": "/pitch"
+}

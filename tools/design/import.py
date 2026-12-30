@@ -114,10 +114,6 @@ LINK_OVERRIDES = {'creators': {'#signup': APP_SIGNUP, '#join': APP_SIGNUP, '#sta
 # The design writes the source tags into its sign-up links. links.js adds them
 # (and swaps in the campaign a visitor arrived with), so they come off here.
 UTM = re.compile(r'\?utm_source=website&(?:amp;)?utm_medium=cta&(?:amp;)?utm_campaign=[\w-]+')
-# The Pitch page's creator quotes and its "<name> sent a pitch" pop-up are
-# sample content in the design (the canvas notes say: replace with real quotes
-# and real sent pitches before it goes live). Off until they are real.
-PITCH_SAMPLES = False
 # The design sells a ChatGPT and a Claude integration ("connects through MCP").
 # Linkable has no such connection yet, so until it ships their two pages are not
 # built and every link, logo, plan row and sentence about them is left out.
@@ -377,21 +373,12 @@ def legal(body, logic):
     return body, logic
 
 
-def pitch(body, logic):
-    if not PITCH_SAMPLES:
-        body = between(body, '<section id="creator-quotes"', '</section>\n', '', 'pitch quotes')
-        body = between(body, '<div class="{{ntCls}}" aria-hidden="true">', '</small></span></div>\n', '', 'pitch ticker')
-        logic = patch(logic, "    const ntTick = () => { if (document.hidden) return; this.setState({ nt: ((this.state && this.state.nt) || 0) + 1 }); };\n"
-                      "    this._ntT = setTimeout(() => { ntTick(); this._nt = setInterval(ntTick, 15000); }, 8000);\n", '', label='pitch ticker timer')
-    return body, logic
-
-
 def post_links(body):
     return patch(body, f'<a class="btn btn-arrow" href="{APP_BRAND_SIGNUP}"', '<a class="btn btn-arrow" href="{{post.cta.href}}"', label='post cta link')
 
 
 PAGE_PATCHES = {'home': home, 'pricing': pricing, 'contact': contact,
-                'blog': blog, 'post': post, 'legal': legal, 'pitch': pitch}
+                'blog': blog, 'post': post, 'legal': legal}
 # Patches that need the real links, so they run after the link mapping.
 LINK_PATCHES = {'post': post_links}
 
