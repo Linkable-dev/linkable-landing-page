@@ -1747,5 +1747,7 @@ html body #integrations.in-dig .in-cell:nth-child(4){order:-1;border-left:0!impo
 /* The featured review rides a scroll-driven entry animation; the design's
    reduced-motion override forgot it, which left the card invisible. */
 @media (prefers-reduced-motion: reduce){.rv2-feat{animation:none!important}}
-/* Busy state for the contact and newsletter buttons. */
+/* What a form is missing, or why it could not be sent. */
+.lk-err{margin:12px 0 0;font-size:14px;line-height:1.5;color:#B42318}
+/* Busy state for the form buttons. */
 .btn[aria-busy="true"]{opacity:.6;pointer-events:none}

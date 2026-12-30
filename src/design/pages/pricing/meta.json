@@ -27,9 +27,9 @@
     "email": "contact@linkable.link",
     "address": {
      "@type": "PostalAddress",
-     "streetAddress": "10 York Road",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
      "addressLocality": "London",
-     "postalCode": "SE1 7ND",
+     "postalCode": "E1 7ND",
      "addressCountry": "GB"
     },
     "contactPoint": [
@@ -114,7 +114,7 @@
       "name": "What happens when my free trial ends?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "If you don't continue with a paid subscription, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations."
+       "text": "Your plan starts and your card is charged, unless you cancel before the last day. If you cancel, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations."
       }
      },
      {
@@ -143,10 +143,10 @@
      },
      {
       "@type": "Question",
-      "name": "How does the 2.5% transaction fee work?",
+      "name": "How do the transaction fees work?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Linkable charges 2.5% on tracked affiliate sales and on fees paid to creators through Linkable. For example, a $100 creator fee carries a $2.50 transaction fee. The same rate applies on every plan, including Free. Gifted collaborations have no transaction fee."
+       "text": "Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators through Linkable. For example, a $100 creator fee carries a $5 transaction fee. The same rates apply on every plan, including Free. Gifted collaborations have no transaction fee."
       }
      },
      {
@@ -170,7 +170,7 @@
       "name": "Can I run gifted collaborations without paying creators a fixed fee?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Yes. You can offer a gifted product on its own, or combine it with a fixed fee or affiliate commission when it suits the collaboration. The 2.5% transaction fee only applies to affiliate sales and fees paid to creators."
+       "text": "Yes. You can offer a gifted product on its own, or combine it with a fixed fee or affiliate commission when it suits the collaboration. Transaction fees only apply to affiliate sales and fees paid to creators."
       }
      },
      {

@@ -27,9 +27,9 @@
     "email": "contact@linkable.link",
     "address": {
      "@type": "PostalAddress",
-     "streetAddress": "10 York Road",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
      "addressLocality": "London",
-     "postalCode": "SE1 7ND",
+     "postalCode": "E1 7ND",
      "addressCountry": "GB"
     },
     "contactPoint": [
@@ -156,10 +156,10 @@
      },
      {
       "@type": "Question",
-      "name": "What is the 2.5% transaction fee?",
+      "name": "What are the transaction fees?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "Linkable charges a 2.5% transaction fee on tracked affiliate sales and paid creator fees, regardless of your subscription plan."
+       "text": "Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators, on every plan."
       }
      }
     ]

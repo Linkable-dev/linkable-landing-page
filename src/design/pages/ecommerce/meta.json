@@ -27,9 +27,9 @@
     "email": "contact@linkable.link",
     "address": {
      "@type": "PostalAddress",
-     "streetAddress": "10 York Road",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
      "addressLocality": "London",
-     "postalCode": "SE1 7ND",
+     "postalCode": "E1 7ND",
      "addressCountry": "GB"
     },
     "contactPoint": [
@@ -178,7 +178,7 @@
       "name": "How much does Linkable cost?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators. A 2.5% transaction fee applies to tracked affiliate sales and paid creator fees."
+       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators. Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators."
       }
      }
     ]

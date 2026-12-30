@@ -27,9 +27,9 @@
     "email": "contact@linkable.link",
     "address": {
      "@type": "PostalAddress",
-     "streetAddress": "10 York Road",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
      "addressLocality": "London",
-     "postalCode": "SE1 7ND",
+     "postalCode": "E1 7ND",
      "addressCountry": "GB"
     },
     "contactPoint": [

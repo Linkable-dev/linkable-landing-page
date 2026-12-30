@@ -223,12 +223,14 @@ export function mount(root, tree, app, opts) {
     prev = r.nodes;
     if (import.meta.env?.DEV) verify(root, r.html);
   };
-  root.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-on]');
+  const listen = (type, attribute) => root.addEventListener(type, (e) => {
+    const el = e.target.closest(`[${attribute}]`);
     if (!el || !root.contains(el)) return;
-    const fn = handlers[Number(el.dataset.on)];
+    const fn = handlers[Number(el.getAttribute(attribute))];
     if (fn) fn(e);
   });
+  listen('click', 'data-on');
+  listen('input', 'data-on-input');
   app._render = draw;
   draw();
   if (app.componentDidMount) app.componentDidMount();

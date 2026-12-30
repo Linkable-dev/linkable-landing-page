@@ -73,7 +73,7 @@ PAGES = {
     'Pricing': ('pricing', '/pricing'),
     'Creators': ('creators', '/creators'),
     'Pitch': ('pitch', '/pitch'),
-    'StrategyBuilder': ('strategy-builder', '/tools/influencer-marketing-strategy-builder'),
+    'StrategyBuilder': ('tools-influencer-marketing-strategy-builder', '/tools/influencer-marketing-strategy-builder'),
     'Partnerships': ('partners', '/partners'),
     'Contact': ('contact', '/contact'),
     'Blog': ('blog', '/blog'),
@@ -151,23 +151,16 @@ def between(text, start, end, new, label):
 # trap for robots; a person never sees or reaches it.
 NEWS_TRAP = ('<input type="text" name="company" id="lk-news-company" tabindex="-1" autocomplete="off" aria-hidden="true" '
              'style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">')
-NEWS_CSS = """.bl-news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px 56px;border-radius:28px;background:#F6F4EF;border:1px solid #ECEAE5}
-.bl-form{display:flex;gap:8px;padding:6px;border-radius:999px;background:#FFFFFF;border:1px solid #E3E0DA}
-.bl-form input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:0 16px;font:400 15px 'Satoshi',system-ui,sans-serif;color:#232323}
-.bl-form input::placeholder{color:#9C9A95}
-@media (max-width: 1000px){.bl-news{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 22px}}
-@media (max-width: 620px){.bl-form{flex-direction:column;border-radius:20px}.bl-form input{height:44px}}
-"""
+NEWS_CSS = re.compile(r'[^{}@]*\.bl-(?:news|form|unsub)[^{}]*\{[^{}]*\}')
 
 
 def newsletter_box(body):
-    """The Blog page's newsletter box, reworded and wired (runs after blog())."""
-    body = patch(body, '>New guides in your inbox.</h2>', '>The weekly brand edition.</h2>', label='newsletter heading')
-    body = patch(body, '>One short email a month with our latest guides for brands and creators. Unsubscribe any time.</p>',
-                 '>Creator marketing insights and product updates, every Thursday. Unsubscribe any time.</p>', label='newsletter promise')
+    """The Blog page's newsletter box, wired to the list the ops app keeps."""
+    body = patch(body, '<input type="email" placeholder="Your email address" aria-label="Email address" autocomplete="off">',
+                 '<input type="email" name="email" id="lk-news-email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>', label='newsletter field')
     # Off and dimmed while the address is on its way.
     body = patch(body, 'onClick="{{subscribe}}" style="', 'onClick="{{subscribe}}" disabled="{{newsBusy}}" aria-busy="{{newsBusy}}" style="', label='newsletter busy')
-    body = patch(body, '</div>\n<sc-if value="{{newsError}}">', '</div>\n' + NEWS_TRAP + '\n<sc-if value="{{newsError}}">', label='newsletter trap')
+    body = patch(body, '<p class="bl-unsub">', NEWS_TRAP + '\n<sc-if value="{{newsError}}"><p role="alert" style="margin: 10px 0 0 16px; font-size: 14px; color: #B42318">{{newsError}}</p></sc-if>\n<p class="bl-unsub">', label='newsletter error')
     # The list's own answer in place of the design's fixed line.
     body = patch(body, '</span>You’re subscribed. See you next month.</div>', '</span>{{newsMessage}}</div>', label='newsletter answer')
     return body
@@ -186,36 +179,15 @@ def post_newsletter(body, box):
     return patch(body, '</section>\n\n<footer', '</section>\n\n<sc-if value="{{post.newsletter}}">\n' + box + '\n</sc-if>\n\n<footer', label='post newsletter')
 
 
-def footer_whats_new(body, key):
-    """Every page's footer lists What's new under the blog."""
-    blog_link = '<a class="foot-a" href="#top">Blog</a>' if key == 'blog' else '<a class="foot-a" href="/blog">Blog</a>'
-    return patch(body, blog_link, blog_link + '\n<a class="foot-a" href="/whats-new">What’s new</a>', label=f'{key} footer whats-new')
-
-
 def whats_new_page(blog_body, middle):
     """/whats-new is not in the design. It is the Blog page's header, newsletter
     box, footer and cookie bar around tools/design/whats-new.html, so a new
     design export restyles it with the rest."""
     head = blog_body[:blog_body.index('</header>') + len('</header>')]
     foot = blog_body[blog_body.index('<footer'):]
-    # On the Blog page its own links point at the top of the page.
-    head = patch(head, '<a class="navlink" href="#top" style="font-size: 15px; color: #232323; font-weight: 600">Blog</a>',
-                 '<a class="navlink" href="/blog" style="font-size: 15px; color: #232323">Blog</a>', label='whats-new nav')
-    foot = patch(foot, '<a class="foot-a" href="#top">Blog</a>', '<a class="foot-a" href="/blog">Blog</a>', label='whats-new footer')
     middle = patch(middle.strip('\n'), '<!-- newsletter -->', news_section(blog_body), label='whats-new newsletter')
     assert 'id="top"' in middle, 'whats-new: the hero must keep id="top" (link previews are cut from it)'
     return head + '\n\n' + middle + '\n\n' + foot
-
-
-def split(name):
-    d = open(os.path.join(SRC, 'source', name + '.dc.html'), encoding='utf-8').read()
-    helmet = d[d.find('<helmet>'):d.find('</helmet>')]
-    styles = re.findall(r'<style[^>]*>(.*?)</style>', helmet, re.S)
-    body = d[d.find('</helmet>') + len('</helmet>'):d.find('<script type="text/x-dc"')]
-    body = body[:body.rfind('</x-dc>')].strip('\n')
-    logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', d, re.S).group(1).strip('\n')
-    assert logic.startswith('class Component extends DCLogic'), f'{name}: logic class not where expected'
-    return styles, body, logic
 
 
 # ------------------------------------------------------------- page patches
@@ -226,6 +198,9 @@ def home(body, logic):
 
 
 def pricing(body, logic):
+    row = re.search(r'<div class="ct-r"><div class="ct-l">Fee on tracked sales</div>(?:<div class="ct-c[^"]*">2\.5%</div>){4}</div>', body)
+    assert row, 'pricing: fee row changed'
+    body = body.replace(row.group(0), row.group(0) + row.group(0).replace('Fee on tracked sales', 'Fee on creator payments').replace('2.5%', '5%'))
     # Pitch Pro has no trial of its own: only a Pitch Partner's link gives a free
     # month (service-grpc pitch_partners.go, firstProTrialDays). The design's
     # "30-day free trial" under it would have creators charged on day one.
@@ -235,17 +210,106 @@ def pricing(body, logic):
 
 
 def contact(body, logic):
-    logic = patch(logic, 'send: () => this.setState({ sent: true }),', 'send: (e) => sendContact(this, e),', label='contact send')
-    # A visible line for a failed send; the design only drew the success state.
-    body = patch(body, '<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #666563">We reply the same day.',
-                 '<sc-if value="{{error}}"><p role="alert" style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #B42318">{{error}}</p></sc-if>\n'
-                 '<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #666563">We reply the same day.', label='contact error')
-    body = patch(body, 'onClick="{{send}}" style="margin-top: 20px;', 'onClick="{{send}}" aria-busy="{{busy}}" style="margin-top: 20px;', label='contact busy')
-    logic = patch(logic, 'sent: sent, notSent: !sent,',
-                  'sent: sent, notSent: !sent, error: (this.state && this.state.error) || null, busy: !!(this.state && this.state.busy),', label='contact state')
-    logic = patch(logic, 'asBrand: () => this.setState({ creator: false }),', 'asBrand: () => this.setState({ creator: false, error: null }),')
-    logic = patch(logic, 'asCreator: () => this.setState({ creator: true }),', 'asCreator: () => this.setState({ creator: true, error: null }),')
+    logic = between(logic, 'send: () => {', '\n      },', 'send: (e) => sendDemo(this, e),', 'contact send')
+    # The design drew only the success state: a line for what is missing.
+    body = patch(body, '<button type="button" class="btn btn-primary ct-send"',
+                 '<sc-if value="{{error}}"><p role="alert" class="lk-err">{{error}}</p></sc-if>\n<button type="button" class="btn btn-primary ct-send"', label='contact error')
+    logic = patch(logic, 'sent: sent, notSent: !sent,', 'sent: sent, notSent: !sent, error: (this.state && this.state.error) || null,', label='contact state')
     return body, logic
+
+
+def partners(body, logic):
+    body = patch(body, '<p class="pt-priv">', '<sc-if value="{{error}}"><p role="alert" class="lk-err">{{error}}</p></sc-if>\n<p class="pt-priv">', label='partner error')
+    m = re.search(r'<a class="btn btn-primary btn-arrow pt-submit" href="#start" role="button" style="([^"]*)">(.*?)</a>', body, re.S)
+    assert m, 'partners: submit button changed'
+    body = body.replace(m.group(0), f'<button type="button" class="btn btn-primary btn-arrow pt-submit" onClick="{{{{send}}}}" aria-busy="{{{{busy}}}}" style="{m.group(1)}; border: 0; cursor: pointer">{m.group(2)}</button>')
+    i = body.index('<form class="pt-form"')
+    j = body.index('</form>', i) + len('</form>')
+    body = (body[:i] + '<sc-if value="{{notSent}}">' + body[i:j] + '</sc-if>\n<sc-if value="{{sent}}"><div class="pt-form" role="status">'
+            '<h3 style="margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; color: #222222">Thanks, we have your enquiry.</h3>'
+            '<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #666563">Our team will get back to you within one working day.</p></div></sc-if>' + body[j:])
+    # linkable.link/partners used to be the creators' Pitch Partner page, and the
+    # links people shared still point here.
+    body = patch(body, '</div>\n</section>\n\n<section id="start"',
+                 '<p class="pt-creators">Are you a creator? Earn by recommending Pitch to other creators. '
+                 '<a href="https://app.linkable.link/partners">See the Pitch Partner programme</a></p>\n</div>\n</section>\n\n<section id="start"', label='partners creators line')
+    # Its buttons lead to the form at the end of the page, not to the sign-up.
+    n = body.count('href="#start"')
+    assert n >= 1, 'partners: form links not found'
+    body = body.replace('id="start"', 'id="enquire"').replace('href="#start"', 'href="#enquire"')
+    logic = patch(logic, "      TID: 'pg-tab-' + t,", "      TID: 'pg-tab-' + t,\n      sent: !!st.sent, notSent: !st.sent, busy: st.busy ? true : null, error: st.error || null,\n      send: (e) => sendPartner(this, e),", label='partners state')
+    return body, logic
+
+
+def strategy(body, logic):
+    """The design's report is a mock-up and its email was never going to be sent:
+    the strategy is worked out on the page (src/design/strategy.js)."""
+    body = patch(body, '<h2 class="sb-q">Your strategy is on its way.</h2><p class="sb-sub">We’ll email your personalised strategy to {{qEmail}}. Your recommended creators and campaign brief will be ready when you launch your campaign.</p>',
+                 '<h2 class="sb-q">Your strategy is ready.</h2><p class="sb-sub">Built from your answers. Save it as a PDF to keep it or share it with your team.</p>', label='strategy done')
+    row = lambda name: f'<sc-for list="{{{{plan.{name}}}}}" as="r"><div class="sb-line"><b>{{{{r.k}}}}</b><span>{{{{r.v}}}}</span></div></sc-for>'  # noqa: E731
+    report = ('<div class="sb-blk"><div class="sb-lbl">Recommended approach</div><div class="sb-ap">{{plan.title}}</div>'
+              '<div class="sb-kpis"><sc-for list="{{plan.kpis}}" as="r"><span><em>{{r.k}}</em><b>{{r.v}}</b></span></sc-for></div></div>'
+              '<div class="sb-blk"><div class="sb-h3">Budget allocation</div><sc-for list="{{plan.split}}" as="r"><div class="sb-al"><span>{{r.label}} · {{r.sum}}</span><b>{{r.pct}}</b><i><em style="{{r.style}}"></em></i></div></sc-for><p class="sb-basis">{{plan.basis}}</p></div>'
+              f'<div class="sb-blk"><div class="sb-h3">Creators to look for</div>{row("creators")}</div>'
+              f'<div class="sb-blk"><div class="sb-h3">Campaign brief</div>{row("brief")}</div>'
+              f'<div class="sb-blk"><div class="sb-h3">30-day roadmap</div>{row("weeks")}</div>'
+              f'<div class="sb-blk"><div class="sb-h3">Targets</div>{row("targets")}</div>')
+    i = body.index('<div class="sb-sum">')
+    j = body.index('</sc-for></div>', i) + len('</sc-for></div>')
+    body = body[:j] + '\n<sc-if value="{{plan}}">' + report + '</sc-if>' + body[j:]
+    body = patch(body, 'Start again</button><span></span>', 'Start again</button><span class="sb-gap"></span><button type="button" class="btn btn-ghost" onClick="{{qPrint}}" style="min-height: 48px; font-size: 15px; padding: 0 20px; cursor: pointer; font-family: inherit">Save as PDF</button>', label='strategy pdf')
+    logic = patch(logic, "t: 'Where should we send your strategy?', s: 'Your personalised strategy will arrive in a few minutes.'",
+                  "t: 'What’s your work email?', s: 'Your strategy opens on this page straight away. Our team may write to you about it.'", label='strategy email question')
+    logic = patch(logic, '/.+@.+\\..+/.test(qv)', '/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(qv.trim())', label='strategy email check')
+    logic = patch(logic, 'if (qi === QS.length - 1) this.setState({ qDone: true }); else',
+                  "if (qi === QS.length - 1) {\n"
+                  "        this.setState({ qDone: true });\n"
+                  "        sendStrategyLead({ Email: qa.email.trim(), Website: qa.site, 'Business type': qa.type, Industry: qa.ind, Goal: qa.goal, Approach: qa.model, Budget: qa.budget, Market: qa.mkt, Experience: qa.exp });\n"
+                  "        document.getElementById('quiz')?.scrollIntoView({ block: 'start' });\n"
+                  "      } else", label='strategy finish')
+    logic = patch(logic, "      qEmail: qa.email || '',", "      plan: qDone ? buildStrategy(qa, QS.find((q) => q.id === 'budget').o.indexOf(qa.budget), cs) : null,\n      qPrint: () => window.print(),", label='strategy plan')
+    # Enter moves on, as in any form.
+    logic = patch(logic, 'componentDidMount() {', "componentDidMount() {\n    document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList?.contains('sb-in')) this.renderVals().qNext(); });", label='strategy enter')
+    return body, logic
+
+
+GUIDES = {}
+
+
+def help_centre(body, logic):
+    """The four Help Centre pages carry the same guides; they live once, in
+    src/design/guides.js, and every guide has a page of its own (build.mjs)."""
+    i = logic.index('const HG = ') + len('const HG = ')
+    guides, n = json.JSONDecoder().raw_decode(logic[i:])
+    assert GUIDES.setdefault('all', guides) == guides, 'the Help Centre pages disagree about the guides'
+    logic = patch(logic[:i - len('const HG = ')] + logic[i + n + 1:], "    const hst = this.state || {};", "    const HG = guides(cs);\n    const hst = this.state || {};", label='help guides')
+    # The currency is worked out first: a guide quotes prices.
+    m = re.search(r"    let tz = '';\n    try \{ tz = .*?\n    const cs = [^\n]*\n", logic, re.S)
+    assert m, 'help: currency block changed'
+    logic = logic.replace(m.group(0), '').replace('    const HG = guides(cs);', m.group(0) + '    const HG = guides(cs);')
+    logic = patch(logic, "href: 'HelpArticle.dc.html#' + g.slug, go: () => this.setState({ hslug: g.slug }) })", "href: '/help/' + g.aud + '/' + g.slug })", label='help links')
+    logic = patch(logic, "    let hslug = hst.hslug;\n    if (!hslug) { try { hslug = (window.location.hash || '').replace('#', ''); } catch (e) {} }\n    const hart = HG.find((g) => g.slug === hslug) || HG[0];",
+                  "    const hart = HG.find((g) => g.slug === pageData().slug) || HG[0];", label='help article')
+    logic = re.sub(r"\n    if \(!this\.__hcHash\).*?\n", '\n', logic)
+    # What the Contact page's form needs is on these pages by accident.
+    logic = between(logic, "    const B = [cs + '1,000'", "const on = '#FFFFFF', off = 'transparent', sh = '0 1px 3px rgba(35,35,35,.12)';\n", '', 'help leftovers')
+    logic = between(logic, '      asBrand: () =>', 'reset: () => this.setState({ sent: false }),\n', '', 'help leftovers 2')
+    body = body.replace(' onClick="{{r.go}}"', '')
+    return body, logic
+
+
+def write_guides():
+    """src/design/guides.js: the guides as the design wrote them. Its boxes that
+    say "Screenshot placeholder" are left out until there are screenshots."""
+    text = json.dumps([dict(g, hasShot=False, shot='') for g in GUIDES['all']], ensure_ascii=False, indent=1)
+    # Prices follow the visitor's currency, as on every other page.
+    text, n = re.subn(r'€(?=\d)', '${cs}', text)
+    assert n == 3 and '`' not in text, f'guides: {n} prices'
+    text = re.sub(r'"((?:[^"\\]|\\.)*\$\{cs\}(?:[^"\\]|\\.)*)"', r'`\1`', text)
+    open(os.path.join(ROOT, 'src', 'design', 'guides.js'), 'w', encoding='utf-8').write(
+        '// Generated by tools/design/import.py from the design canvas; do not edit by hand.\n'
+        '// The Help Centre guides; `cs` is the currency sign prices are shown in.\n'
+        f'export const guides = (cs) => {text};\n')
 
 
 def blog(body, logic):
@@ -255,12 +319,12 @@ def blog(body, logic):
     j = body.find('</a>', i) + 4
     f = body[i:j]
     f = patch(f, feat_start, '<a class="bl-feat" href="{{feat.href}}">')
-    f = patch(f, '<img src="/_blob/805a37b5a4a7d21d3c5ca41108d60d5e" alt=""',
-              '<img src="{{feat.src}}" srcset="{{feat.srcset}}" sizes="(max-width: 1000px) 100vw, 640px" alt="{{feat.alt}}"')
+    f, n = re.subn(r'<img src="/_blob/[a-f0-9]{32}" alt="[^"]*"', '<img src="{{feat.src}}" srcset="{{feat.srcset}}" sizes="(max-width: 1000px) 100vw, 640px" alt="{{feat.alt}}" fetchpriority="high"', f)
+    assert n == 1, 'blog: featured image'
     f = patch(f, 'Featured</span><span>For brands</span><span>·</span><span>5 min read</span>',
               'Featured</span><span>{{feat.cat}}</span><span>·</span><span>{{feat.mins}}</span>')
     f = patch(f, '>How to run your first gifted creator campaign</h2>', '>{{feat.title}}</h2>')
-    f = patch(f, '>From choosing the product to picking creators and reviewing content, a step by step guide to getting your first campaign live.</p>', '>{{feat.ex}}</p>')
+    f = patch(f, '>A step-by-step guide to finding the right creators, launching your campaign and managing content.</p>', '>{{feat.ex}}</p>')
     f = patch(f, 'font-weight: 600">Linkable team</span><span style="font-size: 14px; color: #666563">8 Oct 2026</span>',
               'font-weight: 600">{{feat.author}}</span><span style="font-size: 14px; color: #666563">{{feat.date}}</span>')
     body = body[:i] + f + body[j:]
@@ -268,30 +332,21 @@ def blog(body, logic):
     body = patch(body, '<a class="bl-card" href="Post.dc.html">', '<a class="bl-card" href="{{p.href}}">')
     body = patch(body, '<img src="{{p.src}}" alt=""',
                  '<img src="{{p.src}}" srcset="{{p.srcset}}" sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 400px" alt="{{p.alt}}" loading="lazy"')
-    # The design shows six mock posts; the real blog grows daily, so it shows a
-    # page at a time with a button in the design's ghost style.
-    body = patch(body, '</a>\n</sc-for>\n</div>\n</div>\n</section>',
-                 '</a>\n</sc-for>\n</div>\n'
-                 '<sc-if value="{{moreShow}}"><div style="margin-top: 48px; text-align: center">'
-                 '<button type="button" class="btn btn-ghost" onClick="{{showMore}}" style="cursor: pointer; font-family: inherit">Show more posts</button>'
-                 '</div></sc-if>\n</div>\n</section>', label='show more')
-    # Newsletter.
-    body = patch(body, '<input type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="off">',
-                 '<input type="email" name="email" id="lk-news-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>')
-    body = patch(body, '</div>\n</sc-if>\n<sc-if value="{{subbed}}"',
-                 '</div>\n<sc-if value="{{newsError}}"><p role="alert" style="margin: 10px 0 0 16px; font-size: 14px; color: #B42318">{{newsError}}</p></sc-if>\n'
-                 '</sc-if>\n<sc-if value="{{subbed}}"', label='newsletter error')
+    # A page at a time; the button goes when there is nothing left.
+    m = re.search(r'<div style="margin-top: 40px; text-align: center"><button type="button" class="btn btn-ghost" style="([^"]*)">Load more</button></div>', body)
+    assert m, 'blog: load more button'
+    body = body.replace(m.group(0), f'<sc-if value="{{{{moreShow}}}}"><div style="margin-top: 40px; text-align: center"><button type="button" class="btn btn-ghost" onClick="{{{{showMore}}}}" style="{m.group(1)}; font-family: inherit">Load more</button></div></sc-if>')
     # Logic: real posts in place of the mock list.
-    logic = re.sub(r'const all = \[.*?\n\];', 'const all = pageData().posts;', logic, count=1, flags=re.S)
+    logic = re.sub(r'const all = \[.*?\n\s*\];', 'const all = pageData().posts;', logic, count=1, flags=re.S)
     assert 'const all = pageData().posts;' in logic, 'blog: mock post list not found'
-    logic = patch(logic, "const cat = (this.state && this.state.cat) || 'All posts';",
-                  "const cat = (this.state && this.state.cat) || 'All posts';\n"
+    logic = patch(logic, "const cat = (this.state && this.state.cat) || 'All articles';",
+                  "const cat = (this.state && this.state.cat) || 'All articles';\n"
                   "    const PAGE = 12;\n"
                   "    const limit = (this.state && this.state.limit) || PAGE;\n"
-                  "    const inCat = all.filter((p) => cat === 'All posts' || p.cat === cat);")
-    logic = patch(logic, "cats: ['All posts', 'For brands', 'For creators'].map((c) => ({ label: c, pick: () => this.setState({ cat: c }),",
-                  "feat: pageData().feat,\n      cats: ['All posts', ...pageData().cats].map((c) => ({ label: c, pick: () => this.setState({ cat: c, limit: PAGE }),")
-    logic = patch(logic, "posts: all.filter((p) => cat === 'All posts' || p.cat === cat),",
+                  "    const inCat = all.filter((p) => cat === 'All articles' || p.cat === cat);")
+    logic = patch(logic, "cats: ['All articles', 'For brands', 'For creators'].map((c) => ({ label: c, pick: () => this.setState({ cat: c }),",
+                  "feat: pageData().feat,\n      cats: ['All articles', ...pageData().cats].map((c) => ({ label: c, pick: () => this.setState({ cat: c, limit: PAGE }),")
+    logic = patch(logic, "posts: all.filter((p) => cat === 'All articles' || p.cat === cat),",
                   "posts: inCat.slice(0, limit),\n"
                   "      moreShow: inCat.length > limit,\n"
                   "      showMore: () => this.setState({ limit: limit + PAGE }),\n"
@@ -309,20 +364,22 @@ def post(body, logic):
                  '<span class="bl-tag">{{post.cat}}</span><span>Guide</span><span>·</span><span>{{post.mins}}</span>')
     body = patch(body, '>How to run your first gifted creator campaign</h1>', '>{{post.title}}</h1>')
     body = patch(body, '>From choosing the product to reviewing content, a step by step guide to getting your first campaign live.</p>', '>{{post.excerpt}}</p>')
-    body = patch(body, 'font-weight: 600">L</span><span style="color: #232323; font-weight: 600">Linkable team</span><span>·</span><span>8 Oct 2026</span>',
-                 'font-weight: 600">{{post.initial}}</span><span style="color: #232323; font-weight: 600">{{post.author}}</span><span>·</span><span>{{post.date}}</span>')
-    body = patch(body, '<div class="ps-hero"><img src="/_blob/805a37b5a4a7d21d3c5ca41108d60d5e" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>',
-                 '<div class="ps-hero"><img src="{{post.src}}" srcset="{{post.srcset}}" sizes="(max-width: 1240px) 100vw, 1192px" alt="{{post.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>\n'
-                 # The stock photo licence asks for a credit line.
-                 '<sc-if value="{{post.credit}}"><div class="ps-credit">Photo: <a href="{{post.credit.url}}" target="_blank" rel="noopener nofollow">{{post.credit.name}}</a>{{post.credit.on}}</div></sc-if>',
-                 label='post hero')
+    body = patch(body, 'font-weight: 600">Linkable team</span>', 'font-weight: 600">{{post.author}}</span>')
+    body = patch(body, '<time datetime="2026-10-08">8 Oct 2026</time></span><span>·</span><span>Updated <time datetime="2026-10-08">8 Oct 2026</time></span>',
+                 '<time datetime="{{post.day}}">{{post.date}}</time></span><sc-if value="{{post.updated}}"><span>·</span><span>Updated <time datetime="{{post.updatedDay}}">{{post.updated}}</time></span></sc-if>')
+    body, n = re.subn(r'<div class="ps-hero"><img src="/_blob/[a-f0-9]{32}" alt="[^"]*" style="([^"]*)"></div>',
+                      r'<div class="ps-hero"><img src="{{post.src}}" srcset="{{post.srcset}}" sizes="(max-width: 1240px) 100vw, 1192px" alt="{{post.alt}}" fetchpriority="high" style="\1"></div>' '\n'
+                      # The stock photo licence asks for a credit line.
+                      r'<sc-if value="{{post.credit}}"><div class="ps-credit">Photo: <a href="{{post.credit.url}}" target="_blank" rel="noopener nofollow">{{post.credit.name}}</a>{{post.credit.on}}</div></sc-if>', body)
+    assert n == 1, 'post hero'
     body = between(body, '<nav class="ps-toc">', '</nav>',
                    '<nav class="ps-toc"><sc-for list="{{toc}}" as="t"><a class="{{t.cls}}" href="#{{t.id}}">{{t.label}}</a></sc-for></nav>', 'post toc')
     body = patch(body, 'href="#share-linkedin"', 'href="{{post.shareLinkedin}}" target="_blank" rel="noopener"')
     body = patch(body, 'href="#share-x"', 'href="{{post.shareX}}" target="_blank" rel="noopener"')
     body = patch(body, 'href="#copy-link" aria-label="Copy link"', 'href="{{post.url}}" onClick="{{copyLink}}" aria-label="{{copyLabel}}"')
+    mobile = re.search(r'<details class="ps-mtoc"><summary>.*?</summary>', body, re.S).group(0)
     body = between(body, '<article class="ps-body">', '<div class="ps-cta">',
-                   '<article class="ps-body">\n<sc-html value="{{post.body}}"></sc-html>\n<div class="ps-cta">', 'post body')
+                   '<article class="ps-body">\n<sc-if value="{{post.toc.length}}">' + mobile + '<nav><sc-for list="{{toc}}" as="t"><a href="#{{t.id}}">{{t.label}}</a></sc-for></nav></details></sc-if>\n<sc-html value="{{post.body}}"></sc-html>\n<div class="ps-cta">', 'post body')
     # The box under the article depends on who the post is for: a brand post
     # offers the trial, a creator post offers Pitch (build.mjs, postCta). Its
     # link is swapped in post_links below, once the design's links are mapped.
@@ -332,7 +389,7 @@ def post(body, logic):
     card = ('<sc-for list="{{related}}" as="r"><a class="bl-card" href="{{r.href}}"><div class="bl-img"><img src="{{r.src}}" srcset="{{r.srcset}}" '
             'sizes="(max-width: 620px) 100vw, (max-width: 1000px) 50vw, 400px" alt="{{r.alt}}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>'
             '<div style="padding: 18px 4px 4px"><div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #666563"><span class="bl-tag">{{r.cat}}</span><span>{{r.mins}}</span></div>'
-            '<h3 style="margin: 12px 0 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; color: #232323">{{r.title}}</h3></div></a></sc-for>')
+            '<h3 style="margin: 12px 0 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; color: #222222">{{r.title}}</h3></div></a></sc-for>')
     # The design's three related cards share this exact markup; check before swapping them for the loop.
     assert body.count('<a class="bl-card" href="#top"><div class="bl-img">') == 3, 'post: related cards changed'
     body = between(body, '<div class="bl-grid"><a class="bl-card" href="#top">', '</div></a></div>\n',
@@ -374,10 +431,12 @@ def legal(body, logic):
 
 
 def post_links(body):
-    return patch(body, f'<a class="btn btn-arrow" href="{APP_BRAND_SIGNUP}"', '<a class="btn btn-arrow" href="{{post.cta.href}}"', label='post cta link')
+    return patch(body, f'<a class="btn btn-arrow btn-inv" href="{APP_BRAND_SIGNUP}" style="margin-top: 20px', '<a class="btn btn-arrow btn-inv" href="{{post.cta.href}}" style="margin-top: 20px', label='post cta link')
 
 
-PAGE_PATCHES = {'home': home, 'pricing': pricing, 'contact': contact,
+PAGE_PATCHES = {'home': home, 'pricing': pricing, 'contact': contact, 'partners': partners,
+                'tools-influencer-marketing-strategy-builder': strategy,
+                'help': help_centre, 'help-brands': help_centre, 'help-creators': help_centre, 'help-article': help_centre,
                 'blog': blog, 'post': post, 'legal': legal}
 # Patches that need the real links, so they run after the link mapping.
 LINK_PATCHES = {'post': post_links}
@@ -412,8 +471,21 @@ PAGE_CSS = {
 .ps-body .ps-cta a{text-decoration:none}
 .ps-credit{margin-top:10px;text-align:right;font-size:13px;color:#666563}
 .ps-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-/* --- the newsletter box under articles for brands (the Blog page's own rules) --- */
-""" + NEWS_CSS,
+""",
+    'partners': """
+.pt-creators{margin:32px 0 0;font-size:16px;line-height:1.55;color:#666563}
+.pt-creators a{color:#222222;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+""",
+    'tools-influencer-marketing-strategy-builder': """
+/* --- added: the finished strategy, and how it prints --- */
+.sb-line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;font-size:15px;line-height:1.5;color:#666563}
+.sb-line b{font-weight:500;color:#222222}
+.sb-basis{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#777672}
+.sb-gap{flex:1}
+#quiz{scroll-margin-top:96px}
+@media (max-width:760px){.sb-line{grid-template-columns:minmax(0,1fr);gap:2px}.sb-done .sb-nav{flex-wrap:wrap}}
+@media print{body *{visibility:hidden}.sb-quiz,.sb-quiz *{visibility:visible}.sb-quiz{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;border:0;box-shadow:none}.sb-done .sb-nav,.sb-ok{display:none}.sb-blk{break-inside:avoid}#lk-root{height:0}}
+""",
     'legal': """
 /* --- added for the real legal text (h3 subsections, numbered lists, an intro before the first h2) --- */
 .lg-body > :first-child{margin-top:0}
@@ -439,14 +511,18 @@ FIXES = """
 /* The featured review rides a scroll-driven entry animation; the design's
    reduced-motion override forgot it, which left the card invisible. */
 @media (prefers-reduced-motion: reduce){.rv2-feat{animation:none!important}}
-/* Busy state for the contact and newsletter buttons. */
+/* What a form is missing, or why it could not be sent. */
+.lk-err{margin:12px 0 0;font-size:14px;line-height:1.5;color:#B42318}
+/* Busy state for the form buttons. */
 .btn[aria-busy="true"]{opacity:.6;pointer-events:none}
 """
 
 HEADER = (
     '// Generated by tools/design/import.py from the design canvas; do not edit by hand.\n'
     "import { DCLogic, pageData } from '../../runtime.js';\n"
-    "import { copyLink, sendContact, subscribe } from '../../actions.js';\n"
+    "import { copyLink, sendDemo, sendPartner, sendStrategyLead, subscribe } from '../../actions.js';\n"
+    "import { buildStrategy } from '../../strategy.js';\n"
+    "import { guides } from '../../guides.js';\n"
     "import { acceptAll, consentChoice, rejectAll } from '../../../consent.js';\n\n"
 )
 
@@ -532,8 +608,57 @@ def body_images(body):
 
 
 # ------------------------------------------------------------ reading a page
+# Sentences that say something the product does not do. They are corrected in the
+# whole file, so the page, its description and its structured data agree.
+# Brands pay 2.5% on tracked sales and 5% on creators' fees (service-grpc
+# fees_engine.go, feeServiceFeePercent); the design said 2.5% on both.
+SAYS = {
+    'CreatorDiscovery': [('+ 2.5% transaction fee', '+ 2.5% of tracked sales')],
+    'Main': [('+ 2.5% transaction fee', '+ 2.5% of tracked sales'),
+             ('What is the 2.5% transaction fee?', 'What are the transaction fees?'),
+             ('Linkable charges a 2.5% transaction fee on tracked affiliate sales and paid creator fees, regardless of your subscription plan.',
+              'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators, on every plan.')],
+    # A profile is shown to brands from 500 followers (creator_gate.go, gateMinFollowers).
+    'Creators': [('No minimum following</span>', 'Open from 500 followers</span>'),
+                 ('pitch your favourite brands. No minimum following.', 'and pitch your favourite brands. Open from 500 followers.'),
+                 ('No. Linkable is open to creators of all sizes, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.',
+                  'Yes, 500. Linkable is open to creators from 500 followers, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns.')],
+    'Ecommerce': [('A 2.5% transaction fee applies to tracked affiliate sales and paid creator fees.', 'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators.')],
+    'Pricing': [('+ 2.5% transaction fee', '+ 2.5% of tracked sales'),
+                ('How does the 2.5% transaction fee work?', 'How do the transaction fees work?'),
+                ('Linkable charges 2.5% on tracked affiliate sales and on fees paid to creators through Linkable. For example, a $100 creator fee carries a $2.50 transaction fee. The same rate applies on every plan, including Free.',
+                 'Linkable charges 2.5% on tracked affiliate sales and 5% on fees paid to creators through Linkable. For example, a $100 creator fee carries a $5 transaction fee. The same rates apply on every plan, including Free.'),
+                # The trial starts with a card and turns into the plan by itself.
+                ("If you don't continue with a paid subscription, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations.",
+                 "Your plan starts and your card is charged, unless you cancel before the last day. If you cancel, your account moves to the Free plan. Your public campaigns become private, and you can continue managing your existing collaborations."),
+                ('The 2.5% transaction fee only applies to affiliate sales and fees paid to creators.', 'Transaction fees only apply to affiliate sales and fees paid to creators.'),
+                ('<div class="ct-l">Transaction fee</div>', '<div class="ct-l">Fee on tracked sales</div>')],
+    'StrategyBuilder': [('strategy in minutes, with recommended creators, budget allocation,', 'strategy in minutes, with the creators to look for, budget allocation,'),
+                        ('Six relevant creators selected specifically for your brand.', 'The niche, audience size and location that fit your brand.'),
+                        ('<h3>Recommended creators</h3>', '<h3>Creators to look for</h3>'),
+                        ('Your recommended creators</div>', 'Examples of creators to look for</div>'),
+                        ('Get a personalised influencer marketing strategy, recommended creators and a 30-day action plan in minutes.', 'Get a personalised influencer marketing strategy, the creators to look for and a 30-day action plan in minutes.'),
+                        ('Your strategy is based on your website, products, goals, budget and target market, so the collaboration models, budget split and roadmap reflect your brand.',
+                         'Your strategy is based on your business type, industry, goal, budget, market and experience, so the collaboration model, budget split and roadmap fit your brand.'),
+                        ('We match your brand against creators on Linkable by niche, audience location, audience size and engagement.',
+                         'Your strategy describes the creators to look for: niche, audience size and location. When you launch a campaign, Linkable finds creators who match and shows you why.'),
+                        ('Your strategy, campaign brief and recommended creators will be ready for you when you sign up.', 'Use the brief from your strategy to set up the campaign, and creators can apply.')],
+}
+FEES_BOTH = 'A 2.5% transaction fee applies to tracked sales and paid creator fees.'
+for _page in ('HelpCentre', 'HelpBrands', 'HelpCreators', 'HelpArticle'):
+    SAYS[_page] = [(FEES_BOTH, 'Linkable charges brands 2.5% on tracked sales and 5% on fees paid to creators.')]
+
+
 def read_design(name):
-    return open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    d = open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+    # The registered office is the one on the Companies House record (tools/legal/content.py).
+    d = d.replace('"streetAddress": "10 York Road"', '"streetAddress": "10 Esprit Court, 21 Brune Street"').replace('"postalCode": "SE1 7ND"', '"postalCode": "E1 7ND"')
+    assert 'York Road' not in d, f'{name}: old address'
+    for old, new in SAYS.get(name, []):
+        assert old in d, f'{name}: {old[:60]!r} is not there any more'
+        d = d.replace(old, new)
+    assert not re.search(r'2\.5% transaction fee', d), f'{name}: check what it says about fees'
+    return d
 
 
 def split(name):
@@ -652,7 +777,7 @@ for name, (key, address) in PAGES.items():
     assert '/_blob/4ffc2a20e893d1ca298945ba7eb477bb' not in ''.join(styles), f'{name}: Satoshi block changed'
 
     named = set(re.findall(r'utm_campaign=([\w-]+)', body + logic))
-    assert named <= {key}, f'{name}: its links say {named}, this page is {key}'
+    assert named <= {key} or not address, f'{name}: its links say {named}, this page is {key}'
     body, logic = UTM.sub('', body), UTM.sub('', logic)
     logic = scroll_to_top(logic, name)
     if key in PAGE_PATCHES:
@@ -661,7 +786,7 @@ for name, (key, address) in PAGES.items():
     links = dict(LINKS, **LINK_OVERRIDES.get(key, {}))
     for old, new in links.items():
         body = body.replace(f'href="{old}"', f'href="{new}"')
-        if old.endswith('.dc.html') or '.dc.html#' in old:
+        if old.endswith('.dc.html') or '.dc.html#' in old or old in ('#signup', '#login'):
             logic = logic.replace(f"'{old}'", f"'{new}'").replace(f'"{old}"', f'"{new}"')
     if key in LINK_PATCHES:
         body = LINK_PATCHES[key](body)
@@ -672,7 +797,7 @@ for name, (key, address) in PAGES.items():
         assert f'id="{target}"' in body, f'{name}: link to #{target} has no target on the page'
     left = re.findall(r'[\w]+\.dc\.html[^"\']*', body + logic)
     assert not left, f'{name}: unmapped links {sorted(set(left))}'
-    assert '30-day' not in body + logic, f'{name}: still promises a 30-day trial'
+    assert not re.search(r'30-day(?! (?:roadmap|action plan))', body + logic), f'{name}: still promises a 30-day trial'
 
     # Consent lives in src/consent.js (it also gates the tracking tags).
     logic = patch(logic, COOKIE_READ, 'if (consentChoice()) this.setState({ cookieDone: true });', label=f'{name} cookie read')
@@ -687,6 +812,9 @@ for name, (key, address) in PAGES.items():
 
     body, logic = body_images(body), with_images(logic)
     bodies[key] = body
+    if key == 'blog':
+        news_css = '\n/* --- the Blog page\'s newsletter box --- */\n' + ''.join(NEWS_CSS.findall(''.join(styles)))
+        blog_css = with_images(''.join(styles))
     out = os.path.join(PAGES_OUT, key)
     os.makedirs(out, exist_ok=True)
     write = lambda f, t: open(os.path.join(out, f), 'w', encoding='utf-8').write(t)  # noqa: E731
@@ -694,12 +822,18 @@ for name, (key, address) in PAGES.items():
     write('state.js', HEADER + logic + '\n')
     write('page.css', f'/* Every style of {name}.dc.html, in the design\'s own order. */\n' + FONTS
           + ''.join(f'\n/* --- block {n} --- */\n' + with_images(s).strip('\n') for n, s in enumerate(styles, 1))
-          + PAGE_CSS.get(key, '') + FIXES)
+          + PAGE_CSS.get(key, '') + (news_css if key == 'post' else '') + FIXES)
     write('meta.json', json.dumps(dict(read_meta(name), key=key, url=address), ensure_ascii=False, indent=1) + '\n')
     print(f'wrote src/design/pages/{key}/ from {name}.dc.html')
 
+if GUIDES:
+    write_guides()
 if 'blog' in bodies:
-    # What's new: its page.css and state.js are written by hand and stay as they are.
+    # What's new: its state.js is written by hand and stays as it is. Its styles
+    # are the Blog page's plus its own few (tools/design/whats-new.css).
+    open(os.path.join(PAGES_OUT, 'whats-new', 'page.css'), 'w', encoding='utf-8').write(
+        '/* Generated: every style of Blog.dc.html, then tools/design/whats-new.css. */\n' + FONTS + blog_css + '\n'
+        + open(os.path.join(ROOT, 'tools', 'design', 'whats-new.css'), encoding='utf-8').read() + FIXES)
     open(os.path.join(PAGES_OUT, 'whats-new', 'template.html'), 'w', encoding='utf-8').write(
         whats_new_page(bodies['blog'], open(os.path.join(ROOT, 'tools', 'design', 'whats-new.html'), encoding='utf-8').read()) + '\n')
 
@@ -709,7 +843,7 @@ if 'blog' in bodies:
 seo = json.load(open(os.path.join(SRC, 'seo', 'seo-config.json'), encoding='utf-8'))
 json.dump({
     'lastmod': seo['lastmod'],
-    'cards': {p['og_image'].rsplit('/', 1)[1]: {'title': p['card'][0], 'label': p['card'][1]} for p in seo['pages'] if p.get('card') and p.get('og_image')},
+    'cards': {p['og_image'].rsplit('/', 1)[1]: {'title': p['card'][0], 'label': p['card'][1]} for p in seo['pages'] if p.get('card') and p.get('og_image') and (AI_ASSISTANTS or p['file'] not in ASSISTANT_PAGES)},
     'guides': seo['help_guides'],
 }, open(os.path.join(ROOT, 'content', 'site.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

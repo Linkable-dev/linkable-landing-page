@@ -5366,5 +5366,36 @@
     "category": "Strategy",
     "readMinutes": 5,
     "author": "Linkable Team"
+  },
+  {
+    "slug": "first-gifted-campaign",
+    "title": "How to run your first gifted creator campaign",
+    "description": "A step-by-step guide to finding the right creators, launching your first gifted campaign and managing the content it creates.",
+    "excerpt": "A step-by-step guide to finding the right creators, launching your campaign and managing content.",
+    "date": "2026-10-08",
+    "image": "",
+    "imageAlt": "Two creators enjoying a gifted green drink together",
+    "words": 451,
+    "source": "design",
+    "heroImage": {
+      "files": [
+        {
+          "path": "/assets/blog/first-gifted-campaign-640.jpg",
+          "w": 640
+        },
+        {
+          "path": "/assets/blog/first-gifted-campaign-1080.jpg",
+          "w": 1080
+        },
+        {
+          "path": "/assets/blog/first-gifted-campaign-1280.jpg",
+          "w": 1280
+        }
+      ],
+      "width": 1280,
+      "height": 853,
+      "alt": "Two creators enjoying a gifted green drink together"
+    },
+    "category": "Playbook"
   }
 ]

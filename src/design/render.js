@@ -9,6 +9,7 @@
 //                               (article and legal bodies), inserted unescaped
 //   onClick="{{fn}}"            becomes data-on="<n>"; the function is returned
 //                               in `handlers[n]` for the runtime to dispatch
+//   onInput="{{fn}}"            the same, as data-on-input
 //
 // render(tree, vals, { link }) passes every href through `link` on its way
 // out (see links.js: the source tags on sign-up links). It is here, and not in
@@ -98,7 +99,9 @@ export function render(tree, vals, { link } = {}) {
       const v = lookup(single[1]);
       if (typeof v === 'function') {
         if (!/^on/i.test(name)) throw new Error(`function bound to ${name}`);
-        return ['data-on', String(handlers.push(v) - 1)];
+        // A field that reports what is typed (onInput) and a button (onClick) are
+        // told apart by the attribute, so one element can have both.
+        return [/^oninput$/i.test(name) ? 'data-on-input' : 'data-on', String(handlers.push(v) - 1)];
       }
       if (v === null || v === undefined) return null;
       if (typeof v === 'boolean') return [name, String(v)];

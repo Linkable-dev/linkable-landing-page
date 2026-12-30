@@ -1,6 +1,6 @@
-// Behaviour the design only mocked: the contact form, the newsletter box and
-// "copy link" on articles. The contact form posts to api/form.js, which emails
-// the submission, with capitalised field names because that function treats
+// Behaviour the design only mocked: the demo and partner forms, the strategy
+// builder's answers, the newsletter box and "copy link" on articles. The forms
+// post to api/form.js, which emails the submission to the team, with capitalised field names because that function treats
 // lowercase ones as spam traps. The newsletter box posts to the ops app, which
 // keeps the newsletter's list.
 
@@ -26,36 +26,67 @@ function mailto(subject, fields) {
   location.href = `mailto:${FALLBACK_MAILTO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export async function sendContact(app, e) {
-  const card = e.target.closest('.ct-card');
-  if (!card || (app.state && app.state.busy)) return;
-  const field = (name) => card.querySelector(`[name="${name}"]`);
-  const value = (name) => (field(name)?.value || '').trim();
-  const creator = !!(app.state && app.state.creator);
-  const fields = {
-    Type: creator ? 'Creator' : 'Brand',
-    Name: value('name'),
-    Email: value('email'),
-    [creator ? 'Handle' : 'Website']: value('org'),
-    Message: value('message'),
-  };
-  const missing = !fields.Name ? ['name', 'Please add your name.']
-    : !EMAIL.test(fields.Email) ? ['email', 'Please enter a valid email address.']
-    : !fields.Message ? ['message', 'Please tell us how we can help.']
-    : null;
-  if (missing) {
-    app.setState({ error: missing[1] });
-    field(missing[0])?.focus();
-    return;
-  }
+const NOT_SENT = 'We could not send this from the page, so your email app is opening with the message instead.';
+const valueIn = (box, name) => (box.querySelector(`[name="${name}"]`)?.value || '').trim();
+
+// The first field that needs attention: says why and puts the cursor there.
+function incomplete(app, box, checks) {
+  const bad = checks.find(([, ok]) => !ok);
+  if (!bad) return false;
+  app.setState({ error: bad[2] });
+  box.querySelector(`[name="${bad[0]}"]`)?.focus();
+  return true;
+}
+
+// Contact, "Book a demo": the calendar opens with what was typed already in it,
+// and the team gets the details too, so a visitor who never picks a time is not
+// lost. The calendar must open in the click itself or browsers block it.
+const CALENDAR = 'https://calendly.com/federico-linkable/linkable-demo';
+export function sendDemo(app, e) {
+  const box = e.target.closest('.ct-card');
+  if (!box) return;
+  const v = (n) => valueIn(box, n);
+  if (incomplete(app, box, [
+    ['name', v('name'), 'Please add your name.'],
+    ['email', EMAIL.test(v('email')), 'Please enter a valid email address.'],
+    ['site', v('site'), 'Please add your company website.'],
+    ['goal', v('goal'), 'Please choose your main objective.'],
+    ['budget', v('budget'), 'Please choose a monthly budget. "Not sure yet" is fine.'],
+  ])) return;
+  const q = new URLSearchParams({ name: v('name'), email: v('email'), a1: v('site'), a2: v('budget'), a3: v('goal') });
+  if (v('message')) q.set('a4', v('message'));
+  const calUrl = `${CALENDAR}?${q}`;
+  window.open(calUrl, '_blank', 'noopener');
+  app.setState({ sent: true, error: null, calUrl });
+  post({ form: 'demo', Name: v('name'), Email: v('email'), Website: v('site'), Objective: v('goal'), Budget: v('budget'), Message: v('message') }).catch(() => {});
+}
+
+// Partners, "Submit enquiry".
+export async function sendPartner(app, e) {
+  const box = e.target.closest('.pt-form');
+  if (!box || (app.state && app.state.busy)) return;
+  const v = (n) => valueIn(box, n);
+  if (incomplete(app, box, [
+    ['name', v('name'), 'Please add your name.'],
+    ['email', EMAIL.test(v('email')), 'Please enter a valid email address.'],
+    ['company', v('company'), 'Please add your company name.'],
+    ['type', v('type'), 'Please choose a partner type.'],
+  ])) return;
+  const fields = { Name: v('name'), Email: v('email'), Company: v('company'), 'Partner type': v('type'), Message: v('message') };
   app.setState({ busy: true, error: null });
   try {
-    await post({ ...fields, form: 'contact' });
+    await post({ ...fields, form: 'partner' });
     app.setState({ busy: false, sent: true });
   } catch {
-    app.setState({ busy: false, error: 'We could not send this from the page, so your email app is opening with the message instead.' });
-    mailto('Contact request from linkable.link', fields);
+    app.setState({ busy: false, error: NOT_SENT });
+    mailto('Partnership enquiry from linkable.link', fields);
   }
+}
+
+// The strategy builder's answers, for the team. The strategy itself is already
+// on the visitor's screen, so a failure here is not theirs to deal with.
+export function sendStrategyLead(fields) {
+  post({ ...fields, form: 'strategy' }).catch(() => {});
 }
 
 // The newsletter box: the weekly Brand Newsletter. The address goes straight

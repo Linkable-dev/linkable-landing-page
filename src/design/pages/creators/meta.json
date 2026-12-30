@@ -1,6 +1,6 @@
 {
  "title": "Brand Deals & Collaborations for Creators | Linkable",
- "description": "Join Linkable free to discover paid, gifted and affiliate collaborations, pitch your favourite brands. No minimum following.",
+ "description": "Join Linkable free to discover paid, gifted and affiliate collaborations, and pitch your favourite brands. Open from 500 followers.",
  "robots": "index, follow, max-image-preview:large, max-snippet:-1",
  "ogTitle": "Brand Deals & Collaborations for Creators | Linkable",
  "ogDescription": "Discover paid, gifted and affiliate collaborations with brands you love.",
@@ -27,9 +27,9 @@
     "email": "contact@linkable.link",
     "address": {
      "@type": "PostalAddress",
-     "streetAddress": "10 York Road",
+     "streetAddress": "10 Esprit Court, 21 Brune Street",
      "addressLocality": "London",
-     "postalCode": "SE1 7ND",
+     "postalCode": "E1 7ND",
      "addressCountry": "GB"
     },
     "contactPoint": [
@@ -67,7 +67,7 @@
     "@id": "https://www.linkable.link/creators#webpage",
     "url": "https://www.linkable.link/creators",
     "name": "Brand Deals & Collaborations for Creators | Linkable",
-    "description": "Join Linkable free to discover paid, gifted and affiliate collaborations, pitch your favourite brands. No minimum following.",
+    "description": "Join Linkable free to discover paid, gifted and affiliate collaborations, and pitch your favourite brands. Open from 500 followers.",
     "isPartOf": {
      "@id": "https://www.linkable.link/#website"
     },
@@ -95,7 +95,7 @@
       "name": "Do I need a minimum number of followers?",
       "acceptedAnswer": {
        "@type": "Answer",
-       "text": "No. Linkable is open to creators of all sizes, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns."
+       "text": "Yes, 500. Linkable is open to creators from 500 followers, including influencers and UGC creators. Individual brands may set specific audience or eligibility requirements for their campaigns."
       }
      },
      {
