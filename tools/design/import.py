@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Import the marketing site from a Claude Design export (the "linkable-site" zip).
+"""Import the marketing site from the founder's "Linkable Website" design canvas.
 
-    python3 tools/design/import.py <extracted zip dir containing source/ and site/>
+    python3 tools/design/import.py <dir> [--partial]
 
-Reads the design files in source/ (each one a body template, its styles and a
-logic class) and the media in site/assets, and writes
+<dir> holds the canvas files (`<Page>.dc.html`, `seo/seo-config.json`) and, in
+`images/`, every image they use, named by its id. Each design file is a head
+with the page's metadata, its styles, a body template and a logic class. This
+writes, for every page in PAGES,
 
-    src/design/site.css                 styles shared by every page + self-hosted fonts
-    src/design/pages/<page>/template.html
-    src/design/pages/<page>/page.css    the page's own styles
-    src/design/pages/<page>/state.js    the page's logic class as an ES module
-    public/assets/site/*                every image and video the pages reference
-    src/design/pages/whats-new/template.html   the one page the design does not draw:
-                                        the Blog page's header, newsletter box and
-                                        footer around tools/design/whats-new.html
+    src/design/pages/<page>/template.html   the body, shared sections folded in
+    src/design/pages/<page>/page.css        every style the page uses, in order
+    src/design/pages/<page>/state.js        its logic class as an ES module
+    src/design/pages/<page>/meta.json       title, description, social card, JSON-LD
+    public/assets/site/*                    every image the pages reference, as WebP
 
 `node tools/design/build.mjs` then renders the pages into the site's HTML files.
+--partial skips design files that are not in <dir> instead of failing.
 
 Every change the site needs on top of the design (real links, the consent module
 in place of the design's localStorage flag, real blog posts and legal text in
@@ -23,81 +23,112 @@ place of the mock-ups, working forms) is a patch below that asserts how many
 times it matched, so a changed design fails loudly instead of quietly shipping a
 placeholder.
 """
+import html
+import json
 import os
 import re
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-if len(sys.argv) != 2:
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+if len(ARGS) != 1:
     sys.exit(__doc__)
-SRC = sys.argv[1]
-ASSETS_IN = os.path.join(SRC, 'site', 'assets')
-EXTRA_IN = os.path.join(ROOT, 'tools', 'design', 'extra-assets')
+SRC = ARGS[0]
+PARTIAL = '--partial' in sys.argv
+ASSETS_IN = os.path.join(SRC, 'images')
 ASSETS_OUT = os.path.join(ROOT, 'public', 'assets', 'site')
 PAGES_OUT = os.path.join(ROOT, 'src', 'design', 'pages')
 
-# design file -> page key. Terms.dc.html is not imported: it is the same layout
-# as Privacy.dc.html, which renders all three legal documents (tools/legal).
+# design file -> (page key, address). The key is also the utm_campaign its
+# sign-up links carry (src/design/links.js). Terms.dc.html is not imported: it
+# is the same layout as Privacy.dc.html, which renders every legal document
+# (tools/legal). HelpArticle and Post are templates rendered once per guide or
+# article (build.mjs).
 PAGES = {
-    'Main': 'home',
-    'Creators': 'creators',
-    'Pricing': 'pricing',
-    'Autopilot': 'autopilot',
-    'Pitch': 'pitch',
-    'Contact': 'contact',
-    'Blog': 'blog',
-    'Post': 'post',
-    'Privacy': 'legal',
-    'NotFound': 'notfound',
+    'Main': ('home', '/'),
+    'ProductGifting': ('product-gifting', '/product-gifting'),
+    'PaidCollaborations': ('paid-collaborations', '/paid-collaborations'),
+    'AffiliateMarketing': ('affiliate-marketing', '/affiliate-marketing'),
+    'CreatorDiscovery': ('creator-discovery', '/creator-discovery'),
+    'Autopilot': ('autopilot', '/autopilot'),
+    'Ecommerce': ('ecommerce', '/ecommerce'),
+    'Digital': ('digital-products', '/digital-products'),
+    'Services': ('experiences-services', '/experiences-services'),
+    'Shopify': ('integrations-shopify', '/integrations/shopify'),
+    'WooCommerce': ('integrations-woocommerce', '/integrations/woocommerce'),
+    'Squarespace': ('integrations-squarespace', '/integrations/squarespace'),
+    'Stripe': ('integrations-stripe', '/integrations/stripe'),
+    'ChatGPT': ('integrations-chatgpt', '/integrations/chatgpt'),
+    'Claude': ('integrations-claude', '/integrations/claude'),
+    'Beauty': ('industries-beauty', '/industries/beauty'),
+    'Fashion': ('industries-fashion', '/industries/fashion'),
+    'Fitness': ('industries-fitness', '/industries/fitness'),
+    'FoodBeverage': ('industries-food-beverage', '/industries/food-beverage'),
+    'Home': ('industries-home-living', '/industries/home-living'),
+    'Pets': ('industries-pets', '/industries/pets'),
+    'Baby': ('industries-baby-parenting', '/industries/baby-parenting'),
+    'Wellness': ('industries-wellness', '/industries/wellness'),
+    'Pricing': ('pricing', '/pricing'),
+    'Creators': ('creators', '/creators'),
+    'Pitch': ('pitch', '/pitch'),
+    'StrategyBuilder': ('strategy-builder', '/tools/influencer-marketing-strategy-builder'),
+    'Partnerships': ('partners', '/partners'),
+    'Contact': ('contact', '/contact'),
+    'Blog': ('blog', '/blog'),
+    'Post': ('post', None),
+    'HelpCentre': ('help', '/help'),
+    'HelpBrands': ('help-brands', '/help/brands'),
+    'HelpCreators': ('help-creators', '/help/creators'),
+    'HelpArticle': ('help-article', None),
+    'Privacy': ('legal', None),
+    'NotFound': ('notfound', '/404'),
 }
+# Sections the design keeps in their own file and places with <dc-import>.
+COMPONENTS = ['FinalCta', 'Integrations', 'SolutionSystem']
 
 APP_LOGIN = 'https://app.linkable.link/auth/login'
 APP_SIGNUP = 'https://app.linkable.link/auth/signup'
 APP_CREATOR_LOGIN = 'https://app.linkable.link/auth/login?as=creator'
-# Brands sign up in the app and connect Shopify after, not through the listing.
+# Brands sign up in the app and connect a store after, not through the listing.
 APP_BRAND_SIGNUP = 'https://app.linkable.link/auth/brand/sign-up'
+COOKIE_POLICY = '/legal/cookie-policy'
 
-# Routes of this site in place of the design's file names and placeholders.
-LINKS = {
+# The design's file names and placeholders -> this site's addresses.
+LINKS = {f'{name}.dc.html': path for name, (key, path) in PAGES.items() if path}
+LINKS.update({
     'Main.dc.html#start': APP_BRAND_SIGNUP,
-    'Main.dc.html': '/',
-    'Creators.dc.html': '/creators',
     'Pricing.dc.html#compare': '/pricing#compare',
-    'Pricing.dc.html': '/pricing',
-    'Blog.dc.html': '/blog',
-    'Contact.dc.html': '/contact',
-    'Autopilot.dc.html': '/autopilot',
-    'Pitch.dc.html': '/pitch',
-    'Privacy.dc.html#cookies': '/legal/cookie-policy',
+    'Privacy.dc.html#cookies': COOKIE_POLICY,
     'Privacy.dc.html': '/legal/privacy-policy',
     'Terms.dc.html': '/legal/terms-of-service',
+    '#cookies': '#cookie-settings',
     '#login': APP_LOGIN,
     '#signup': APP_BRAND_SIGNUP,
     '#start': APP_BRAND_SIGNUP,
-    '#facebook': 'https://www.facebook.com/profile.php?id=61571103328154',
-    '#instagram': 'https://www.instagram.com/linkable.link/',
-    '#linkedin': 'https://www.linkedin.com/company/joinlinkable/',
-}
-# The creators page signs creators up and logs them in as creators: the plain
-# log in is the brand one, whose only sign up is the brand trial.
-LINK_OVERRIDES = {'creators': {'#signup': APP_SIGNUP, '#join': APP_SIGNUP, '#login': APP_CREATOR_LOGIN},
-                  # Pitch is for creators too; its "Start pitching" buttons sign one up.
+})
+# The creators' pages sign creators up.
+LINK_OVERRIDES = {'creators': {'#signup': APP_SIGNUP, '#join': APP_SIGNUP, '#start': APP_SIGNUP, '#login': APP_CREATOR_LOGIN},
                   'pitch': {'#signup': APP_SIGNUP, '#start': APP_SIGNUP, '#login': APP_CREATOR_LOGIN}}
-# Pages whose design carries its own copy of every style: they get one whole
-# stylesheet each and do not load site.css.
-STANDALONE = {'home', 'pitch'}
+# The design writes the source tags into its sign-up links. links.js adds them
+# (and swaps in the campaign a visitor arrived with), so they come off here.
+UTM = re.compile(r'\?utm_source=website&(?:amp;)?utm_medium=cta&(?:amp;)?utm_campaign=[\w-]+')
 # The Pitch page's creator quotes and its "<name> sent a pitch" pop-up are
 # sample content in the design (the canvas notes say: replace with real quotes
 # and real sent pitches before it goes live). Off until they are real.
 PITCH_SAMPLES = False
-# On pages that have a #start section of their own, the hero buttons still mean
-# "start the trial"; the design only used the anchor as a placeholder.
+# The design sells a ChatGPT and a Claude integration ("connects through MCP").
+# Linkable has no such connection yet, so until it ships their two pages are not
+# built and every link, logo, plan row and sentence about them is left out.
+# Set to True and re-import to bring them all back.
+AI_ASSISTANTS = False
+ASSISTANT_PAGES = {'ChatGPT', 'Claude'}
 
 COOKIE_READ = "try { const c = window.localStorage.getItem('lk_cookie'); if (c) this.setState({ cookieDone: true }); } catch (e) {}"
-COOKIE_ACCEPT = "cookieAccept: () => { try { window.localStorage.setItem('lk_cookie', 'accepted'); } catch (e) {} this.setState({ cookieDone: true }); },"
+COOKIE_ACCEPT = "cookieAccept: () => { try { window.localStorage.setItem('lk_cookie', 'accepted'); } catch (e) {} this.setState({ cookieDone: true }); }"
 COOKIE_REJECT = "cookieReject: () => { try { window.localStorage.setItem('lk_cookie', 'rejected'); } catch (e) {} this.setState({ cookieDone: true }); }"
-FOOTER_LEGAL = '<a class="foot-a" href="/legal/terms-of-service" style="margin: 0">Terms of Service</a></span>'
+
 
 ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>'
 
@@ -193,37 +224,17 @@ def split(name):
 
 # ------------------------------------------------------------- page patches
 def home(body, logic):
-    # A stray </span> in the "Ella sent content for review" card; browsers
-    # ignore it, the renderer does not.
-    body = patch(body, '</em></span></span></span></div><div class="ms-me ms-a4">',
-                 '</em></span></span></div><div class="ms-me ms-a4">', label='stray span')
-    # The creator cards behind the niche chips: leave out any creator whose
-    # photo is not in the export, and any content thumbnail that is not,
-    # rather than show broken images.
-    start = logic.index('    const creatorList = [\n')
-    end = logic.index('\n    ];', start)
-    rows = logic[start:end].split('\n')
-    keep = []
-    for r in rows:
-        photo = re.search(r"photo: '/_blob/([a-f0-9]{32})'", r)
-        name = re.search(r"name: '([^']+)'", r)
-        if photo and photo.group(1) not in assets:
-            print('home: left out creator', name.group(1), '(photo not in the export)')
-            continue
-        gone = [i for i in re.findall(r"'/_blob/([a-f0-9]{32})'", r) if i not in assets]
-        for i in gone:
-            r = re.sub(r",? ?'/_blob/" + i + "'", '', r).replace("thumbs: [, ", 'thumbs: [')
-        if gone:
-            print('home: creator', name.group(1), 'without', len(gone), 'content thumbnails (not in the export)')
-        keep.append(r)
-    assert len(keep) >= 5, 'home: fewer than four creators left with photos'
-    logic = logic[:start] + '\n'.join(keep) + logic[end:]
+    # The "Combined" way of working has no page of its own; its link starts a trial.
+    logic = patch(logic, "more: '#start'", f"more: '{APP_BRAND_SIGNUP}'", label='combined card link')
     return body, logic
 
 
-def creators(body, logic):
-    # countUp() writes the figure straight into the DOM.
-    body = patch(body, '<span class="frn">', '<span class="frn" data-lk-own>', label='count-up')
+def pricing(body, logic):
+    # Pitch Pro has no trial of its own: only a Pitch Partner's link gives a free
+    # month (service-grpc pitch_partners.go, firstProTrialDays). The design's
+    # "30-day free trial" under it would have creators charged on day one.
+    logic = patch(logic, "(isB ? '14-day free trial' : '30-day free trial')",
+                  "(isB ? '14-day free trial' : (yearly ? 'Billed yearly' : 'Billed monthly'))", label='Pitch Pro trial')
     return body, logic
 
 
@@ -379,18 +390,24 @@ def post_links(body):
     return patch(body, f'<a class="btn btn-arrow" href="{APP_BRAND_SIGNUP}"', '<a class="btn btn-arrow" href="{{post.cta.href}}"', label='post cta link')
 
 
-PAGE_PATCHES = {'home': home, 'creators': creators, 'contact': contact,
+PAGE_PATCHES = {'home': home, 'pricing': pricing, 'contact': contact,
                 'blog': blog, 'post': post, 'legal': legal, 'pitch': pitch}
 # Patches that need the real links, so they run after the link mapping.
 LINK_PATCHES = {'post': post_links}
 
-# Since the 28 Oct 2026 design every page jumps to the top when it opens: the
-# canvas keeps the scroll of an artboard between visits. On the site that would
-# break links to a section (/pricing#compare, a post's contents) and the
-# browser's own back/forward scroll, so it is left out.
-TO_TOP = ("    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}\n"
-          "    const toTop = () => { try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {} };\n"
-          "    toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 60);\n")
+# Every page jumps to the top when it opens: the canvas keeps the scroll of an
+# artboard between visits. On the site that would break links to a section
+# (/pricing#compare, a post's contents) and the browser's own back/forward
+# scroll, so it is left out.
+TO_TOP = re.compile(r"\n *try \{ if \('scrollRestoration' in history\) history\.scrollRestoration = 'manual'; \} catch \(e\) \{\}"
+                    r"\n *const toTop = .*?\n *toTop\(\); requestAnimationFrame\(toTop\); setTimeout\(toTop, \d+\);", re.S)
+
+
+def scroll_to_top(logic, name):
+    out = TO_TOP.sub('', logic)
+    assert 'scrollRestoration' not in out and 'toTop' not in out, f'{name}: scroll to top block changed'
+    return out
+
 
 # Styles added on top of a page's own block, for content the mock-ups did not have.
 PAGE_CSS = {
@@ -440,127 +457,282 @@ FIXES = """
 """
 
 HEADER = (
-    '// Generated by tools/design/import.py from the design export; do not edit by hand.\n'
+    '// Generated by tools/design/import.py from the design canvas; do not edit by hand.\n'
     "import { DCLogic, pageData } from '../../runtime.js';\n"
     "import { copyLink, sendContact, subscribe } from '../../actions.js';\n"
     "import { acceptAll, consentChoice, rejectAll } from '../../../consent.js';\n\n"
 )
 
+
+# ------------------------------------------------------------------- images
+def load_sizes():
+    """The widest each image is drawn, in CSS pixels (tools/design/measure.mjs)."""
+    p = os.path.join(ROOT, 'tools', 'design', 'image-widths.json')
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+SIZES = load_sizes()
+images = {f.split('.')[0]: os.path.join(ASSETS_IN, f) for f in os.listdir(ASSETS_IN)}
+served = {}  # id -> {src, w, srcset}
+missing = set()
+
+
+POOL = ThreadPoolExecutor(max_workers=6)
+encoding = []
+
+
+def encode(im, w, out):
+    from PIL import Image
+    small = im if w == im.width else im.resize((w, max(1, round(im.height * w / im.width))), Image.LANCZOS)
+    small.save(out, 'WEBP', quality=84, method=4)
+
+
+def serve(i):
+    """Write image `i` for the web once and return how to reference it."""
+    if i in served:
+        return served[i]
+    if i not in images:
+        missing.add(i)
+        served[i] = {'src': f'/assets/site/{i}', 'w': 0, 'srcset': None}
+        return served[i]
+    src = images[i]
+    ext = src.rsplit('.', 1)[1].lower()
+    if ext not in ('jpg', 'jpeg', 'png', 'webp'):  # SVG and the rest as they are
+        shutil.copyfile(src, os.path.join(ASSETS_OUT, os.path.basename(src)))
+        served[i] = {'src': f'/assets/site/{os.path.basename(src)}', 'w': 0, 'srcset': None}
+        return served[i]
+    from PIL import Image
+    im = Image.open(src)
+    im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+    drawn = SIZES.get(i)
+    full = min(im.width, 1800, max(48, round(drawn * 2)) if drawn else 1800)
+    widths = sorted({full, *([800] if full > 1100 else [])})
+    names = {}
+    for w in widths:
+        names[w] = i + ('' if w == full else f'-{w}') + '.webp'
+        encoding.append(POOL.submit(encode, im, w, os.path.join(ASSETS_OUT, names[w])))
+    served[i] = {
+        'src': f'/assets/site/{names[full]}', 'w': full,
+        'srcset': ', '.join(f'/assets/site/{names[w]} {w}w' for w in widths) if len(widths) > 1 else None,
+        'sizes': f'(max-width: 760px) 100vw, {min(round(drawn), 900) if drawn else 900}px',
+    }
+    return served[i]
+
+
+BLOB = re.compile(r'/_blob/([a-f0-9]{32})')
+
+
+def with_images(text):
+    return BLOB.sub(lambda m: serve(m.group(1))['src'], text)
+
+
+def body_images(body):
+    """Static <img>s get their smaller copy and load late below the first screen."""
+    first = body.find('</section>')
+
+    def tag(m):
+        t = m.group(0)
+        i = BLOB.search(t)
+        add = ''
+        if i:
+            s = serve(i.group(1))
+            if s['srcset'] and 'srcset=' not in t:
+                add += f' srcset="{s["srcset"]}" sizes="{s["sizes"]}"'
+        if m.start() > first and 'loading=' not in t:
+            add += ' loading="lazy" decoding="async"'
+        return re.sub(r'^<img', '<img' + add, t)
+    return with_images(re.sub(r'<img\b[^>]*>', tag, body))
+
+
+# ------------------------------------------------------------ reading a page
+def read_design(name):
+    return open(os.path.join(SRC, name + '.dc.html'), encoding='utf-8').read()
+
+
+def split(name):
+    d = read_design(name)
+    cut = d.find('</helmet>')
+    styles = re.findall(r'<style[^>]*>(.*?)</style>', d[:cut], re.S)
+    body = d[cut + len('</helmet>'):d.find('<script type="text/x-dc"')]
+    body = body[:body.rfind('</x-dc>')].strip('\n')
+    logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', d, re.S).group(1).strip('\n')
+    assert logic.startswith('class Component extends DCLogic'), f'{name}: logic class not where expected'
+    return styles, body, logic
+
+
+def read_meta(name):
+    """The metadata the design carries between its seo markers."""
+    d = read_design(name)
+    m = re.search(r'<!-- seo:start.*?-->(.*?)<!-- seo:end -->', d, re.S)
+    assert m, f'{name}: no metadata block'
+    s = m.group(1)
+    get = lambda attr, key: html.unescape(re.search(rf'<meta {attr}="{key}" content="([^"]*)"', s).group(1))  # noqa: E731
+    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+    return {
+        'title': html.unescape(re.search(r'<title>(.*?)</title>', s).group(1)),
+        'description': get('name', 'description'),
+        'robots': get('name', 'robots'),
+        'ogTitle': get('property', 'og:title'),
+        'ogDescription': get('property', 'og:description'),
+        'ogImage': get('property', 'og:image').replace('https://www.linkable.link', ''),
+        'ogAlt': get('property', 'og:image:alt'),
+        'ld': json.loads(ld.group(1)) if ld else None,
+    }
+
+
+# The font each file loads for itself; FONTS above serves a woff2 copy instead.
+SATOSHI = re.compile(r'@font-face\{font-family:"Satoshi";src:url\("/_blob/[a-f0-9]{32}"\) format\("truetype"\);font-weight:300 900;font-style:normal;font-display:swap\}')
+
+
+def fold_components(name, body, styles):
+    """Put each <dc-import>ed section into the page. Its values live under a name
+    of their own, so nothing collides with the page's; its class joins state.js."""
+    classes, instances = {}, []
+
+    def place(m):
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+        comp = attrs.pop('name')
+        attrs.pop('hint-size', None)
+        assert comp in COMPONENTS, f'{name}: unknown section {comp}'
+        cstyles, cbody, clogic = split(comp)
+        own = re.findall(r'<style[^>]*>(.*?)</style>', cbody, re.S)
+        cbody = re.sub(r'<style[^>]*>.*?</style>\n?', '', cbody, flags=re.S)
+        assert '<sc-for' not in cbody and 'componentDidMount' not in clogic, f'{comp}: more than plain values'
+        if comp == 'FinalCta':
+            # The trial is 14 days for every brand that starts one (tracker row 243).
+            if '30-day free trial' in cbody:
+                cbody = patch(cbody, '30-day free trial', '14-day free trial', label='FinalCta trial length')
+        if comp not in classes:
+            styles.extend(own)
+            classes[comp] = clogic.replace('class Component extends DCLogic', f'class {comp} extends DCLogic')
+        slot = f'lk{comp}{len(instances)}'
+        instances.append((slot, comp, {k: html.unescape(v) for k, v in attrs.items()}))
+        return re.sub(r'\{\{\s*([\w.]+)\s*\}\}', lambda b: '{{' + slot + '.' + b.group(1) + '}}', cbody)
+    body = re.sub(r'<dc-import\b([^>]*)>\s*(?:</dc-import>)?', place, body)
+    return body, classes, instances
+
+
+def without_assistants(name, body, logic, styles):
+    """Take the ChatGPT and Claude integrations out of a page (AI_ASSISTANTS)."""
+    link = re.compile(r'<a\b[^>]*href="(?:ChatGPT|Claude)\.dc\.html"[^>]*>.*?</a>', re.S)
+    body = link.sub('', body)
+    # A plan-comparison row: drop the whole <div class="ct-r">.
+    while (i := body.find('<div class="ct-l">ChatGPT integration (MCP)')) >= 0 or (i := body.find('<div class="ct-l">Claude integration (MCP)')) >= 0:
+        start = body.rindex('<div class="ct-r">', 0, i)
+        depth, end = 0, start
+        for m in re.finditer(r'<div\b|</div>', body[start:]):
+            depth += 1 if m.group(0) != '</div>' else -1
+            if not depth:
+                end = start + m.end()
+                break
+        body = body[:start] + body[end:]
+    if name == 'Main':
+        body = re.sub(r'<span>\s*<img\b[^>]*alt="(?:ChatGPT|Claude)"[^>]*>\s*</span>', '', body)
+        # The scrolling strip repeats its logos (class int-dup, no alt) for the loop.
+        for i in set(re.findall(r'<img\b[^>]*src="/_blob/([a-f0-9]{32})"[^>]*alt="(?:ChatGPT|Claude)"', body)):
+            body = re.sub(rf'<img\b[^>]*src="/_blob/{i}"[^>]*>', '', body)
+        body = patch(body, 'Connect your store, payment platforms and AI assistants to streamline', 'Connect your store and payment platforms to streamline', label='home integrations text')
+    if name == 'Pricing':
+        logic = patch(logic, 'Connect your store, payment tools, ChatGPT and Claude.', 'Connect your store and payment tools.', label='pricing integrations text')
+    # The Integrations section's grid: four cells in place of six.
+    for n, s in enumerate(styles):
+        if '#integrations .in-strip' in s:
+            s = patch(s, 'grid-template-columns:repeat(6,minmax(0,1fr))!important;margin-top:48px', 'grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:48px', label='integrations grid')
+            styles[n] = s + '\n@media (max-width:900px){html body #integrations:not(.in-store) .in-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #integrations:not(.in-store) .in-cell{border-left:0!important;border-top:0!important}html body #integrations:not(.in-store):not(.in-dig) .in-cell:nth-child(even),html body #integrations.in-dig .in-cell:nth-child(1),html body #integrations.in-dig .in-cell:nth-child(3){border-left:1px solid #E8E6E1!important}html body #integrations:not(.in-store):not(.in-dig) .in-cell:nth-child(n+3),html body #integrations.in-dig .in-cell:nth-child(2),html body #integrations.in-dig .in-cell:nth-child(3){border-top:1px solid #E8E6E1!important}}\n'
+    left = re.findall(r'.{40}(?:ChatGPT|Claude|\bMCP\b).{30}', body + logic)
+    assert not left, f'{name}: still mentions the assistants: {left[:3]}'
+    return body, logic
+
+
 # --------------------------------------------------------------------- run
-assets = {f.split('.')[0]: os.path.join(ASSETS_IN, f) for f in os.listdir(ASSETS_IN)}
-# Images the export left out, cut from the founder's PDF print of the site
-# (tools/design/extra-assets/README.md). The export's own copy wins.
-for f in sorted(os.listdir(EXTRA_IN)):
-    if f.endswith('.jpg'):
-        assets.setdefault(f.split('.')[0], os.path.join(EXTRA_IN, f))
-VIDEO = '1db4202f667f59ea880dc6527a69d732'
-if os.path.exists(os.path.join(ASSETS_IN, 'demo-video.mp4')):  # the export renames the video
-    assets[VIDEO] = os.path.join(ASSETS_IN, 'demo-video.mp4')
-served = lambda i: 'demo-video.mp4' if i == VIDEO else os.path.basename(assets[i])  # noqa: E731
-shared = None
-# Since the 28 Oct 2026 design the font's block also holds the nav dropdown
-# styles (.nd-*); they follow the @font-face.
-SATOSHI = re.compile(r'^@font-face\{font-family:"Satoshi";src:url\("/_blob/[a-f0-9]{32}"\) format\("truetype"\);font-weight:300 900;font-style:normal;font-display:swap\}')
-used, missing = set(), set()
+shutil.rmtree(ASSETS_OUT, ignore_errors=True)
+os.makedirs(ASSETS_OUT)
 bodies = {}  # finished templates by page key; later pages borrow from the Blog page
-os.makedirs(PAGES_OUT, exist_ok=True)
+skipped = []
 
-for name, key in PAGES.items():
+for name, (key, address) in PAGES.items():
+    if name in ASSISTANT_PAGES and not AI_ASSISTANTS:
+        shutil.rmtree(os.path.join(PAGES_OUT, key), ignore_errors=True)
+        continue
+    if PARTIAL and not os.path.exists(os.path.join(SRC, name + '.dc.html')):
+        skipped.append(name)
+        continue
     styles, body, logic = split(name)
-    # Every page opens with the same Satoshi @font-face pointing at the export's
-    # .ttf; FONTS above serves a woff2 copy instead.
-    font = SATOSHI.match(styles[0])
-    assert font, f'{name}: first style block is not the Satoshi font'
-    styles = [styles[0][font.end():]] + styles[1:]
-    # Since the 21 Oct 2026 design the home page holds its own edited copies of
-    # both shared blocks, its page rules folded in, and lacks a few rules the
-    # other pages share (.ap2, .ways-pinned). Layering it over site.css would
-    # let those leak in, so it gets one whole stylesheet of its own instead.
-    # Pitch (28 Oct) is the same: its own nav and base styles, then 25 blocks
-    # of its own.
-    if key == 'home':
-        assert len(styles) == 3, f'{name}: expected the nav block and its own 2 style blocks, got {len(styles)}'
-    elif key not in STANDALONE:
-        assert len(styles) in (3, 4), f'{name}: expected 3 or 4 style blocks after the font, got {len(styles)}'
-        if shared is None:
-            shared = styles[:3]
-        for n in range(3):
-            assert styles[n] == shared[n], f'{name}: shared style block {n} differs from the other pages'
+    body, classes, instances = fold_components(name, body, styles)
+    if not AI_ASSISTANTS:
+        body, logic = without_assistants(name, body, logic, styles)
+    styles = [SATOSHI.sub('', s) for s in styles]
+    assert '/_blob/4ffc2a20e893d1ca298945ba7eb477bb' not in ''.join(styles), f'{name}: Satoshi block changed'
 
-    if 'componentDidMount' in logic:
-        logic = patch(logic, TO_TOP, '', label=f'{name} scroll to top')
-
+    named = set(re.findall(r'utm_campaign=([\w-]+)', body + logic))
+    assert named <= {key}, f'{name}: its links say {named}, this page is {key}'
+    body, logic = UTM.sub('', body), UTM.sub('', logic)
+    logic = scroll_to_top(logic, name)
     if key in PAGE_PATCHES:
         body, logic = PAGE_PATCHES[key](body, logic)
 
     links = dict(LINKS, **LINK_OVERRIDES.get(key, {}))
     for old, new in links.items():
         body = body.replace(f'href="{old}"', f'href="{new}"')
+        if old.endswith('.dc.html') or '.dc.html#' in old:
+            logic = logic.replace(f"'{old}'", f"'{new}'").replace(f'"{old}"', f'"{new}"')
     if key in LINK_PATCHES:
         body = LINK_PATCHES[key](body)
-    body = footer_whats_new(body, key)
     if key == 'post':
         body = post_newsletter(body, news_section(bodies['blog']))
     # Anchors left must point at an id on the same page.
-    for target in set(re.findall(r'href="#([\w-]+)"', body)):
+    for target in set(re.findall(r'href="#([\w-]+)"', body)) - {'cookie-settings'}:
         assert f'id="{target}"' in body, f'{name}: link to #{target} has no target on the page'
-    left = re.findall(r'href="([^"]*\.dc\.html[^"]*)"', body)
-    assert not left, f'{name}: unmapped links {left}'
-
-    # A way back to the cookie preferences, in the footer's own style.
-    body = patch(body, FOOTER_LEGAL,
-                 FOOTER_LEGAL.replace('</span>', '') + '<a class="foot-a" href="#cookie-settings" style="margin: 0">Cookie settings</a></span>',
-                 label=f'{name} cookie settings link')
+    left = re.findall(r'[\w]+\.dc\.html[^"\']*', body + logic)
+    assert not left, f'{name}: unmapped links {sorted(set(left))}'
+    assert '30-day' not in body + logic, f'{name}: still promises a 30-day trial'
 
     # Consent lives in src/consent.js (it also gates the tracking tags).
     logic = patch(logic, COOKIE_READ, 'if (consentChoice()) this.setState({ cookieDone: true });', label=f'{name} cookie read')
-    logic = patch(logic, COOKIE_ACCEPT, 'cookieAccept: () => { acceptAll(); this.setState({ cookieDone: true }); },', label=f'{name} cookie accept')
+    logic = patch(logic, COOKIE_ACCEPT, 'cookieAccept: () => { acceptAll(); this.setState({ cookieDone: true }); }', label=f'{name} cookie accept')
     logic = patch(logic, COOKIE_REJECT, 'cookieReject: () => { rejectAll(); this.setState({ cookieDone: true }); }', label=f'{name} cookie reject')
-    logic = patch(logic, 'class Component extends DCLogic', 'export class PageLogic extends DCLogic')
+    logic = patch(logic, 'class Component extends DCLogic', 'export class PageLogic extends DCLogic' if not instances else 'class Page extends DCLogic')
+    if instances:
+        logic += '\n\n' + '\n\n'.join(classes.values())
+        logic += '\n\n// The page with the values of the shared sections placed on it.\nexport class PageLogic extends Page {\n  renderVals() {\n    return {\n      ...super.renderVals(),\n'
+        logic += ''.join(f'      {slot}: new {comp}({json.dumps(props, ensure_ascii=False)}).renderVals(),\n' for slot, comp, props in instances)
+        logic += '    };\n  }\n}'
 
-    for i in re.findall(r'/_blob/([a-f0-9]{32})', body + logic):
-        (used if i in assets else missing).add(i)
-    blob = lambda m: '/assets/site/' + (served(m.group(1)) if m.group(1) in assets else m.group(1))  # noqa: E731
-    body = re.sub(r'/_blob/([a-f0-9]{32})', blob, body)
-    logic = re.sub(r'/_blob/([a-f0-9]{32})', blob, logic)
-
+    body, logic = body_images(body), with_images(logic)
     bodies[key] = body
     out = os.path.join(PAGES_OUT, key)
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, 'template.html'), 'w', encoding='utf-8').write(body + '\n')
-    open(os.path.join(out, 'state.js'), 'w', encoding='utf-8').write(HEADER + logic + '\n')
-    if key in STANDALONE:
-        # build.mjs reads the "standalone" marker and leaves site.css out.
-        open(os.path.join(out, 'page.css'), 'w', encoding='utf-8').write(
-            f'/* standalone: {name}.dc.html carries its own copy of every style, so this page does not load ../../site.css. */\n'
-            + FONTS + '\n/* --- nav dropdowns --- */' + styles[0]
-            + ''.join(f'\n/* --- design styles (block {n}) --- */' + s for n, s in enumerate(styles[1:], 1))
-            + PAGE_CSS.get(key, '') + FIXES)
-    else:
-        css = (styles[3] if len(styles) == 4 else '') + PAGE_CSS.get(key, '')
-        # The shared styles are imported here rather than linked beside this
-        # file: Vite emits a CSS chunk shared by several pages after the page's
-        # own, so linked separately the shared rules would win every tie the
-        # design meant this page's rules to win (Creators' phone paddings).
-        open(os.path.join(out, 'page.css'), 'w', encoding='utf-8').write(
-            "@import '../../site.css';\n"
-            f'/* {name}.dc.html: styles of this page only, after the shared ones as in the design. */' + css)
+    write = lambda f, t: open(os.path.join(out, f), 'w', encoding='utf-8').write(t)  # noqa: E731
+    write('template.html', body + '\n')
+    write('state.js', HEADER + logic + '\n')
+    write('page.css', f'/* Every style of {name}.dc.html, in the design\'s own order. */\n' + FONTS
+          + ''.join(f'\n/* --- block {n} --- */\n' + with_images(s).strip('\n') for n, s in enumerate(styles, 1))
+          + PAGE_CSS.get(key, '') + FIXES)
+    write('meta.json', json.dumps(dict(read_meta(name), key=key, url=address), ensure_ascii=False, indent=1) + '\n')
     print(f'wrote src/design/pages/{key}/ from {name}.dc.html')
 
-# What's new: its page.css and state.js are written by hand and stay as they are.
-open(os.path.join(PAGES_OUT, 'whats-new', 'template.html'), 'w', encoding='utf-8').write(
-    whats_new_page(bodies['blog'], open(os.path.join(ROOT, 'tools', 'design', 'whats-new.html'), encoding='utf-8').read()) + '\n')
-print('wrote src/design/pages/whats-new/template.html from Blog.dc.html and tools/design/whats-new.html')
+if 'blog' in bodies:
+    # What's new: its page.css and state.js are written by hand and stay as they are.
+    open(os.path.join(PAGES_OUT, 'whats-new', 'template.html'), 'w', encoding='utf-8').write(
+        whats_new_page(bodies['blog'], open(os.path.join(ROOT, 'tools', 'design', 'whats-new.html'), encoding='utf-8').read()) + '\n')
 
-open(os.path.join(ROOT, 'src', 'design', 'site.css'), 'w', encoding='utf-8').write(
-    FONTS + '\n/* --- nav dropdowns --- */' + shared[0]
-    + '\n/* --- design styles shared by every page (block 1) --- */' + shared[1]
-    + '\n/* --- design styles shared by every page (block 2) --- */' + shared[2] + FIXES)
+# What the handoff fixes for the whole site: the day the design was signed off
+# (sitemap lastmod), the words on each social card (og.mjs) and the metadata of
+# the Help Centre guides (build.mjs).
+seo = json.load(open(os.path.join(SRC, 'seo', 'seo-config.json'), encoding='utf-8'))
+json.dump({
+    'lastmod': seo['lastmod'],
+    'cards': {p['og_image'].rsplit('/', 1)[1]: {'title': p['card'][0], 'label': p['card'][1]} for p in seo['pages'] if p.get('card') and p.get('og_image')},
+    'guides': seo['help_guides'],
+}, open(os.path.join(ROOT, 'content', 'site.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-shutil.rmtree(ASSETS_OUT, ignore_errors=True)
-os.makedirs(ASSETS_OUT)
-for i in sorted(used):
-    shutil.copyfile(assets[i], os.path.join(ASSETS_OUT, served(i)))
-print(f'assets: {len(used)} copied to public/assets/site')
+for job in encoding:
+    job.result()
+total = sum(os.path.getsize(os.path.join(ASSETS_OUT, f)) for f in os.listdir(ASSETS_OUT))
+print(f'images: {len(served) - len(missing)} written, {total // 1024} KB')
+if skipped:
+    print(f'not in {SRC}, skipped: {", ".join(skipped)}')
 if missing:
-    print(f'referenced by the design but not in the export ({len(missing)}): {sorted(missing)}')
+    print(f'images missing ({len(missing)}): {" ".join(sorted(missing))}')
+    if not PARTIAL:
+        sys.exit(1)

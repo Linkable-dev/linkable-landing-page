@@ -28,25 +28,20 @@ const TRACKING = fs.readFileSync(path.join(ROOT, 'tools/design/tracking.html'), 
 // Link-preview cards rendered by tools/design/og.mjs (1200x630).
 const OG = (name) => ({ image: `/assets/og/${name}.jpg`, imageW: 1200, imageH: 630 });
 
-// Titles and descriptions carried over from the Framer pages these replace.
-const STATIC = [
-  { key: 'home', file: 'index.html', url: '/', title: 'Creator Marketing for Ecommerce Brands | Linkable', description: 'Run gifted, paid and affiliate creator campaigns in one place. Find relevant creators, manage collaborations, get content and track performance with Linkable.', ...OG('home') },
-  { key: 'creators', file: 'creators/index.html', url: '/creators', title: 'Brand Collaborations for Creators | Linkable', description: 'Discover gifted, paid and affiliate collaborations with ecommerce brands. Create content, promote products you love and earn through Linkable.', ...OG('creators') },
-  { key: 'pricing', file: 'pricing/index.html', url: '/pricing', title: 'Creator Marketing Pricing for Ecommerce Brands | Linkable', description: 'Explore Linkable pricing for ecommerce brands. Find creators and run gifted, paid and affiliate campaigns, with everything managed in one place.', ...OG('pricing') },
-  { key: 'autopilot', file: 'autopilot/index.html', url: '/autopilot', title: 'Autopilot: Creator Campaigns That Run Themselves | Linkable', description: 'Autopilot sets up your creator campaigns, sources and matches creators and keeps every collaboration moving, so your team doesn’t have to.', ...OG('autopilot') },
-  { key: 'pitch', file: 'pitch/index.html', url: '/pitch', title: 'Pitch Brands With AI: Land Brand Deals as a Creator | Linkable', description: 'Find brands worth pitching, get a pitch written for you and sent to the person who runs partnerships, with follow ups handled. Free for 10 pitches a month.', ...OG('pitch') },
-  { key: 'contact', file: 'contact/index.html', url: '/contact', title: 'Contact Linkable – Speak With the Team', description: 'Get in touch with the Linkable team for support, partnerships, or press inquiries. We usually reply within 24 hours.', ...OG('contact') },
-  { key: 'notfound', file: '404.html', url: '/404', title: 'Linkable – Page Not Found', description: 'The page you’re looking for doesn’t exist. Visit Linkable to discover creator campaigns for ecommerce brands.', robots: 'noindex', ...OG('home') },
-];
+// Every page the design draws at an address of its own. Its title, description,
+// social card and JSON-LD come from the design file (import.py, meta.json).
+// Pages without an address are templates: articles, guides, legal documents.
+const PAGES_DIR = path.join(ROOT, 'src/design/pages');
+const metaOf = (key) => readJson(path.join(PAGES_DIR, key, 'meta.json'), null);
+const SITE_FACTS = readJson(path.join(ROOT, 'content/site.json'), null);
+const FED = new Set(['blog']); // rendered with their content below
+const STATIC = fs.readdirSync(PAGES_DIR).sort().map(metaOf).filter((m) => m?.url && !FED.has(m.key))
+  .map((m) => ({ ...m, image: m.ogImage, imageAlt: m.ogAlt, imageW: 1200, imageH: 630, file: m.url === '/' ? 'index.html' : m.url === '/404' ? '404.html' : `${m.url.slice(1)}/index.html` }));
 
-// Absolute URLs use SITE (www.linkable.link). Until that domain serves this site,
-// vite.config.js rewrites asset and og:url origins to the deploying domain at
-// build time, or link previews would fetch images from Framer and get a 404.
-function head({ key, url, title, description, image, imageW, imageH, imageAlt = title, type = 'website', robots = 'max-image-preview:large', extra = '' }) {
+function head({ key, url, title, description, image, imageW, imageH, imageAlt = title, ogTitle = title, ogDescription = description, type = 'website', robots = 'index, follow, max-image-preview:large, max-snippet:-1', extra = '' }) {
   const canonical = SITE + url;
   const img = SITE + image;
-  // One stylesheet per page: page.css either carries every style (standalone:
-  // home, pitch) or imports site.css ahead of its own rules (import.py).
+  // One stylesheet per page: page.css carries every style (import.py).
   const css = [`/src/design/pages/${key}/page.css`, '/src/consent.css'];
   return `<!doctype html>
 <html lang="en" data-page="${key}">
@@ -64,13 +59,13 @@ function head({ key, url, title, description, image, imageW, imageH, imageAlt = 
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="${type}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(ogTitle)}">
+<meta property="og:description" content="${esc(ogDescription)}">
 <meta property="og:image" content="${img}">
 ${imageW ? `<meta property="og:image:width" content="${imageW}">\n<meta property="og:image:height" content="${imageH}">\n` : ''}<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:title" content="${esc(ogTitle)}">
+<meta name="twitter:description" content="${esc(ogDescription)}">
 <meta name="twitter:image" content="${img}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 ${extra}<link rel="preload" href="/assets/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -113,6 +108,7 @@ async function renderBody(key, data) {
 
 async function writePage(meta, data) {
   const body = await renderBody(meta.key, data);
+  if (meta.ld) meta = { ...meta, extra: (meta.extra || '') + ldScript(designLd(meta, compiled.get(meta.key).vals)) };
   if (STRUCTURED[meta.key]) meta = { ...meta, extra: (meta.extra || '') + ldScript(STRUCTURED[meta.key](compiled.get(meta.key).vals, meta)) };
   const json = data ? `<script type="application/json" id="lk-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '';
   const out = head(meta) + `<body>\n<div id="lk-root">\n${body}\n</div>\n${json}</body>\n</html>\n`;
@@ -126,7 +122,7 @@ async function writePage(meta, data) {
 // what the page itself shows (the values above), never written here: a price or
 // an answer that changes in the design changes here on the next build. Blog
 // posts add their own (BlogPosting, FAQPage) in buildBlog.
-const ldScript = (ld) => (ld.length ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : '');
+const ldScript = (ld) => (ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : '');
 const ORG = {
   '@type': 'Organization',
   '@id': SITE + '/#organization',
@@ -137,6 +133,17 @@ const ORG = {
   // The profiles the footer links to (tools/design/import.py, LINKS).
   sameAs: ['https://www.instagram.com/linkable.link/', 'https://www.linkedin.com/company/joinlinkable/', 'https://www.facebook.com/profile.php?id=61571103328154'],
 };
+// The graph the design file carries, with the questions as the page shows them
+// (US dollars, see TZ above), so the two cannot disagree.
+function designLd(meta, vals) {
+  const ld = structuredClone(meta.ld);
+  for (const node of ld['@graph'] || [ld]) {
+    if (![].concat(node['@type']).includes('FAQPage')) continue;
+    if (!vals.faqs?.length) throw new Error(`${meta.key}: FAQ data without questions on the page`);
+    node.mainEntity = faqLd(vals)[0].mainEntity;
+  }
+  return ld;
+}
 // The page's FAQ section. Every answer is on the page (one open, the rest a
 // click away), in the page's own words.
 const faqLd = (vals) => (vals.faqs?.length
@@ -157,38 +164,24 @@ const STRUCTURED = {
     },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: WHATS_NEW.heading, item: SITE + meta.url }] },
   ],
-  home: (vals, meta) => [
-    { '@context': 'https://schema.org', ...ORG, description: meta.description },
-    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: 'Linkable', url: SITE + '/', publisher: { '@id': ORG['@id'] }, inLanguage: 'en-GB' },
-    ...faqLd(vals),
-  ],
-  creators: (vals) => faqLd(vals),
-  pricing: (vals, meta) => [
-    {
-      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Linkable', url: SITE + meta.url, description: meta.description,
-      applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG['@id'] },
-      offers: vals.plans.map((p) => ({ '@type': 'Offer', name: p.name, description: [p.blurb, ...p.features].join(' '), price: amount(p.shown), priceCurrency: vals.curName, url: SITE + meta.url })),
-    },
-    ...faqLd(vals),
-  ],
-  pitch: (vals, meta) => [
-    {
-      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Linkable Pitch', url: SITE + meta.url, description: meta.description,
-      applicationCategory: 'BusinessApplication', operatingSystem: 'Web', publisher: { '@id': ORG['@id'] },
-      offers: [
-        // US dollars, as on every static page (TZ above); this page's values name the currency only in words.
-        { '@type': 'Offer', name: 'Free', price: amount(vals.freePrice), priceCurrency: 'USD', url: SITE + meta.url },
-        { '@type': 'Offer', name: 'Pitch Pro', price: amount(vals.proPrice), priceCurrency: 'USD', url: SITE + meta.url },
-      ],
-    },
-    ...faqLd(vals),
-  ],
 };
 
 export async function buildStatic() {
   for (const meta of STATIC) await writePage(meta);
+  buildSitemap();
   await buildLlms();
   return STATIC.length;
+}
+
+// The design's pages and the guides, dated the day the design was signed off.
+// The blog, what's new and legal tools keep their own lines (updated in place).
+function buildSitemap() {
+  const file = path.join(ROOT, 'public/sitemap.xml');
+  const ours = [...STATIC.filter((m) => !/noindex/.test(m.robots)).map((m) => m.url), '/blog', ...SITE_FACTS.guides.map((g) => g.url.replace(SITE, ''))];
+  const locs = new Set(ours.map((u) => SITE + u));
+  const theirs = fs.readFileSync(file, 'utf8').split('\n').filter((l) => /<url>/.test(l) && !locs.has(l.match(/<loc>(.*?)<\/loc>/)[1]));
+  const line = (u) => `  <url><loc>${SITE}${u}</loc><lastmod>${SITE_FACTS.lastmod}</lastmod></url>`;
+  fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...ours.sort((a, b) => a.split('/').length - b.split('/').length || (a < b ? -1 : 1)).map(line), ...theirs].join('\n')}\n</urlset>\n`);
 }
 
 /* -------------------------------------------------------------- llms.txt */
@@ -425,7 +418,7 @@ export async function buildLegal() {
 }
 
 /* ------------------------------------------------------------------- cli */
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const what = process.argv[2] || 'all';
   if (what === 'all' || what === 'static') console.log(`static pages: ${await buildStatic()}`);
   if (what === 'all' || what === 'blog') console.log(`blog posts: ${await buildBlog()} (+ index)`);

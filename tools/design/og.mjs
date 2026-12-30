@@ -1,14 +1,13 @@
-// Renders the link-preview images (Open Graph / Twitter cards) from the built
-// pages themselves, so a shared link shows the page as designed.
+// Draws the link-preview cards (Open Graph / Twitter, 1200x630) from the words
+// in content/site.json, one per page of the design.
 //
-//   npm run build && npx vite preview --port 4173 &
-//   node tools/design/og.mjs [http://localhost:4173]
+//   node tools/design/og.mjs            every card
+//   OG_ONLY=home,pricing node tools/design/og.mjs
 //
-// Writes public/assets/og/<name>.jpg at 1200x630, the size every major
-// platform (Slack, LinkedIn, X, Facebook, iMessage) shows full width. Pages with
-// a visual hero are shot as they look, with the header reduced to the logo; the
-// rest get a title card: the page's own heading block, centred. Re-run it when a
-// hero changes. Blog posts use their own hero photo and need nothing from here.
+// Writes public/og/<page>.png and the Organization logo the structured data
+// names (public/images/linkable-logo.png). Blog posts use their own photo.
+// The three pages the design has no card for (what's new, the cookie policy and
+// /bot) are added below.
 //
 // Needs Playwright with Chrome, which is not a dependency of this repo (CI never
 // runs this). Point PLAYWRIGHT at an installed copy if `playwright` does not resolve.
@@ -19,64 +18,48 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const OUT = path.join(ROOT, 'public/assets/og');
-const BASE = process.argv[2] || 'http://localhost:4173';
+const OUT = path.join(ROOT, 'public/og');
 const { chromium } = await import(process.env.PLAYWRIGHT ? pathToFileURL(process.env.PLAYWRIGHT).href : 'playwright');
+const { cards } = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
+const CARDS = {
+  ...cards,
+  'whats-new.png': { title: 'What’s new at Linkable.', label: 'Product updates' },
+  'legal-cookie-policy.png': { title: 'Cookie Policy', label: 'Linkable' },
+  'bot.png': { title: 'LinkableBot', label: 'Our web crawler' },
+};
+const data = (f, type) => `data:${type};base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')}`;
+const LOGO_ID = '80b30529819b26dcb496aacb1e20a743';
+const logoFile = fs.readdirSync(path.join(ROOT, 'public/assets/site')).find((f) => f.startsWith(LOGO_ID));
+const logo = data(`public/assets/site/${logoFile}`, logoFile.endsWith('.svg') ? 'image/svg+xml' : 'image/webp');
+const font = data('public/assets/fonts/satoshi-variable.woff2', 'font/woff2');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export const CARDS = [
-  { name: 'home', path: '/index.html', mode: 'hero' },
-  { name: 'creators', path: '/creators/index.html', mode: 'hero' },
-  { name: 'autopilot', path: '/autopilot/index.html', mode: 'hero' },
-  { name: 'pitch', path: '/pitch/index.html', mode: 'hero' },
-  { name: 'contact', path: '/contact/index.html', mode: 'hero' },
-  { name: 'pricing', path: '/pricing/index.html', mode: 'title' },
-  { name: 'blog', path: '/blog/index.html', mode: 'title' },
-  { name: 'whats-new', path: '/whats-new/index.html', mode: 'title' },
-  { name: 'privacy-policy', path: '/legal/privacy-policy/index.html', mode: 'title' },
-  { name: 'terms-of-service', path: '/legal/terms-of-service/index.html', mode: 'title' },
-  { name: 'cookie-policy', path: '/legal/cookie-policy/index.html', mode: 'title' },
-  { name: 'bot', path: '/bot/index.html', mode: 'title' },
-];
+const html = ({ title, label }) => `<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Satoshi;src:url(${font}) format('woff2');font-weight:300 900}
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#FFFEFB;font-family:Satoshi,sans-serif;color:#222222;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
+img{height:40px;width:auto;align-self:flex-start}h1{margin:0;max-width:980px;font-size:84px;line-height:1.05;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
+.l{font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#666563;margin-bottom:24px}
+.b{display:flex;justify-content:space-between;border-top:1px solid #E8E6E1;padding-top:26px;font-size:24px;color:#666563}
+</style><img src="${logo}"><div><div class="l">${esc(label)}</div><h1>${esc(title)}</h1></div><div class="b"><span>Creator marketing, built for growth.</span><span>linkable.link</span></div>`;
 
-// 1440 wide is the layout the design was drawn at; 756 keeps the 1.91:1 ratio.
-const W = 1440, H = 756;
-const COMMON = `
-  header .nav > :not(:first-child) { visibility: hidden !important; }
-  header { position: static !important; backdrop-filter: none !important; }
-  .cookie-bar, footer, .ps-progress { display: none !important; }
-  #lk-root > div > section:not(#top), #lk-root > div > div:not(:has(#top)) { display: none !important; }
-`;
-const HERO = `#top { min-height: ${H - 68}px; }`;
-// Title card: the heading block of #top (eyebrow, h1, lede), centred over the
-// dashed rings of the home hero.
-const TITLE = `
-  #top { position: relative; overflow: hidden; min-height: ${H - 68}px; display: flex; flex-direction: column; justify-content: center; padding: 0 0 68px !important; }
-  #top > .wrap ~ *, #top > .wrap:first-child > h1 ~ div, #top .lg-layout { display: none !important; }
-  #top > .wrap:first-child { position: relative; z-index: 1; }
-  #top h1 { font-size: 76px !important; }
-  #top p { font-size: 24px !important; max-width: 780px !important; }
-`;
-const RINGS = [1240, 880].map((d) => `<div class="ring" style="width: ${d}px; height: ${d}px; left: 50%; top: 50%; transform: translate(-50%, -50%)"></div>`).join('');
-
-const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] });
-const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-// A stored choice keeps the cookie bar away.
-await ctx.addInitScript(() => localStorage.setItem('lk-consent', JSON.stringify({ version: 1, at: Date.now(), analytics: false, marketing: false })));
-const page = await ctx.newPage();
-fs.mkdirSync(OUT, { recursive: true });
-// OG_ONLY=whats-new renders that card alone and leaves the others as they are.
 const only = (process.env.OG_ONLY || '').split(',').filter(Boolean);
-for (const c of CARDS.filter((x) => !only.length || only.includes(x.name))) {
-  await page.goto(BASE + c.path, { waitUntil: 'networkidle' });
-  await page.addStyleTag({ content: COMMON + (c.mode === 'hero' ? HERO : TITLE) });
-  if (c.mode === 'title') await page.evaluate((rings) => document.getElementById('top').insertAdjacentHTML('afterbegin', rings), RINGS);
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+fs.mkdirSync(OUT, { recursive: true });
+let n = 0;
+for (const [file, card] of Object.entries(CARDS)) {
+  if (only.length && !only.includes(file.replace('.png', ''))) continue;
+  await page.setContent(html(card));
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(500);
-  const png = path.join(OUT, c.name + '.png');
-  await page.screenshot({ path: png, clip: { x: 0, y: 0, width: W, height: H } });
-  const jpg = path.join(OUT, c.name + '.jpg');
-  execFileSync('magick', [png, '-resize', '1200x630', '-strip', '-quality', '88', '-sampling-factor', '4:4:4', jpg]);
-  fs.rmSync(png);
-  console.log('wrote', path.relative(ROOT, jpg), Math.round(fs.statSync(jpg).size / 1024) + ' KB');
+  await page.screenshot({ path: path.join(OUT, file) });
+  n++;
 }
 await browser.close();
+console.log(`${n} cards in public/og`);
+
+if (!only.length) {
+  fs.mkdirSync(path.join(ROOT, 'public/images'), { recursive: true });
+  const out = path.join(ROOT, 'public/images/linkable-logo.png');
+  execFileSync('magick', ['-background', 'none', '-density', '600', path.join(ROOT, 'public/assets/site', logoFile), '-resize', '791x', out]);
+  console.log('logo', execFileSync('magick', ['identify', '-format', '%wx%h', out]).toString());
+}

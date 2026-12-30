@@ -6,7 +6,7 @@ import { readdirSync, statSync, existsSync } from 'node:fs';
 function findPages(dir, base = '') {
   const pages = {};
   for (const name of readdirSync(dir)) {
-    if (['node_modules', 'dist', 'public', 'src', 'tools', '.git'].includes(name)) continue;
+    if (['node_modules', 'dist', 'public', 'src', '.git'].includes(name)) continue;
     const full = resolve(dir, name);
     if (statSync(full).isDirectory()) Object.assign(pages, findPages(full, base ? `${base}/${name}` : name));
   }
@@ -31,34 +31,9 @@ function cleanUrls() {
   };
 }
 
-// Link previews need absolute image URLs, and they must load from a domain
-// that serves this build. The pages are written for https://www.linkable.link,
-// which still serves the Framer site, so its /assets/... paths 404 there and
-// previews show an empty box. Asset URLs and og:url are therefore rewritten at
-// build time to ORIGIN: SITE_ORIGIN if set, else the project's vercel.app
-// domain, which keeps serving this site before and after the domain switch.
-// (Vercel's VERCEL_PROJECT_PRODUCTION_URL was tried first; on this project it
-// did not produce a working origin.) Once www.linkable.link points here, set
-// SITE_ORIGIN=https://www.linkable.link on the Vercel project to switch the
-// rewrite off. Canonical links stay on www.linkable.link throughout: that is
-// the address search engines should keep.
-const ORIGIN = (process.env.SITE_ORIGIN || 'https://linkable-landing-page.vercel.app').replace(/\/$/, '');
-
-function assetOrigin() {
-  return {
-    name: 'asset-origin',
-    transformIndexHtml(html) {
-      if (ORIGIN === 'https://www.linkable.link') return html;
-      return html
-        .replaceAll('https://www.linkable.link/assets/', ORIGIN + '/assets/')
-        .replace(/(<meta property="og:url" content=")https:\/\/www\.linkable\.link/, '$1' + ORIGIN);
-    },
-  };
-}
-
 export default defineConfig({
   appType: 'mpa',
-  plugins: [cleanUrls(), assetOrigin()],
+  plugins: [cleanUrls()],
   build: {
     rollupOptions: { input: findPages(__dirname) },
   },

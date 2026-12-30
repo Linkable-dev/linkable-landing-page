@@ -1,0 +1,199 @@
+{
+ "title": "Influencer & Affiliate Marketing for Squarespace | Linkable",
+ "description": "Connect Squarespace with Linkable to recruit creators, manage product gifting, build affiliate partnerships and grow your business.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Influencer & Affiliate Marketing for Squarespace | Linkable",
+ "ogDescription": "Recruit creators and build affiliate partnerships for your Squarespace business.",
+ "ogImage": "/og/integrations-squarespace.png",
+ "ogAlt": "Linkable · Grow your Squarespace business with creators.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 York Road",
+     "addressLocality": "London",
+     "postalCode": "SE1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/integrations/squarespace#webpage",
+    "url": "https://www.linkable.link/integrations/squarespace",
+    "name": "Influencer & Affiliate Marketing for Squarespace | Linkable",
+    "description": "Connect Squarespace with Linkable to recruit creators, manage product gifting, build affiliate partnerships and grow your business.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/integrations-squarespace.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/integrations/squarespace#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mentions": {
+     "@type": "SoftwareApplication",
+     "name": "Squarespace",
+     "url": "https://www.squarespace.com"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Does Linkable integrate directly with Squarespace?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Linkable connects directly to your Squarespace store, so your products and creator-driven sales are available in your campaigns."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I connect my Squarespace store?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Create a Linkable account, go to your integration settings and connect your Squarespace store."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I run product gifting campaigns?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Choose the products you want to gift, set your requirements and invite creators or let them apply."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I run an affiliate programme for my Squarespace business?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Each creator gets a personal link, and Linkable attributes the sales they drive and calculates their commission."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I combine gifting, fixed fees and commissions?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can offer a gifted product, a fixed fee and affiliate commission in a single collaboration."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I work with my existing creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Invite the creators you already work with and manage them alongside new partners on the free plan."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I reuse creator-generated content?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You agree usage rights with each creator as part of the collaboration, and Linkable keeps a record of what was agreed."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I get started for free?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You can connect your store and manage your own creators on the free plan. Paid plans start at £99 per month, following a 14-day free trial, and include creator discovery and recruitment."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/integrations/squarespace#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Integrations"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Squarespace",
+      "item": "https://www.linkable.link/integrations/squarespace"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "integrations-squarespace",
+ "url": "/integrations/squarespace"
+}

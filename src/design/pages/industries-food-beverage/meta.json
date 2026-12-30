@@ -1,0 +1,186 @@
+{
+ "title": "Food & Beverage Influencer Marketing | Linkable",
+ "description": "Find food and drink influencers, send tasting boxes, commission recipe content and track creator-driven sales with Linkable.",
+ "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+ "ogTitle": "Food & Beverage Influencer Marketing | Linkable",
+ "ogDescription": "Find food and drink creators and track the sales they drive.",
+ "ogImage": "/og/industries-food-beverage.png",
+ "ogAlt": "Linkable · Find food and beverage influencers.",
+ "ld": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Organization",
+    "@id": "https://www.linkable.link/#organization",
+    "name": "Linkable",
+    "legalName": "Linkable Ltd",
+    "url": "https://www.linkable.link/",
+    "logo": {
+     "@type": "ImageObject",
+     "@id": "https://www.linkable.link/#logo",
+     "url": "https://www.linkable.link/images/linkable-logo.png",
+     "width": 791,
+     "height": 120,
+     "caption": "Linkable"
+    },
+    "description": "Linkable is an AI-powered creator and influencer marketing platform that helps brands discover, recruit and collaborate with creators through product gifting, paid collaborations and affiliate partnerships.",
+    "email": "contact@linkable.link",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "10 York Road",
+     "addressLocality": "London",
+     "postalCode": "SE1 7ND",
+     "addressCountry": "GB"
+    },
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@linkable.link",
+      "url": "https://www.linkable.link/contact",
+      "availableLanguage": "en"
+     }
+    ],
+    "sameAs": [
+     "https://www.instagram.com/linkable.link/",
+     "https://www.linkedin.com/company/joinlinkable/",
+     "https://www.facebook.com/profile.php?id=61571103328154",
+     "https://apps.shopify.com/linkable-1"
+    ]
+   },
+   {
+    "@type": "WebSite",
+    "@id": "https://www.linkable.link/#website",
+    "url": "https://www.linkable.link/",
+    "name": "Linkable",
+    "description": "Creator & influencer marketing platform",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    },
+    "inLanguage": "en"
+   },
+   {
+    "@type": [
+     "WebPage",
+     "FAQPage"
+    ],
+    "@id": "https://www.linkable.link/industries/food-beverage#webpage",
+    "url": "https://www.linkable.link/industries/food-beverage",
+    "name": "Food & Beverage Influencer Marketing | Linkable",
+    "description": "Find food and drink influencers, send tasting boxes, commission recipe content and track creator-driven sales with Linkable.",
+    "isPartOf": {
+     "@id": "https://www.linkable.link/#website"
+    },
+    "inLanguage": "en",
+    "primaryImageOfPage": {
+     "@type": "ImageObject",
+     "url": "https://www.linkable.link/og/industries-food-beverage.png",
+     "width": 1200,
+     "height": 630
+    },
+    "breadcrumb": {
+     "@id": "https://www.linkable.link/industries/food-beverage#breadcrumb"
+    },
+    "about": {
+     "@id": "https://www.linkable.link/#software"
+    },
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How do I find food and drink influencers?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Search Linkable’s creator database by niche, country, platform and audience size, or publish a campaign and let food creators apply to work with you."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I send tasting boxes to creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Launch a gifting campaign with the products you want to send. Linkable collects shipping details and tracks each delivery."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What content works for food and beverage brands?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Recipe videos, taste tests, pairing ideas and what I eat in a day content perform well. Agree formats and timings before each collaboration starts."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I work with creators on recipe development?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Paid collaborations let you agree a fee, deliverables and usage rights, so recipes and photography can be reused on your website and packaging."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I promote alcoholic drinks with creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can, provided you follow local advertising rules. Target creators whose audiences are of legal drinking age and include the rules in your campaign brief."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do I track sales from food creators?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Give each creator a personal link with an automatic audience discount and every order they drive is attributed to them."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How much does Linkable cost?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can manage your existing creators for free. Paid plans start at £99 per month and include a 14-day free trial to discover and recruit new creators."
+      }
+     }
+    ]
+   },
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.linkable.link/#software",
+    "name": "Linkable",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Creator & influencer marketing",
+    "operatingSystem": "Web browser",
+    "url": "https://www.linkable.link/",
+    "description": "Linkable helps brands discover, recruit and collaborate with creators, and manage product gifting, paid collaborations, affiliate programmes, content, sales tracking and creator payments in one place.",
+    "publisher": {
+     "@id": "https://www.linkable.link/#organization"
+    }
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://www.linkable.link/industries/food-beverage#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.linkable.link/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Industries"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Food & beverage",
+      "item": "https://www.linkable.link/industries/food-beverage"
+     }
+    ]
+   }
+  ]
+ },
+ "key": "industries-food-beverage",
+ "url": "/industries/food-beverage"
+}
