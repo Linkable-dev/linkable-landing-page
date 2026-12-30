@@ -1,0 +1,11 @@
+/* What's new is not in the design: its few styles, in the design's own values.
+   import.py puts them after the Blog page's (whats-new/page.css). */
+.wn-month + .wn-month{margin-top:64px}
+.wn-month-h{margin:0;padding-bottom:20px;font-size:26px;line-height:1.2;letter-spacing:-0.02em;font-weight:500;color:#222222}
+.wn-item{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;padding:28px 0;border-top:1px solid #E8E6E1;scroll-margin-top:96px}
+.wn-month .wn-item:last-child{border-bottom:1px solid #E8E6E1}
+.wn-date{padding-top:5px;font-size:14.5px;line-height:1.4;color:#666563}
+.wn-title{margin:0;font-size:22px;line-height:1.25;letter-spacing:-0.02em;font-weight:500;color:#222222}
+.wn-text{margin:8px 0 0;max-width:620px;font-size:16px;line-height:1.6;color:#666563}
+.wn-empty{padding:56px 24px;border-radius:28px;background:#F6F4EF;border:1px solid #E8E6E1;text-align:center;font-size:18px;line-height:1.55;color:#666563}
+@media (max-width: 620px){.wn-item{grid-template-columns:minmax(0,1fr);gap:6px;padding:24px 0}.wn-date{padding-top:0}.wn-month + .wn-month{margin-top:48px}}
