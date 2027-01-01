@@ -294,6 +294,15 @@
    "url": "https://www.linkable.link/help/creators/getting-paid",
    "robots": "index, follow",
    "schema": "TechArticle + BreadcrumbList"
+  },
+  {
+   "slug": "connect-assistants",
+   "audience": "brands",
+   "title": "Connecting ChatGPT and Claude | Linkable Help Centre",
+   "description": "Use Linkable from ChatGPT or Claude: find creators, prepare campaigns and read your results in conversation.",
+   "url": "https://www.linkable.link/help/brands/connect-assistants",
+   "robots": "index, follow",
+   "schema": "TechArticle + BreadcrumbList"
   }
  ]
 }

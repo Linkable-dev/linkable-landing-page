@@ -1133,6 +1133,11 @@ html body .m-scroll>:last-child{border-bottom:0!important}
 .hc-steps,.hc-steps>li{list-style:none}
 html body .hc-steps>li{padding-left:0}
 .hc-steps>li::before{content:none!important}
+html body .hc-body h2.hc-fixh{margin:48px 0 0}
+.hc-fix{margin-top:24px}
+.hc-fix h3{margin:0;font-size:17px;line-height:1.4;font-weight:500;color:#222222}
+.hc-fix p{margin:6px 0 0}
+.hc-steps p,.hc-fix p{overflow-wrap:anywhere}
 
 /* --- fixes on top of the design --------------------------------------------- */
 /* The featured review rides a scroll-driven entry animation; the design's

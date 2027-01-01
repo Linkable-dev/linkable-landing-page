@@ -297,13 +297,20 @@ def help_centre(body, logic):
     logic = between(logic, "    const B = [cs + '1,000'", "const on = '#FFFFFF', off = 'transparent', sh = '0 1px 3px rgba(35,35,35,.12)';\n", '', 'help leftovers')
     logic = between(logic, '      asBrand: () =>', 'reset: () => this.setState({ sent: false }),\n', '', 'help leftovers 2')
     body = body.replace(' onClick="{{r.go}}"', '')
+    # Each guide has its own date, and ours can end with what to do when stuck.
+    body = body.replace('<p class="hc-upd">Last updated 28 December 2026</p>', '<sc-if value="{{art.hasHelp}}" hint-placeholder-val="{{ false }}"><h2 class="hc-fixh">If something isn’t working</h2><sc-for list="{{art.help}}" as="x" hint-placeholder-count="6"><div class="hc-fix"><h3>{{x.h}}</h3><p>{{x.p}}</p></div></sc-for></sc-if><p class="hc-upd">Last updated {{art.updated}}</p>')
     return body, logic
+
+
+def own_guides():
+    """Guides the design doesn't have, written by us."""
+    return json.load(open(os.path.join(ROOT, 'tools', 'design', 'own-guides.json'), encoding='utf-8'))
 
 
 def write_guides():
     """src/design/guides.js: the guides as the design wrote them. Its boxes that
     say "Screenshot placeholder" are left out until there are screenshots."""
-    text = json.dumps([dict(g, hasShot=False, shot='') for g in GUIDES['all']], ensure_ascii=False, indent=1)
+    text = json.dumps([dict({'help': [], 'updated': '28 December 2026'}, **g, hasHelp=bool(g.get('help')), hasShot=False, shot='') for g in GUIDES['all'] + own_guides()], ensure_ascii=False, indent=1)
     # Prices follow the visitor's currency, as on every other page.
     text, n = re.subn(r'€(?=\d)', '${cs}', text)
     assert n == 3 and '`' not in text, f'guides: {n} prices'
@@ -479,6 +486,11 @@ PAGE_CSS = {
 .hc-steps,.hc-steps>li{list-style:none}
 html body .hc-steps>li{padding-left:0}
 .hc-steps>li::before{content:none!important}
+html body .hc-body h2.hc-fixh{margin:48px 0 0}
+.hc-fix{margin-top:24px}
+.hc-fix h3{margin:0;font-size:17px;line-height:1.4;font-weight:500;color:#222222}
+.hc-fix p{margin:6px 0 0}
+.hc-steps p,.hc-fix p{overflow-wrap:anywhere}
 """,
     'partners': """
 .pt-creators{margin:32px 0 0;font-size:16px;line-height:1.55;color:#666563}
@@ -884,7 +896,10 @@ json.dump({
     'lastmod': seo['lastmod'],
     'cards': {p['og_image'].rsplit('/', 1)[1]: {'title': p['card'][0], 'label': p['card'][1]} for p in seo['pages'] if p.get('card') and p.get('og_image') and (AI_ASSISTANTS or p['file'] not in ASSISTANT_PAGES)},
     # Two guides share a name; the creators' one says so in its title.
-    'guides': [dict(g, title='Getting started for creators | Linkable Help Centre') if g['slug'] == 'creator-start' else g for g in seo['help_guides']],
+    'guides': [dict(g, title='Getting started for creators | Linkable Help Centre') if g['slug'] == 'creator-start' else g for g in seo['help_guides']] + [{
+        'slug': g['slug'], 'audience': g['aud'], 'title': f"{g['t']} | Linkable Help Centre", 'description': g['s'],
+        'url': f"https://www.linkable.link/help/{g['aud']}/{g['slug']}", 'robots': 'index, follow', 'schema': 'TechArticle + BreadcrumbList',
+    } for g in own_guides()],
 }, open(os.path.join(ROOT, 'content', 'site.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 for job in encoding:
