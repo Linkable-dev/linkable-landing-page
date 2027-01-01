@@ -2,6 +2,8 @@
 // The Help Centre guides; `cs` is the currency sign prices are shown in.
 export const guides = (cs) => [
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "getting-started",
   "aud": "brands",
   "t": "Getting started with Linkable",
@@ -28,15 +30,18 @@ export const guides = (cs) => [
     "p": "Connect your store, launch your first campaign or start discovering creators."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "connect-store",
    "first-campaign",
    "find-creators"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "connect-store",
   "aud": "brands",
   "t": "Connecting your store",
@@ -63,15 +68,18 @@ export const guides = (cs) => [
     "p": "Gifting orders, audience discounts and sales attribution now run through your connected store. You can also use Linkable without connecting a store."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "first-campaign",
    "product-gifting",
    "sales-commissions"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "first-campaign",
   "aud": "brands",
   "t": "Creating your first campaign",
@@ -98,15 +106,18 @@ export const guides = (cs) => [
     "p": "Review the details and publish. Creators can now apply, and you can invite creators directly."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "find-creators",
    "collaborations",
    "product-gifting"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "find-creators",
   "aud": "brands",
   "t": "Finding and recruiting creators",
@@ -133,15 +144,18 @@ export const guides = (cs) => [
     "p": "Turn on AI recruitment to find and invite relevant creators automatically. You approve who you work with."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "first-campaign",
    "collaborations",
    "getting-started"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "collaborations",
   "aud": "brands",
   "t": "Managing creator collaborations",
@@ -168,15 +182,18 @@ export const guides = (cs) => [
     "p": "Review submitted content, request changes if needed and approve it before it goes live."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "product-gifting",
    "sales-commissions",
    "first-campaign"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "product-gifting",
   "aud": "brands",
   "t": "Managing product gifting",
@@ -203,15 +220,18 @@ export const guides = (cs) => [
     "p": "Follow each order until it arrives. Creators are reminded to post once they receive the product."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "connect-store",
    "collaborations",
    "first-campaign"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "sales-commissions",
   "aud": "brands",
   "t": "Tracking sales and commissions",
@@ -238,15 +258,18 @@ export const guides = (cs) => [
     "p": "Commissions are calculated automatically, adjusted for refunds and paid out through Linkable. Linkable charges brands 2.5% on tracked sales and 5% on fees paid to creators."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "connect-store",
    "subscription",
    "collaborations"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "subscription",
   "aud": "brands",
   "t": "Managing your subscription",
@@ -273,15 +296,18 @@ export const guides = (cs) => [
     "p": "Cancel at any time from Billing. While you have an active trial, subscription or ongoing paid collaborations, you can replace but not remove your only payment method."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "sales-commissions",
    "getting-started",
    "find-creators"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "creator-start",
   "aud": "creators",
   "t": "Getting started with Linkable",
@@ -308,15 +334,18 @@ export const guides = (cs) => [
     "p": "Browse campaigns, apply to brands or start pitching."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "opportunities",
    "media-kit",
    "pitching"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "opportunities",
   "aud": "creators",
   "t": "Finding brand opportunities",
@@ -343,15 +372,18 @@ export const guides = (cs) => [
     "p": "Brands can invite you directly. Review the details and accept or decline."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "applying",
    "pitching",
    "creator-start"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "applying",
   "aud": "creators",
   "t": "Applying to campaigns",
@@ -378,15 +410,18 @@ export const guides = (cs) => [
     "p": "Once accepted, confirm your shipping details for gifted products and review the agreed terms."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "creator-collabs",
    "getting-paid",
    "opportunities"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "pitching",
   "aud": "creators",
   "t": "Pitching brands",
@@ -413,15 +448,18 @@ export const guides = (cs) => [
     "p": "Linkable sends follow-ups for you, so promising pitches are not forgotten."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "pitch-pro",
    "media-kit",
    "opportunities"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "pitch-pro",
   "aud": "creators",
   "t": "Getting started with Pitch Pro",
@@ -448,15 +486,18 @@ export const guides = (cs) => [
     "p": "See which pitches were opened, replied to and turned into collaborations."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "pitching",
    "media-kit",
    "getting-paid"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "media-kit",
   "aud": "creators",
   "t": "Creating your media kit",
@@ -483,15 +524,18 @@ export const guides = (cs) => [
     "p": "Your media kit is attached to your pitches automatically and can be shared with any brand."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "pitching",
    "creator-start",
    "pitch-pro"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "creator-collabs",
   "aud": "creators",
   "t": "Managing your collaborations",
@@ -518,15 +562,18 @@ export const guides = (cs) => [
     "p": "Once approved, post your content and confirm it in Linkable."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "getting-paid",
    "applying",
    "creator-start"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
  },
  {
+  "help": [],
+  "updated": "28 December 2026",
   "slug": "getting-paid",
   "aud": "creators",
   "t": "Getting paid",
@@ -553,12 +600,81 @@ export const guides = (cs) => [
     "p": "See every fee, commission and payout in your earnings dashboard."
    }
   ],
-  "hasShot": false,
-  "shot": "",
   "rel": [
    "creator-collabs",
    "pitch-pro",
    "applying"
-  ]
+  ],
+  "hasHelp": false,
+  "hasShot": false,
+  "shot": ""
+ },
+ {
+  "help": [
+   {
+    "h": "The assistant doesn’t use Linkable",
+    "p": "Check that Linkable is turned on in the chat’s tools, then start a new chat and mention Linkable in your question."
+   },
+   {
+    "h": "“No account for this email yet”",
+    "p": "Use the same email you log in to Linkable with. If you log in with Google, choose Google here too."
+   },
+   {
+    "h": "It shows only a few creators",
+    "p": "The Free plan includes a short preview. Full creator search and invitations need a paid plan or the free trial."
+   },
+   {
+    "h": "It asks you to connect again",
+    "p": "A connection ends when you disconnect it, or after about 30 days without use. Connect again from your assistant’s settings."
+   },
+   {
+    "h": "Your campaign isn’t live",
+    "p": "An assistant only saves campaigns as drafts. Open the link it gives you, review the campaign and launch it in Linkable. It can’t accept creators, make payments or change your plan either."
+   },
+   {
+    "h": "How to disconnect",
+    "p": "In Linkable, go to Settings, select Integrations, open ChatGPT or Claude and choose Disconnect. Its access ends straight away."
+   }
+  ],
+  "updated": "1 January 2027",
+  "slug": "connect-assistants",
+  "aud": "brands",
+  "t": "Connecting ChatGPT and Claude",
+  "s": "Use Linkable from ChatGPT or Claude: find creators, prepare campaigns and read your results in conversation.",
+  "steps": [
+   {
+    "n": 1,
+    "h": "Copy Linkable’s address",
+    "p": "In Linkable, go to Settings, select Integrations and choose Connect next to ChatGPT or Claude. The address is https://app.linkable.link/mcp."
+   },
+   {
+    "n": 2,
+    "h": "Add it to Claude",
+    "p": "In Claude, open Settings, then Connectors, and choose Add custom connector. Name it Linkable, paste the address and choose Connect. On a Team or Enterprise plan, an owner adds it first."
+   },
+   {
+    "n": 3,
+    "h": "Or add it to ChatGPT",
+    "p": "Open chatgpt.com/plugins in a browser, choose the plus button, then Add custom MCP server. Name it Linkable, paste the address and choose OAuth. This needs a ChatGPT Business, Enterprise or Edu plan."
+   },
+   {
+    "n": 4,
+    "h": "Log in and allow access",
+    "p": "Log in with the email you use for your brand on Linkable, check that the page shows the right brand and choose Allow. The assistant gets the same access as you."
+   },
+   {
+    "n": 5,
+    "h": "Ask your first question",
+    "p": "Try “Find skincare creators in the UK on Linkable”, “How are my campaigns doing?” or “Which collaborations need my attention?”."
+   }
+  ],
+  "rel": [
+   "find-creators",
+   "first-campaign",
+   "collaborations"
+  ],
+  "hasHelp": true,
+  "hasShot": false,
+  "shot": ""
  }
 ];

@@ -165,13 +165,13 @@ async function buildGuides() {
   for (const g of SITE_FACTS.guides) {
     const url = g.url.replace(SITE, '');
     const [side, name] = g.audience === 'brands' ? ['/help/brands', 'For brands'] : ['/help/creators', 'For creators'];
-    const { t, steps } = guides[g.slug];
+    const { t, steps, help } = guides[g.slug];
     const extra = ldScript({
       '@context': 'https://schema.org',
       '@graph': [...shared, {
         '@type': 'TechArticle', '@id': g.url + '#article', headline: t, description: g.description, url: g.url, mainEntityOfPage: g.url, inLanguage: 'en',
         dateModified: SITE_FACTS.lastmod, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, isPartOf: { '@id': SITE + '/#website' }, image: SITE + '/og/help-guides.png',
-        articleBody: steps.map((s) => `${s.h}. ${s.p}`).join(' '),
+        articleBody: [...steps, ...help].map((s) => `${s.h}. ${s.p}`).join(' '),
       }, {
         '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Help Centre', '/help'], [name, side], [t, url]].map(([label, path], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item: SITE + path })),
       }],

@@ -120,6 +120,7 @@ Linkable has two sides. Brands run creator campaigns: the pages under "For brand
 - [Creating your media kit](https://www.linkable.link/help/creators/media-kit): Set up a media kit that shows brands your audience and best work.
 - [Managing your collaborations](https://www.linkable.link/help/creators/creator-collabs): Keep track of deliverables, messages and deadlines in one place.
 - [Getting paid](https://www.linkable.link/help/creators/getting-paid): How fixed fees and affiliate commissions are paid to you.
+- [Connecting ChatGPT and Claude](https://www.linkable.link/help/brands/connect-assistants): Use Linkable from ChatGPT or Claude: find creators, prepare campaigns and read your results in conversation.
 
 ## Articles for brands
 

@@ -28,7 +28,7 @@ ADDRESS = ['10 Esprit Court', '21 Brune Street', 'London, England', 'E1 7ND']
 CONTACT = 'support@linkable.link'
 SITE = 'linkable.link'
 UPDATED = '12 September 2026'
-PRIVACY_UPDATED = '19 October 2026'  # Instagram data section added
+PRIVACY_UPDATED = '1 January 2027'  # ChatGPT and Claude section added
 TERMS_UPDATED = '7 December 2026'  # 6. Content usage rights: ads for 3, 6 or 12 months
 
 # Nothing outstanding. support@linkable.link is confirmed as the address for data
@@ -135,6 +135,16 @@ PRIVACY = {
               'and websites” settings, or asking Meta to have the data deleted, does the same; a '
               'deletion request made through Meta returns a confirmation code she can check on '
               'our deletion status page. She can also write to us to have it deleted.'),
+        ('h3', 'If a merchant connects ChatGPT or Claude'),
+        ('p', 'A merchant can connect their Linkable account to an AI assistant, ChatGPT (OpenAI) or '
+              'Claude (Anthropic). Nothing is shared until they approve it. After that, when they '
+              'ask the assistant something about Linkable, we send it the information needed to '
+              'answer: their campaigns, products, results and payments, and creators’ names, '
+              'social media handles, location and audience figures. We do not send creators’ email '
+              'addresses, phone numbers, postal addresses or what is written in messages.'),
+        ('p', 'The assistant’s provider handles what it receives under its own terms and privacy '
+              'policy. The merchant can disconnect the assistant at any time in Settings, which '
+              'ends its access.'),
         ('h3', 'What we do with it'),
         ('ul', [
             'Run the service: sync products, track clicks and conversions, validate commissions.',
@@ -159,6 +169,8 @@ PRIVACY = {
             '<strong>The other side of a collaboration</strong>: when a merchant accepts a '
             'creator, each sees what the collaboration requires, such as the product and the '
             'shipping details needed to send a sample.',
+            '<strong>OpenAI and Anthropic</strong>, but only when a merchant connects ChatGPT or '
+            'Claude to their account, and only what is needed to answer them, as described above.',
             '<strong>Google and Meta</strong>, but only for website visitors who allowed '
             'analytics or marketing cookies, and only what those tags collect. They are separate '
             'controllers for that data. See the '

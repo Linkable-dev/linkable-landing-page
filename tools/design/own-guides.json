@@ -1,0 +1,67 @@
+[
+ {
+  "slug": "connect-assistants",
+  "aud": "brands",
+  "t": "Connecting ChatGPT and Claude",
+  "s": "Use Linkable from ChatGPT or Claude: find creators, prepare campaigns and read your results in conversation.",
+  "steps": [
+   {
+    "n": 1,
+    "h": "Copy Linkable’s address",
+    "p": "In Linkable, go to Settings, select Integrations and choose Connect next to ChatGPT or Claude. The address is https://app.linkable.link/mcp."
+   },
+   {
+    "n": 2,
+    "h": "Add it to Claude",
+    "p": "In Claude, open Settings, then Connectors, and choose Add custom connector. Name it Linkable, paste the address and choose Connect. On a Team or Enterprise plan, an owner adds it first."
+   },
+   {
+    "n": 3,
+    "h": "Or add it to ChatGPT",
+    "p": "Open chatgpt.com/plugins in a browser, choose the plus button, then Add custom MCP server. Name it Linkable, paste the address and choose OAuth. This needs a ChatGPT Business, Enterprise or Edu plan."
+   },
+   {
+    "n": 4,
+    "h": "Log in and allow access",
+    "p": "Log in with the email you use for your brand on Linkable, check that the page shows the right brand and choose Allow. The assistant gets the same access as you."
+   },
+   {
+    "n": 5,
+    "h": "Ask your first question",
+    "p": "Try “Find skincare creators in the UK on Linkable”, “How are my campaigns doing?” or “Which collaborations need my attention?”."
+   }
+  ],
+  "help": [
+   {
+    "h": "The assistant doesn’t use Linkable",
+    "p": "Check that Linkable is turned on in the chat’s tools, then start a new chat and mention Linkable in your question."
+   },
+   {
+    "h": "“No account for this email yet”",
+    "p": "Use the same email you log in to Linkable with. If you log in with Google, choose Google here too."
+   },
+   {
+    "h": "It shows only a few creators",
+    "p": "The Free plan includes a short preview. Full creator search and invitations need a paid plan or the free trial."
+   },
+   {
+    "h": "It asks you to connect again",
+    "p": "A connection ends when you disconnect it, or after about 30 days without use. Connect again from your assistant’s settings."
+   },
+   {
+    "h": "Your campaign isn’t live",
+    "p": "An assistant only saves campaigns as drafts. Open the link it gives you, review the campaign and launch it in Linkable. It can’t accept creators, make payments or change your plan either."
+   },
+   {
+    "h": "How to disconnect",
+    "p": "In Linkable, go to Settings, select Integrations, open ChatGPT or Claude and choose Disconnect. Its access ends straight away."
+   }
+  ],
+  "rel": [
+   "find-creators",
+   "first-campaign",
+   "collaborations"
+  ],
+  "updated": "1 January 2027"
+ }
+]
