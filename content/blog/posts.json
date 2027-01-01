@@ -250,6 +250,56 @@
   },
   {
     "heroImage": {
+      "id": 7623552,
+      "alt": "A serene woman rests comfortably in bed with soft pillows and blankets, embracing relaxation.",
+      "src": "https://images.pexels.com/photos/7623552/pexels-photo-7623552.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "page": "https://www.pexels.com/photo/a-woman-asleep-in-a-bed-7623552/",
+      "query": "person sleeping bedroom mattress",
+      "width": 6000,
+      "credit": {
+        "url": "https://www.pexels.com/@miriam-alonso",
+        "name": "Miriam Alonso"
+      },
+      "height": 4000,
+      "srcset": [
+        {
+          "w": 940,
+          "url": "https://images.pexels.com/photos/7623552/pexels-photo-7623552.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+        },
+        {
+          "w": 1880,
+          "url": "https://images.pexels.com/photos/7623552/pexels-photo-7623552.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        }
+      ],
+      "provider": "pexels",
+      "files": [
+        {
+          "path": "/assets/blog/creator-marketing-mattress-sleep-brands-7623552-940.jpg",
+          "w": 940
+        },
+        {
+          "path": "/assets/blog/creator-marketing-mattress-sleep-brands-7623552-1880.jpg",
+          "w": 1880
+        }
+      ]
+    },
+    "slug": "creator-marketing-mattress-sleep-brands",
+    "title": "Creator marketing for mattress and sleep brands that builds trust",
+    "description": "Creator marketing for mattress and sleep brands works when creators sleep on the product for weeks before posting. Here is how to structure it.",
+    "excerpt": "Sleep products are a slow sell. A longer trial period before a creator posts anything builds the trust a one-night review never will.",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "image": "ZnqzigwxjMB49H2WwyNeBgiGM",
+    "imageAlt": "A serene woman rests comfortably in bed with soft pillows and blankets, embracing relaxation.",
+    "words": 919,
+    "source": "generated",
+    "keyword": "creator marketing for mattress and sleep brands",
+    "category": "By category",
+    "readMinutes": 5,
+    "author": "Linkable Team"
+  },
+  {
+    "heroImage": {
       "id": 6550167,
       "alt": "A young man in a grey sweater using a smartphone at an office desk.",
       "src": "https://images.pexels.com/photos/6550167/pexels-photo-6550167.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
