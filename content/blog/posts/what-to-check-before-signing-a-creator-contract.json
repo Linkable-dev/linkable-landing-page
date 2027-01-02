@@ -1,0 +1,107 @@
+{
+  "blocks": [
+    {
+      "text": "A brand replies to your pitch, you go back and forth on price, and then a document lands in your inbox called something like \"Creator Agreement\" with a line asking for a signature by the end of the week. You don't have a lawyer. You don't have an agent. You just want to know if it's safe to sign.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What should you check before signing a creator contract?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Before you sign, read five things closely: the deliverables, the deadline, when you get paid, who owns the content afterwards, and whether you're being asked to stay away from other brands. Those five terms cause almost every dispute between a creator and a brand later on. The rest of the document is usually boilerplate you can skim.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "This isn't legal advice, and a genuinely unusual clause (a non-compete that runs for years, a clause that waives your right to be paid at all) is worth a proper read from someone qualified. But most creator contracts are short, and most problems come from one of these five areas being vague rather than from anything sinister.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Are the deliverables exact or vague?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "A good contract says exactly what you're making: one Reel of a set length, two Stories, a static photo for the brand's feed, whatever was agreed. A weak contract says \"social content promoting the product\" and leaves the rest open.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Vague wording is how a single Reel turns into a Reel plus three Stories plus a follow-up post, all for the same fee you agreed for one piece of content. Say you agreed to one TikTok video for a coffee brand, and the contract says \"content as needed to promote the launch\". Ask the brand to change that line to the exact number and type of posts you discussed, before you sign, not after you've delivered the first one.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "What's the deadline, and is it realistic?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Check the date the content is due, and check it against when the product actually arrives. If the brand ships you the item and expects a finished video three days later, and shipping alone usually takes longer than that, the deadline is already broken before you start.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Also look for what happens if you need an extension, or if the product arrives damaged or late through no fault of yours. A contract that has no flexibility for that is asking you to carry a risk that isn't yours to carry.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "When do you actually get paid?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "This is the line creators skip past most often, and it's the one that causes the most frustration. Look for a specific payment date or window, tied to a specific event: on approval of the content, within a set number of days of posting, or on a fixed date regardless. \"Payment upon completion\" with no date attached means the brand decides when completion happened, which is not a position you want to be in.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "If the deal includes affiliate commission, check how sales are tracked (a link, a discount code) and how often commission is paid out, not just what percentage you earn. Our piece on [whether affiliate commission deals are worth it](/blog/are-affiliate-commission-deals-worth-it-creators) goes into how to judge a commission offer beyond the headline rate.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Who owns the content, and are you locked out of other brands?",
+      "type": "h2",
+      "items": null
+    },
+    {
+      "text": "Two separate things hide in most contracts here, and it's worth pulling them apart. Usage rights cover what the brand can do with your content after you post it: repost it on their own channels, run it as a paid ad, put it on packaging. Each of those is worth more than a simple repost, and the contract should say which ones are included and for how long. We've written a full explainer on [content usage rights](/blog/content-usage-rights-explained-creators) if the wording is unfamiliar.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "Exclusivity is different: it's a promise that you won't post for a competing brand, sometimes for months after the deal ends. An exclusivity clause with no time limit, or one that covers an entire category rather than a named competitor, can quietly cut off other work you were relying on. If a contract asks for exclusivity, ask for a fee that reflects what you're giving up, and our guide on [negotiating a brand deal](/blog/how-to-negotiate-a-brand-deal-as-a-micro-influencer) has more on pricing that in.",
+      "type": "p",
+      "items": null
+    },
+    {
+      "text": "None of these five checks take long to do. Read the contract once for deliverables and deadline, once for the money, and once for usage and exclusivity. If a brand pitched through [Pitch](/pitch), the terms you agreed in the back-and-forth should already match what's in the document, so any mismatch is worth raising before you sign, not after.",
+      "type": "p",
+      "items": null
+    }
+  ],
+  "faqs": [
+    {
+      "a": "For most short, straightforward brand deals, no. Read the deliverables, deadline, payment timing, usage rights and exclusivity yourself. Get a second opinion only if a clause is unusually long, restrictive, or you genuinely don't understand it.",
+      "q": "Do I need a lawyer to review a creator contract?"
+    },
+    {
+      "a": "Don't start work on a verbal agreement alone. Ask for the deliverables, fee or product value, deadline and payment timing in an email at minimum, even if there's no formal contract, so there's a record both sides agreed to.",
+      "q": "What if the brand won't put terms in writing?"
+    },
+    {
+      "a": "Yes, the contract is the real agreement, not the chat that came before it. If the document doesn't match what you discussed, or includes something new like exclusivity that wasn't mentioned, raise it before signing.",
+      "q": "Can I negotiate terms after I've already agreed verbally?"
+    },
+    {
+      "a": "Check the contract for a payment date before you sign, because that's what you'll point back to if payment is late. Follow up in writing referencing the agreed date, and treat repeated late payment as a reason not to work with that brand again.",
+      "q": "What happens if the brand doesn't pay on time?"
+    }
+  ]
+}
